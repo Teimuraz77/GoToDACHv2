@@ -117,7 +117,7 @@ Schlossstraße 28
 Deutschland
 
 **Kontakt**
-Telefon: +49 172 319 61 88  [TODO: diese Nummer öffentlich zeigen – ja/nein?]
+Telefon: +49 1577 5377785
 E-Mail: temo@gotodach.com
 
 **Umsatzsteuer-ID** gemäß § 27a UStG: [TODO: USt-IdNr. oder Zeile streichen]

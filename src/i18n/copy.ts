@@ -183,7 +183,7 @@ export const copy: Record<Lang, Copy> = {
         {
           title: 'Kontakt',
           paragraphs: [
-            'Telefon: +49 172 319 61 88',
+            'Telefon: +49 1577 5377785',
             'E-Mail: temo@gotodach.com',
           ],
         },
@@ -392,7 +392,7 @@ export const copy: Record<Lang, Copy> = {
         },
         {
           title: 'Contact',
-          paragraphs: ['Phone: +49 172 319 61 88', 'Email: temo@gotodach.com'],
+          paragraphs: ['Phone: +49 1577 5377785', 'Email: temo@gotodach.com'],
         },
         {
           title: 'VAT ID',
