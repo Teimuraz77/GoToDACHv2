@@ -1,11 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import HomeView from '../components/HomeView.astro';
-import { useTranslations } from '../i18n/utils';
-
-const t = useTranslations('en');
+import RelaunchHome from '../components/RelaunchHome.astro';
 ---
 
-<Layout title={t('meta.home.title')} description={t('meta.home.description')}>
-	<HomeView lang="en" />
+<Layout
+	title="GoToDACH · Qualified meetings with German decision makers"
+	description="Lassolo finds the reason and drafts the opener. Temo sends, follows up and works every reply until a qualified meeting with a German decision maker is in your calendar."
+	bare
+>
+	<RelaunchHome />
 </Layout>

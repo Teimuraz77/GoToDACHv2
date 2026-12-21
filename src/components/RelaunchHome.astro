@@ -1,0 +1,255 @@
+---
+// New English homepage (relaunch, Warp style). Design rules: DESIGN.md in the repo root.
+import { Image } from 'astro:assets';
+import portrait from '../assets/temo-portrait.jpg';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/dm-mono/400.css';
+
+// Illustrations with invented companies, as labelled on the page.
+const examples = [
+      { label: 'Logistics, Leipzig', reason: 'Opened a second warehouse near Leipzig last month and is hiring 40 people for it.', source: 'company press release (example)', de: 'Guten Tag Frau Berger,\nherzlichen Glückwunsch zum neuen Lager bei Leipzig. Mehr Fläche heißt meist auch mehr Touren, die geplant werden wollen. Wir helfen Logistikern, diese Planung in Tagen statt Wochen aufzusetzen. Hätten Sie nächste Woche 15 Minuten?', en: 'Congratulations on the new warehouse. More space usually means more routes to plan. Worth 15 minutes next week?', reply: 'Passt gut, wir planen gerade die Touren für Leipzig. Donnerstag?', meeting: 'Head of Operations' },
+      { label: 'Machine builder, Stuttgart', reason: 'Announced a move into service contracts for its installed machines.', source: 'trade magazine interview (example)', de: 'Guten Tag Herr Keller,\nich habe gelesen, dass Sie künftig Serviceverträge für Ihre Anlagen anbieten. Dafür braucht es meist eine saubere Übersicht, welche Maschine wo läuft. Genau das bauen wir für Maschinenbauer. Passt ein kurzer Austausch?', en: 'You are moving into service contracts, which needs a clear view of every installed machine. That is what we build. Open to a short call?', reply: 'Da bin ich nicht zuständig, sprechen Sie mit Herrn Wolf aus dem Service.', meeting: 'Head of Service, after the redirect' },
+      { label: 'IT reseller, Vienna', reason: 'Opened an office in Zurich and posted three sales jobs there.', source: 'LinkedIn job posts (example)', de: 'Grüß Gott Frau Huber,\nzum neuen Büro in Zürich gratuliere ich. Wer gerade ein Team in der Schweiz aufbaut, braucht schnell gute Leads. Wir liefern recherchierte Kontakte mit einem echten Gesprächsanlass. Wollen wir kurz sprechen?', en: 'Congratulations on the Zurich office. A new team needs good leads fast. Shall we talk briefly?', reply: 'Gerne, aber erst nach dem 10. Schicken Sie mir zwei Termine.', meeting: 'Managing Director' }
+    ];
+
+const faqs = [
+      { q: 'Is cold outreach in Germany legal?', a: 'In the sprint, messages go out one to one, from GoToDACH or from a mailbox you provide, always with a clear way to opt out. You get a one-page note on the legal basis and channels before we start.' },
+      { q: 'What counts as a meeting in the sprint?', a: 'A booked call between you and someone at a target company who can decide or directly influence the purchase. Replies and "send me info" do not count.' },
+      { q: 'How do approvals work in the sprint?', a: 'You get the messages in batches of 15. If I don\u2019t hear back within three working days, the batch counts as approved and goes out. That keeps the four weeks from slipping.' },
+      { q: 'Who sends the messages in the sprint?', a: 'You choose. Option one: I write openly as GoToDACH, from my domain and LinkedIn. The message says I\u2019m working with your company on its start in Germany. As soon as someone is interested, I put you in copy and you take over the conversation. Option two: you set up a mailbox for me on your domain, ideally a separate subdomain, and I write in your company\u2019s name. LinkedIn messages always come from my own profile.' },
+      { q: 'How are replies handled?', a: 'I answer every reply myself, within one working day. Interested people get your booking link and pick a slot in your calendar. Questions I can answer, I answer; for price or product details I offer a short call with you. "Not now" gets a follow-up date, "wrong person" gets a polite ask for the right one, and anyone who wants no contact is removed straight away. Once a meeting is booked, you are in copy and the conversation is yours.' },
+      { q: 'What happens after the four weeks?', a: 'You keep all the research, messages and replies, plus 200 Lassolo credits so you can carry on yourself. A second sprint is possible but never automatic.' },
+      { q: 'Do I need a credit card to try Lassolo?', a: 'No. You start with 3 free credits and only pay if you buy a pack. Packs are one-off payments, so there is nothing to cancel.' },
+      { q: 'Does Lassolo send the messages for me?', a: 'No. You copy the message and send it yourself, by email, on LinkedIn or in any other channel. If you want someone to send and follow up for you, that is what the sprint is for.' },
+      { q: 'Where does my data go?', a: 'Your profile and pitches are stored in the EU (Frankfurt) and only you can see them. Details are in the privacy policy.' }
+    ];
+---
+
+<div class="rl" style="background: #2B2622; color: #F7F5F0; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.5; min-height: 100vh">
+
+
+<header role="banner" style="border-bottom: 1px solid #3F3A36">
+<nav style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#top" style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 20px; color: #F7F5F0; text-decoration: none">GoTo<span style="color: #C8834F">DACH</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; flex-grow: 1; font-size: 14px">
+<a href="#problem" style="color: #AEA69C; text-decoration: none">The problem</a>
+<a href="#diy" style="color: #AEA69C; text-decoration: none">Lassolo</a>
+<a href="#setter" style="color: #AEA69C; text-decoration: none">Setter</a>
+<a href="#faq" style="color: #AEA69C; text-decoration: none">FAQ</a>
+</div>
+<span style="font-size: 13px; color: #AEA69C"><a href="/" aria-current="page" style="color: #F7F5F0; text-decoration: none">EN</a> · <a href="/de/" lang="de" style="color: #AEA69C; text-decoration: none">DE</a></span>
+<a href="#demo" style="background: #C8834F; color: #2B2622; font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 4px; text-decoration: none">Book a call</a>
+</nav>
+</header>
+
+<section id="top" style="position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 112px 24px 104px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 14px; color: #E2B865; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.6px; text-transform: uppercase">Qualified meetings in Germany, Austria, Switzerland</p>
+<h1 style="margin: 0 0 20px; font-family: Inter, system-ui, sans-serif; font-size: 66px; line-height: 1.08; letter-spacing: -1.6px; font-weight: 400">Your team is ready to sell in DACH.<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 76px; letter-spacing: -0.5px; color: #E2B865">Your pipeline isn’t.</span></h1>
+<p style="margin: 0 0 32px; color: #C9C0AD; font-size: 19px; max-width: 520px">Lassolo finds the reason and drafts the opener. I send, follow up and work every reply until a qualified meeting with a German decision maker is in your calendar.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<a href="#demo" style="background: #C8834F; color: #2B2622; font-weight: 600; padding: 11px 18px; border-radius: 4px; font-size: 15px; text-decoration: none">Book a 20-minute pipeline call</a>
+<span style="color: #DAD2C1; font-size: 15px"><strong style="color: #E2B865">3 qualified meetings in 4 weeks</strong> or 4 more weeks free</span>
+</div>
+<p style="margin: 12px 0 0; color: #AEA69C; font-size: 13px">Qualified = a held call with someone at your target company who decides on or directly influences the purchase.</p>
+<div style="margin: 30px 0 0; display: flex; gap: 14px; align-items: center">
+<Image src={portrait} alt="Temo Gogodze" width={104} height={104} style="flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid #4A443F; display: block" />
+<p style="margin: 0; color: #C9C0AD; font-size: 14px"><span style="color: #F7F5F0; font-weight: 500">Temo Gogodze</span>, your setter<br><span style="color: #8C847A; font-size: 13px">15+ years B2B sales at IBM and Salesforce · Frankfurt</span></p>
+</div>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 20px 22px 10px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span style="font-size: 13px; font-weight: 500; color: #C9C0AD">Your next four weeks</span><span style="font-size: 12px; color: #8C847A"><span style="font-family: 'DM Mono', monospace">automated</span> · <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 14px">by hand</span></span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: transparent; color: #E2B865; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">1</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 14px; color: #F7F5F0; font-weight: 400">60 companies you pick</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: #3F3A36; color: #AEA69C; border: 1px solid #4A443F">You</span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: transparent; color: #E2B865; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 14px; color: #F7F5F0; font-weight: 400">A reason to talk to each</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: #3F3A36; color: #AEA69C; border: 1px solid #4A443F">Lassolo</span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: transparent; color: #E2B865; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">3</span><span style="font-family: 'DM Mono', ui-monospace, monospace; font-size: 14px; color: #F7F5F0; font-weight: 400">First message in German</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: #3F3A36; color: #AEA69C; border: 1px solid #4A443F">Lassolo</span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: transparent; color: #E2B865; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">4</span><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 19px; color: #F7F5F0; font-weight: 400">Follow-ups until they answer</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: transparent; color: #E2B865; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">5</span><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 19px; color: #F7F5F0; font-weight: 400">Replies handled same day</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span></div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #383330"><span style="flex: none; width: 24px; height: 24px; border-radius: 3px; border: 1px solid #C8834F; background: #C8834F; color: #2B2622; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">6</span><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 19px; color: #E2B865; font-weight: 400">Qualified meetings in your calendar</span><span style="flex: none; margin-left: auto; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span></div>
+</div>
+</div>
+</section>
+
+<section id="problem" style="border-top: 1px solid #3F3A36">
+<div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0 0 14px; color: #E2B865; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.6px; text-transform: uppercase">The problem</p>
+<h2 style="margin: 0 0 14px; font-family: Inter, system-ui, sans-serif; font-size: 42px; letter-spacing: -1.0px; font-weight: 400; max-width: 760px">Where your DACH pipeline leaks</h2>
+<p style="margin: 0 0 32px; color: #C9C0AD; max-width: 640px">Most outreach into Germany doesn't fail at the close. It fails long before anyone gets on a call.</p>
+<div style="background: #26221F; border: 1px solid #3F3A36; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 28px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px">
+<div style="display: flex; justify-content: space-between; margin-bottom: 4px"><span style="font-size: 13px; font-weight: 600; color: #C9C0AD">A typical DACH funnel without a setter</span><span style="font-size: 12px; color: #8C847A">Illustration, no real figures</span></div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center">
+<span style="font-size: 14px; color: #C9C0AD; text-align: right">Contacted</span>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><div style="flex: none; height: 34px; width: 78%; border-radius: 6px; background: #383330; border: 1px solid #4A443F"></div><span style="font-size: 14px; color: #AEA69C">Lots of sends</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center">
+<span style="font-size: 14px; color: #C9C0AD; text-align: right">Replied</span>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><div style="flex: none; height: 34px; width: 40%; border-radius: 6px; background: #383330; border: 1px solid #4A443F"></div><span style="font-size: 14px; color: #AEA69C">Mostly silence</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center">
+<span style="font-size: 14px; color: #C9C0AD; text-align: right">Interested</span>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><div style="flex: none; height: 34px; width: 22%; border-radius: 6px; background: #383330; border: 1px solid #4A443F"></div><span style="font-size: 14px; color: #AEA69C">"Send me some information"</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center">
+<span style="font-size: 14px; color: #C9C0AD; text-align: right">Qualified</span>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><div style="flex: none; height: 34px; width: 11%; border-radius: 6px; background: #383330; border: 1px solid #4A443F"></div><span style="font-size: 14px; color: #AEA69C">Often the wrong person</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center">
+<span style="font-size: 14px; color: #C9C0AD; text-align: right">Meeting held</span>
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0"><div style="flex: none; height: 34px; width: 5%; border-radius: 6px; background: linear-gradient(90deg,#C8834F,#E2B865); border: 1px solid #C8834F"></div><span style="font-size: 14px; color: #E2B865">Your calendar, still empty</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 18px">
+<div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">01</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">Your closers are prospecting</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">Every hour on lists and cold mails is an hour not closing.</p></div><div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">02</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">A German setter takes months</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">To hire, to train, to ramp. Before you know DACH even works.</p></div><div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">03</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">Agencies book meetings, not buyers</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">A full calendar of people who can’t sign.</p></div><div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">04</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">English opener, German buyer</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">Deciders here prefer to buy in their language.</p></div><div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">05</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">No reason to answer now</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">"Quick question" lands with twenty others that week.</p></div><div style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; padding: 20px"><p style="margin: 0 0 10px; color: #C8834F; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14px">06</p><h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">The board wants DACH pipeline</h3><p style="margin: 0; color: #AEA69C; font-size: 15px">Every empty month makes the next meeting harder.</p></div>
+</div>
+<div style="border: 1px solid #C8834F; border-radius: 6px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #383330">
+<p style="margin: 0; flex: 1 1 420px; font-family: Inter, system-ui, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">The real cost: you can't tell if DACH is a bad market or a market nobody has worked properly yet.</p>
+<a href="#solution" style="color: #E2B865; font-weight: 600; text-decoration: none; white-space: nowrap">See the fix ↓</a>
+</div>
+</div>
+</section>
+
+<section id="solution" style="border-top: 1px solid #3F3A36; background: #26221F">
+<div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0 0 14px; color: #E2B865; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.6px; text-transform: uppercase">The fix</p>
+<h2 style="margin: 0 0 14px; font-family: Inter, system-ui, sans-serif; font-size: 42px; letter-spacing: -1.0px; font-weight: 400; line-height: 1.1; max-width: 820px">Lassolo does the homework. I do the talking.</h2>
+<p style="margin: 0 0 36px; color: #C9C0AD; max-width: 680px">Use Lassolo and send yourself, or hand me the list and get meetings back. Same research, same messages.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px">
+
+<div id="diy" style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 26px; display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #AEA69C">Lassolo · do it yourself</p>
+<h3 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 26px; letter-spacing: -0.01em">Automated research and first messages</h3>
+<ul style="margin: 0 0 18px; padding: 0; list-style: none; font-size: 15px; color: #DAD2C1">
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36">Finds what just happened at each company, with the source</li>
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36">Writes the first message in German or English</li>
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36; border-bottom: 1px solid #3F3A36; color: #AEA69C">You send, follow up and book yourself</li>
+</ul>
+<p style="margin: 0 0 16px; font-size: 14px; color: #C9C0AD">Getting replies but no time to work them? <a href="#setter" style="color: #E2B865">I take over your list.</a></p>
+<p style="margin: 0 0 18px; font-size: 15px; color: #C9C0AD"><strong style="font-family: Inter, system-ui, sans-serif; font-size: 22px; color: #F7F5F0">from 9 €</strong> one-off · first 3 credits free</p>
+<a href="https://lassolo.com" style="margin-top: auto; align-self: flex-start; border: 1px solid #4A443F; color: #F7F5F0; font-weight: 600; padding: 11px 18px; border-radius: 4px; font-size: 15px; text-decoration: none">Try Lassolo free →</a>
+</div>
+
+<div id="setter" style="background: #383330; border: 1px solid #C8834F; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 26px; display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E2B865">Setter · Temo</p>
+<h3 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 26px; letter-spacing: -0.01em">60 companies, 4 weeks, at least 3 qualified meetings</h3>
+<ul style="margin: 0 0 18px; padding: 0; list-style: none; font-size: 15px; color: #DAD2C1">
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36">Everything Lassolo does, checked by me</li>
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36">I send, follow up, answer replies and qualify</li>
+<li style="padding: 9px 0; border-top: 1px solid #3F3A36; border-bottom: 1px solid #3F3A36">Meetings land in your calendar, or 4 more weeks free</li>
+</ul>
+<p style="margin: 0 0 18px; font-size: 15px; color: #C9C0AD"><strong style="font-family: Inter, system-ui, sans-serif; font-size: 22px; color: #F7F5F0">2,690 €</strong> plus VAT · <span style="color: #E2B865">pilot 1,440 € for 3 clients</span></p>
+<a href="#demo" style="margin-top: auto; align-self: flex-start; background: #C8834F; color: #2B2622; font-weight: 600; padding: 11px 18px; border-radius: 4px; font-size: 15px; text-decoration: none">Book a 20-minute pipeline call</a>
+</div>
+</div>
+
+<div id="sample" style="background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><span style="font-size: 13px; font-weight: 600; color: #C9C0AD">One company, cold to calendar</span><span style="font-size: 12px; color: #8C847A">Illustration</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px" role="tablist" aria-label="Example companies">
+{examples.map((ex, i) => (
+<button type="button" class="chip" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-ex={i}>{ex.label}</button>
+))}
+</div>
+{examples.map((ex, i) => (
+<div class="ex" data-ex={i} hidden={i !== 0}>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 1 1 420px; min-width: 0"><div style="background: #2B2622; border: 1px solid #3F3A36; border-radius: 4px; padding: 14px; font-size: 14px; color: #DAD2C1; white-space: pre-line" lang="de">{ex.de}</div></div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: #3F3A36; color: #AEA69C; border: 1px solid #4A443F">Lassolo</span><span style="color: #DAD2C1; font-weight: 400">Reason found: {ex.reason}</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: #3F3A36; color: #AEA69C; border: 1px solid #4A443F">Lassolo</span><span style="color: #DAD2C1; font-weight: 400">First message written in German</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span><span style="color: #DAD2C1; font-weight: 400">Sent one to one, follow-up a few days later</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span><span style="color: #DAD2C1; font-weight: 400">Reply: "{ex.reply}"</span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 3px; background: rgba(200,131,79,0.18); color: #E2B865; border: 1px solid #C8834F">Temo</span><span style="color: #E2B865; font-weight: 600">Qualified meeting booked: {ex.meeting}</span></div>
+</div>
+</div>
+</div>
+))}
+</div>
+<p style="margin: 14px 0 0; color: #AEA69C; font-size: 14px">On the demo call I run three of your targets through Lassolo live. You keep the three reasons to call, whether you book or not.</p>
+<div style="margin-top: 20px; border: 1px dashed #4A443F; border-radius: 6px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center"><span style="color: #DAD2C1; font-size: 15px"><strong style="color: #E2B865">Pilot sprints are running.</strong> Results of the first three go here, good or bad.</span><span style="color: #8C847A; font-size: 13px">Placeholder until real results exist</span></div>
+</div>
+</section>
+
+<section id="faq" style="border-top: 1px solid #3F3A36">
+<div style="max-width: 760px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0 0 24px; font-family: Inter, system-ui, sans-serif; font-size: 32px; letter-spacing: -0.6px; font-weight: 400">Questions</h2>
+<div style="border-top: 1px solid #3F3A36">
+{faqs.map((f) => (
+<details class="faq" style="border-bottom: 1px solid #3F3A36">
+<summary style="color: #F7F5F0; padding: 16px 2px; font-size: 16px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; gap: 16px"><span>{f.q}</span><span class="sign" aria-hidden="true" style="color: #E2B865">+</span></summary>
+<p style="margin: 0; padding: 0 2px 16px; color: #AEA69C; font-size: 15px">{f.a}</p>
+</details>
+))}
+</div>
+</div>
+</section>
+
+<section id="demo" style="border-top: 1px solid #3F3A36; position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Inter, system-ui, sans-serif; font-size: 42px; letter-spacing: -1.0px; font-weight: 400">Book a 20-minute pipeline call</h2>
+<p style="margin: 0 0 16px; color: #C9C0AD">Name up to three targets. I'll research them before we talk.</p>
+<p style="margin: 0; color: #AEA69C; font-size: 15px">Or write to <a href="mailto:temo@gotodach.com">temo@gotodach.com</a></p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #332E2A; border: 1px solid #3F3A36; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); padding: 28px">
+<form name="demo" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" style="display: flex; flex-direction: column; gap: 14px">
+<input type="hidden" name="form-name" value="demo" />
+<p hidden><label>Do not fill <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #C9C0AD">Your name<input name="name" type="text" autocomplete="name" required style="background: #2B2622; border: 1px solid #4A443F; border-radius: 4px; padding: 12px; color: #F7F5F0" /></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #C9C0AD">Work email<input name="email" type="email" autocomplete="email" required style="background: #2B2622; border: 1px solid #4A443F; border-radius: 4px; padding: 12px; color: #F7F5F0" /></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #C9C0AD">Company website<input name="website" type="url" placeholder="https://" style="background: #2B2622; border: 1px solid #4A443F; border-radius: 4px; padding: 12px; color: #F7F5F0" /></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #C9C0AD">Who do you want to reach in DACH?<input name="target_roles" type="text" placeholder="e.g. heads of IT at German mid-sized manufacturers" style="background: #2B2622; border: 1px solid #4A443F; border-radius: 4px; padding: 12px; color: #F7F5F0" /></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #C9C0AD">Up to three target companies (optional)<textarea name="target_companies" rows="2" style="background: #2B2622; border: 1px solid #4A443F; border-radius: 4px; padding: 12px; color: #F7F5F0; resize: vertical"></textarea></label>
+<button type="submit" style="background: #C8834F; color: #2B2622; border: 0; font-weight: 600; font-size: 17px; padding: 15px; border-radius: 4px; cursor: pointer">Send and pick a time</button>
+<p style="margin: 0; font-size: 13px; color: #AEA69C">Used only to prepare the call. <a href="/privacy" style="color: #C9C0AD">Privacy policy</a></p>
+</form>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #3F3A36">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0 0 8px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 20px">GoTo<span style="color: #C8834F">DACH</span></p>
+<p style="margin: 0; color: #AEA69C; font-size: 14px">Teimuraz Gogodze · Schlossstraße 28, 60486 Frankfurt am Main · +49 1577 5377785</p>
+</div>
+<div style="flex: 0 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<a href="/legal-notice" style="color: #C9C0AD">Legal notice</a>
+<a href="/privacy" style="color: #C9C0AD">Privacy</a>
+<a href="https://www.linkedin.com/in/teimuraz/" style="color: #C9C0AD">LinkedIn</a>
+</div>
+</div>
+</footer>
+</div>
+
+<style is:global>
+	body { background: #2B2622; margin: 0; }
+	.rl a { color: #E2B865; }
+	.rl a:hover { color: #F3D28F; }
+	.rl input, .rl textarea { font: inherit; }
+	.rl :focus-visible { outline: 2px solid #E2B865; outline-offset: 2px; }
+	.rl .chip { background: transparent; color: #DAD2C1; border: 1px solid #4A443F; border-radius: 3px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+	.rl .chip[aria-selected="true"] { background: #C8834F; color: #2B2622; border-color: #C8834F; font-weight: 600; }
+	.rl .faq summary { list-style: none; }
+	.rl .faq summary::-webkit-details-marker { display: none; }
+	.rl .faq[open] .sign { transform: rotate(45deg); display: inline-block; }
+	@media (max-width: 640px) {
+		.rl h1 { font-size: 44px !important; }
+		.rl h1 span { font-size: 50px !important; }
+		.rl h2 { font-size: 32px !important; }
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('.rl .chip').forEach((chip) => {
+		chip.addEventListener('click', () => {
+			const i = chip.dataset.ex;
+			document.querySelectorAll<HTMLButtonElement>('.rl .chip').forEach((c) => c.setAttribute('aria-selected', String(c === chip)));
+			document.querySelectorAll<HTMLElement>('.rl .ex').forEach((p) => { p.hidden = p.dataset.ex !== i; });
+		});
+	});
+</script>

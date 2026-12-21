@@ -13,9 +13,11 @@ interface Props {
   noindex?: boolean;
   // Nur diese Sprachen als hreflang-Alternativen nennen (für Seiten, die noch nicht übersetzt sind)
   alternateLangs?: Lang[];
+  // Ohne die alte Kopf- und Fußzeile (neue Startseite bringt eigene mit)
+  bare?: boolean;
 }
 
-const { title, description, noindex = false, alternateLangs } = Astro.props;
+const { title, description, noindex = false, alternateLangs, bare = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const barePath = stripLang(Astro.url.pathname);
@@ -76,11 +78,11 @@ const jsonLd = {
 	</head>
 	<body>
 		<a class="skip" href="#inhalt">{useTranslations(lang)('nav.skip')}</a>
-		<Header />
+		{!bare && <Header />}
 		<main id="inhalt">
 			<slot />
 		</main>
-		<Footer />
+		{!bare && <Footer />}
 	</body>
 </html>
 
