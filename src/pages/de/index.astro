@@ -1,11 +1,12 @@
 ---
+// Deutsche Startseite im neuen Warp-Stil (Spiegel von src/pages/index.astro).
 import Layout from '../../layouts/Layout.astro';
-import HomeView from '../../components/HomeView.astro';
+import RelaunchHomeDe from '../../components/RelaunchHomeDe.astro';
 import { useTranslations } from '../../i18n/utils';
 
 const t = useTranslations('de');
 ---
 
-<Layout title={t('meta.home.title')} description={t('meta.home.description')}>
-	<HomeView lang="de" />
+<Layout bare title={t('meta.home.title')} description={t('meta.home.description')}>
+	<RelaunchHomeDe />
 </Layout>
