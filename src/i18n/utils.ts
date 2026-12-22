@@ -47,6 +47,7 @@ export function localePath(lang: Lang, path = '/') {
 
 // Pfad ohne Sprachpräfix, z. B. "/de/kontakt" -> "/kontakt".
 export function stripLang(pathname: string) {
+  if (pathname.startsWith('/404')) return '/'; // no translated versions: link to the home pages
   const codes = Object.keys(languages).filter((l) => l !== defaultLang).join('|');
   return pathname.replace(new RegExp(`^/(${codes})(?=/|$)`), '') || '/';
 }
