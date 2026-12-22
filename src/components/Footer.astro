@@ -1,64 +1,24 @@
 ---
-import { getLangFromUrl, localePath, useTranslations } from '../i18n/utils';
-import SocialLinks from './SocialLinks.astro';
+import { localePath, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
 
-const lang = getLangFromUrl(Astro.url);
+const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
-const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-	<div class="inner">
-		<p>{t('footer.rights')}, {year}</p>
-		<ul>
-			<li><a href={localePath(lang, 'impressum')}>{t('footer.legal')}</a></li>
-			<li><a href={localePath(lang, 'datenschutz')}>{t('footer.privacy')}</a></li>
-		</ul>
-		<SocialLinks />
-	</div>
+<footer class="wrap">
+	<p class="mark">GoToDACH</p>
+	<p>Teimuraz Gogodze, Schlossstraße 28, 60486 Frankfurt am Main<br /><a href="tel:+4915775377785">+49 1577 5377785</a>, <a href="mailto:temo@gotodach.com">temo@gotodach.com</a></p>
+	<p class="links">
+		<a href={localePath(lang, 'about')}>{t('nav.about')}</a>
+		<a href="https://www.linkedin.com/in/teimuraz/">LinkedIn</a>
+		<a href={localePath(lang, 'impressum')}>{t('footer.legal')}</a>
+		<a href={localePath(lang, 'datenschutz')}>{t('footer.privacy')}</a>
+	</p>
 </footer>
 
 <style>
-	.site-footer {
-		background: var(--color-deep);
-		border-top: 1px solid var(--color-line);
-		margin-top: 4rem;
-	}
-
-	.inner {
-		max-width: 72rem;
-		margin: 0 auto;
-		padding: 1.5rem 1rem 2rem;
-		display: grid;
-		gap: 0.75rem;
-		font-size: 0.9rem;
-		color: var(--color-muted);
-	}
-
-	ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		gap: 1.5rem;
-	}
-
-	a {
-		color: var(--color-paper);
-	}
-
-	a:hover {
-		color: var(--color-copper);
-	}
-
-	@media (min-width: 48rem) {
-		.inner {
-			grid-template-columns: 1fr;
-			grid-auto-flow: column;
-			grid-auto-columns: auto;
-			column-gap: 2rem;
-			align-items: center;
-			padding: 2rem;
-		}
-	}
+	footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; padding-block: 56px 80px; font-size: 15px; color: var(--mist); }
+	.mark { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--ivory); }
+	.links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 </style>

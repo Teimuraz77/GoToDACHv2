@@ -1,30 +1,15 @@
 ---
-// Homepage "night map", used by / (en) and /de/ (de). Copy lives in src/data/home.ts.
+// Homepage "night map", used by /, /de/ and /ru/. Copy lives in src/data/home.ts.
 import { Image } from 'astro:assets';
 import portrait from '../assets/temo-portrait.jpg';
-import '@fontsource-variable/schibsted-grotesk';
 import { home } from '../data/home';
 
-const { lang } = Astro.props as { lang: 'en' | 'de' };
+const { lang } = Astro.props as { lang: keyof typeof home };
 const t = home[lang];
 ---
 
-<div class="nh" data-meeting={t.how.meeting} data-vienna={t.vienna}>
-	<header class="bar">
-		<a class="mark" href="#top">GoToDACH</a>
-		<nav>
-			<a href="#problem">{t.nav.problem}</a>
-			<a href="#how">{t.nav.how}</a>
-			<a href="#offer">{t.nav.offer}</a>
-			<a href="#faq">{t.nav.faq}</a>
-		</nav>
-		<div class="langs">
-			<a href="/" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-			<a href="/de/" lang="de" aria-current={lang === 'de' ? 'page' : undefined}>DE</a>
-		</div>
-		<a class="btn small" href="#demo">{t.nav.cta}</a>
-	</header>
-
+<noscript><style is:inline>.nh .hero { background: url(/map/hero.webp) center / cover; }</style></noscript>
+<div class="nh">
 	<section class="hero" id="top">
 		<canvas aria-hidden="true"></canvas>
 		<div class="hero-in">
@@ -39,7 +24,7 @@ const t = home[lang];
 					<p class="note">{t.hero.means}</p>
 					<div class="me">
 					<Image src={portrait} alt="Temo Gogodze" width={128} height={128} />
-					<p><strong>Temo Gogodze</strong>, {t.hero.who}<br /><span>{t.hero.cv}</span></p>
+					<p><a href={t.links.about}>Temo Gogodze</a>, {t.hero.who}<br /><span>{t.hero.cv}</span></p>
 					</div>
 				</div>
 			</div>
@@ -61,7 +46,7 @@ const t = home[lang];
 
 	<section class="story" id="how">
 		<h2>{t.how.title}</h2>
-		<div class="stage"><canvas aria-hidden="true"></canvas><p class="note">{t.how.note}</p></div>
+		<div class="stage" data-step="0"><canvas aria-hidden="true"></canvas><div class="tags" aria-hidden="true">{t.cities.map((c) => <p class="tag"><strong>{c}</strong>{t.how.meeting}</p>)}</div><p class="note">{t.how.note}</p></div>
 		<div class="steps">
 			{t.how.steps.map((s) => (
 				<div class="step"><div>
@@ -99,8 +84,8 @@ const t = home[lang];
 		{t.examples.map((ex, i) => (
 			<div class="ex" role="tabpanel" id={`ex-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
 				<div><h3>{t.sample.reason}</h3><p>{ex.reason}</p><p class="note">{ex.source}</p></div>
-				<blockquote lang="de">{ex.de}</blockquote>
-				<div><h3>{t.sample.reply}</h3><p lang="de">„{ex.reply}“</p><h3>{t.sample.result}</h3><p class="won">{ex.meeting}</p></div>
+				<div class="letter"><blockquote lang="de">{ex.de}</blockquote>{t.sample.inWords && 'en' in ex && <p><span>{t.sample.inWords}:</span> {ex.en as string}</p>}</div>
+				<div><h3>{t.sample.reply}</h3><p lang="de">„{ex.reply}“</p>{t.sample.inWords && 'replyEn' in ex && <p class="note">{ex.replyEn as string}</p>}<h3>{t.sample.result}</h3><p class="won">{ex.meeting}</p></div>
 			</div>
 		))}
 		<p class="lead">{t.sample.live}</p>
@@ -123,7 +108,7 @@ const t = home[lang];
 				<p hidden><label>{t.demo.trap} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 				<label>{t.demo.name}<input name="name" autocomplete="name" required /></label>
 				<label>{t.demo.email}<input name="email" type="email" autocomplete="email" required /></label>
-				<label class="full">{t.demo.site}<input name="website" type="url" placeholder="https://" /></label>
+				<label class="full">{t.demo.site}<input name="website" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="acme.com" /></label>
 				<label class="full">{t.demo.roles}<input name="target_roles" placeholder={t.demo.rolesHint} /></label>
 				<label class="full">{t.demo.targets}<textarea name="target_companies" rows="3"></textarea></label>
 				<button class="btn" type="submit">{t.demo.send}</button>
@@ -131,25 +116,11 @@ const t = home[lang];
 			</form>
 		</div>
 	</section>
-
-	<footer class="wrap">
-		<p class="mark">GoToDACH</p>
-		<p>Teimuraz Gogodze, Schlossstraße 28, 60486 Frankfurt am Main<br /><a href="tel:+4915775377785">+49 1577 5377785</a></p>
-		<p><a href={t.links.legal}>{t.foot.legal}</a><a href={t.links.privacy}>{t.foot.privacy}</a><a href="https://www.linkedin.com/in/teimuraz/">LinkedIn</a></p>
-	</footer>
 </div>
 
 <style is:global>
-	html { scroll-behavior: smooth; scroll-padding-top: 96px; background: #05070d; }
-	body { margin: 0; background: #05070d; }
-	.nh {
-		--night: #05070d; --slate: #111725; --line: #2a3347; --ivory: #f4f1ea; --mist: #a9b2c4; --copper: #d98a54; --gold: #ffd480;
-		background: var(--night); color: var(--ivory); font: 400 18px/1.5 'Schibsted Grotesk Variable', 'Noto Sans', system-ui, sans-serif;
-	}
-	.nh *, .nh *::before { box-sizing: border-box; min-width: 0; }
 	.nh :is(h1, h2, h3, p, ul, ol, blockquote) { margin: 0; padding: 0; list-style: none; font-family: inherit; }
-	.nh a { color: inherit; }
-	.nh :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+	.nh * { min-width: 0; }
 	.nh h1, .nh h2 { font-weight: 500; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
 	.nh h1 { font-size: clamp(44px, 7.6vw, 124px); line-height: 0.94; }
 	.nh h1 span { display: block; color: var(--mist); }
@@ -157,18 +128,7 @@ const t = home[lang];
 	.nh h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 	.nh .wrap { max-width: 1440px; margin: 0 auto; padding: clamp(88px, 12vw, 180px) clamp(20px, 3.4vw, 56px) 0; }
 	.nh .lead { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; max-width: 36em; color: #d5d8e0; }
-	.nh .note { font-size: 14px; color: var(--mist); }
-	.nh .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 26px; border: 0; border-radius: 99px; background: var(--copper); color: #120a05; font: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background 0.2s; }
-	.nh .btn:hover { background: var(--gold); }
-	.nh .btn.small { min-height: 44px; padding: 8px 20px; font-size: 15px; }
 
-	.nh .bar { position: fixed; z-index: 5; inset: 16px clamp(12px, 2.4vw, 40px) auto; display: flex; align-items: center; gap: 28px; padding: 6px 6px 6px 24px; border-radius: 99px; background: rgb(17 23 37 / 0.72); backdrop-filter: blur(18px); font-size: 15px; }
-	.nh .bar a { text-decoration: none; }
-	.nh .mark { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-	.nh .bar nav { display: flex; gap: 24px; margin-right: auto; }
-	.nh .bar nav a, .nh .langs a { color: var(--mist); padding: 10px 0; }
-	.nh .bar nav a:hover, .nh .langs a:hover, .nh .langs [aria-current] { color: var(--ivory); }
-	.nh .langs { display: flex; gap: 14px; }
 
 	.nh .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
 	.nh .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -185,6 +145,7 @@ const t = home[lang];
 	.nh .side .note { margin: 8px 0 24px; }
 	.nh .me { display: flex; gap: 16px; align-items: center; font-size: 15px; line-height: 1.4; }
 	.nh .me img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+	.nh .me a { font-weight: 700; }
 	.nh .me span { color: var(--mist); }
 
 	.nh .problem > .lead { margin-top: 24px; }
@@ -206,8 +167,10 @@ const t = home[lang];
 	.nh .story > * { grid-area: 1 / 1; }
 	.nh .story > h2 { position: relative; z-index: 1; align-self: start; justify-self: center; width: 100%; max-width: 1440px; padding: 110px 54% 0 clamp(20px, 3.4vw, 56px); }
 	.nh .stage { align-self: start; position: sticky; top: 0; height: 100vh; }
-	.nh .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.nh .stage canvas, .nh .tags { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.nh .stage .note { position: absolute; right: clamp(20px, 3.4vw, 56px); bottom: 20px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; background: rgb(5 7 13 / 0.8); }
+	.nh .tag { position: absolute; left: 0; top: 0; padding-bottom: 8px; opacity: 0; font-size: 14px; line-height: 1.3; text-align: center; color: var(--gold); white-space: nowrap; }
+	.nh .tag strong { display: block; font-size: 15px; font-weight: 600; color: var(--ivory); }
 	.nh .steps { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 200px clamp(20px, 3.4vw, 56px) 8vh; pointer-events: none; }
 	.nh .steps a { pointer-events: auto; }
 	.nh .step { min-height: 74vh; display: flex; align-items: center; }
@@ -247,6 +210,8 @@ const t = home[lang];
 	.nh .ex div > p:not(.note) { font-size: 20px; line-height: 1.4; }
 	.nh .ex .note { margin-top: 10px; }
 	.nh .ex .won { color: var(--gold); font-weight: 500; }
+	.nh .letter > p { margin: 18px clamp(4px, 2vw, 40px) 0; font-size: 16px !important; color: #c6cbd6; }
+	.nh .letter span { color: var(--mist); }
 	.nh .ex blockquote { background: var(--ivory); color: #171a22; border-radius: 24px; padding: clamp(24px, 2.6vw, 40px); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; white-space: pre-line; }
 
 	.nh .faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px; }
@@ -271,15 +236,20 @@ const t = home[lang];
 	.nh form .btn:hover { background: #2c3448; }
 	.nh form p.full { font-size: 15px; color: #54565f; }
 
-	.nh footer.wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; padding-block: 56px 72px; font-size: 15px; color: var(--mist); }
-	.nh footer .mark { color: var(--ivory); }
-	.nh footer p:last-child { display: flex; gap: 22px; }
+
+	/* Still pictures where the browser has no fast graphics */
+	.nh.flat canvas { display: none; }
+	.nh.flat .hero { background: url(/map/hero.webp) center / cover; }
+	.nh.flat .stage { background: center / cover; }
+	.nh.flat .stage[data-step='0'] { background-image: url(/map/step-0.webp); }
+	.nh.flat .stage[data-step='1'] { background-image: url(/map/step-1.webp); }
+	.nh.flat .stage[data-step='2'] { background-image: url(/map/step-2.webp); }
+	.nh.flat .stage[data-step='3'] { background-image: url(/map/step-3.webp); }
 
 	@media (max-width: 859px) {
-		.nh .bar { gap: 14px; padding-left: 18px; }
-		.nh .bar nav { display: none; }
-		.nh .bar .langs { margin-left: auto; }
-		.nh .hero::after { background: linear-gradient(transparent 24%, rgb(5 7 13 / 0.94) 37%, var(--night) 44%); }
+		.nh.flat .hero { background: url(/map/hero.webp) 100% 0 / auto 44svh no-repeat; }
+		.nh.flat .stage { background: var(--night) 100% 60% / auto 44svh no-repeat; }
+					.nh .hero::after { background: linear-gradient(transparent 24%, rgb(5 7 13 / 0.94) 37%, var(--night) 44%); }
 		.nh .hero-in { padding: max(33svh, 230px) 20px 32px; }
 		.nh h1 { font-size: clamp(36px, 10.4vw, 72px); }
 		.nh .hero .lead { font-size: 17px; }
@@ -293,13 +263,15 @@ const t = home[lang];
 		.nh .side .note { order: 3; margin: 6px 0 18px; }
 		.nh .act p { order: 4; max-width: none; }
 		.nh .me { order: 5; margin-top: 24px; }
+		.nh .funnel li { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; }
+		.nh .funnel li:nth-child(1) { font-size: min(50px, 13.4vw); }
 		.nh .pains { grid-template-columns: 1fr; gap: 34px; }
 		/* The map is an opaque panel on top; the steps scroll underneath it and never cross the lights. */
 		.nh .story { display: block; }
 		.nh .story > h2 { padding: 0 20px 14px; }
 		.nh .stage { z-index: 2; height: 56svh; background: var(--night); }
 		.nh .stage::after { content: ''; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(var(--night), transparent); }
-		.nh .stage canvas { top: 68px; height: calc(100% - 92px); }
+		.nh .stage canvas, .nh .tags { top: 68px; height: calc(100% - 92px); }
 		.nh .stage .note { bottom: 0; left: 20px; right: 20px; font-size: 13px; }
 		.nh .steps { padding: 0 20px; }
 		.nh .step { min-height: 52svh; align-items: flex-start; padding-top: 30px; }
@@ -308,12 +280,10 @@ const t = home[lang];
 	}
 	@media (max-width: 480px) {
 		.nh form { grid-template-columns: 1fr; }
-		.nh .bar .btn { padding-inline: 16px; }
-		.nh .faq details p { padding-right: 0; }
+			.nh .faq details p { padding-right: 0; }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		html { scroll-behavior: auto; }
-		.nh * { transition: none !important; }
+			.nh * { transition: none !important; }
 	}
 </style>
 

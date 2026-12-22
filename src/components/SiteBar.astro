@@ -1,0 +1,87 @@
+---
+// Menüleiste für alle Seiten. Auf der Startseite springt sie zu den Abschnitten, sonst zu den Unterseiten.
+import { alternatePath, localePath, stripLang, useTranslations } from '../i18n/utils';
+import { languages, type Lang } from '../i18n/ui';
+import { home } from '../data/home';
+import mark from '../assets/mark.png';
+
+const { lang, front = false } = Astro.props as { lang: Lang; front?: boolean };
+const t = useTranslations(lang);
+const n = home[lang].nav;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = front
+	? [['#problem', n.problem], ['#how', n.how], ['#offer', n.offer], ['#faq', n.faq]]
+	: ([['go-to-market', 'nav.goToMarket'], ['talent', 'nav.talent'], ['renewable-energy', 'nav.renewable'], ['about', 'nav.about'], ['contact', 'nav.contact']] as const).map(([p, k]) => [localePath(lang, p), t(k)]);
+const codes = Object.keys(languages) as Lang[];
+const bare = stripLang(Astro.url.pathname);
+---
+
+<header class="bar">
+	<a class="mark" href={front ? '#top' : localePath(lang)}><img src={mark.src} width={mark.width} height={mark.height} alt="" />GoToDACH</a>
+	<nav aria-label={t('nav.main')}>
+		{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+	</nav>
+	<div class="langs">
+		{codes.map((c) => <a href={alternatePath(bare, c)} hreflang={c} lang={c} title={languages[c]} aria-current={c === lang ? 'true' : undefined}>{c.toUpperCase()}</a>)}
+	</div>
+	<a class="btn" href={front ? '#demo' : `${localePath(lang)}#demo`}>{n.cta}</a>
+	<details>
+		<summary aria-label={t('nav.main')}><span></span></summary>
+		<div>
+			{links.map(([href, label]) => <a href={href}>{label}</a>)}
+			<p>{codes.map((c) => <a href={alternatePath(bare, c)} hreflang={c} lang={c}>{languages[c]}</a>)}</p>
+		</div>
+	</details>
+</header>
+
+<style>
+	.bar { position: fixed; z-index: 5; inset: 16px clamp(12px, 2.4vw, 40px) auto; display: flex; align-items: center; gap: 28px; padding: 6px 6px 6px 22px; border-radius: 99px; background: rgb(17 23 37 / 0.78); backdrop-filter: blur(18px); font-size: 15px; view-transition-name: bar; }
+	a { text-decoration: none; }
+	.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+	.mark img { flex: none; width: auto; max-width: none; height: 20px; }
+	nav { display: flex; gap: 24px; margin-right: auto; }
+	nav a, .langs a { padding: 10px 0; color: var(--mist); }
+	:is(nav, .langs) a:is(:hover, [aria-current]) { color: var(--ivory); }
+	.langs { display: flex; gap: 14px; }
+	.btn { min-height: 44px; padding: 8px 20px; font-size: 15px; white-space: nowrap; }
+	details, details p { display: none; }
+	@media (max-width: 1019px) {
+		.bar { gap: 12px; padding-left: 18px; }
+		nav { display: none; }
+		.langs { margin-left: auto; }
+		details { display: block; }
+		summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; background: #232d42; cursor: pointer; list-style: none; }
+		summary::-webkit-details-marker { display: none; }
+		summary span { width: 18px; height: 8px; border-block: 2px solid var(--ivory); transition: height 0.2s; }
+		[open] summary span { height: 2px; border-bottom: 0; }
+		details div { position: absolute; top: calc(100% + 8px); inset-inline: 0; display: grid; padding: 14px 24px; border-radius: 28px; background: #111725; }
+		details div a { padding: 13px 0; font-size: 21px; font-weight: 500; }
+		details div > a + a { border-top: 1px solid var(--line); }
+	}
+	@media (max-width: 379px) {
+		.langs { display: none; }
+		.btn { margin-left: auto; }
+		details p { display: flex; flex-wrap: wrap; gap: 0 22px; border-top: 1px solid var(--line); }
+		details div p a { font-size: 17px; color: var(--mist); }
+	}
+	@media (max-width: 479px) {
+		.bar { gap: 9px; padding-left: 14px; }
+		.mark { font-size: 0; gap: 0; }
+		.mark img { height: 24px; }
+		.langs { gap: 10px; font-size: 14px; margin-left: 4px; margin-right: auto; }
+		.btn { padding-inline: 14px; font-size: 14px; }
+	}
+</style>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>('.bar details')!;
+	document.addEventListener('click', (e) => {
+		const at = e.target as Element;
+		if (!menu.contains(at) || at.closest('.bar details a')) menu.open = false;
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape' || !menu.open) return;
+		menu.open = false;
+		menu.querySelector('summary')!.focus();
+	});
+</script>

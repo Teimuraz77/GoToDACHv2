@@ -1,7 +1,11 @@
-// All copy for the night-map homepage, English and German side by side.
-import { examplesDe, examplesEn, faqsDe, faqsEn } from './home-shared';
+// All copy for the homepage: English, German, Russian.
+import { examplesDe, examplesEn, examplesRu, faqsDe, faqsEn, faqsRu } from './home-shared';
 
 const en = {
+	meta: {
+		title: 'GoToDACH: qualified meetings with decision makers in Germany, Austria and Switzerland',
+		text: 'You pick 60 companies. Lassolo finds a reason to write to each one, and Temo works every reply. 3 qualified meetings in 4 weeks, or 4 more weeks free.',
+	},
 	nav: { problem: 'The problem', how: 'How it works', offer: 'Offer', faq: 'FAQ', cta: 'Book a call' },
 	hero: {
 		title: ['Your team is ready to sell in DACH.', 'Your pipeline isn’t.'],
@@ -71,10 +75,11 @@ const en = {
 		title: 'One company, cold to calendar',
 		note: 'Illustration with invented companies.',
 		tabs: 'Example companies',
+		inWords: 'In English',
 		reason: 'The reason',
 		reply: 'The reply',
 		result: 'The meeting',
-		live: 'On the call I run three of your targets through Lassolo live. You keep the three reasons, whether you book or not.',
+		live: 'On the call I run three of your targets through Lassolo live. You keep the three reasons, whether you hire me or not.',
 	},
 	faqTitle: 'Questions',
 	demo: {
@@ -85,15 +90,18 @@ const en = {
 		rolesHint: 'e.g. heads of IT at German mid-sized manufacturers', targets: 'Up to three target companies (optional)',
 		send: 'Request the call', use: 'Used only to prepare the call.', privacy: 'Privacy policy', trap: 'Do not fill',
 	},
-	foot: { legal: 'Legal notice', privacy: 'Privacy' },
-	links: { legal: '/legal-notice', privacy: '/privacy', thanks: '/thanks' },
+	links: { about: '/about', privacy: '/privacy', thanks: '/thanks' },
 	form: 'demo',
-	vienna: 'Vienna',
+	cities: ['Leipzig', 'Stuttgart', 'Vienna'],
 	examples: examplesEn,
 	faqs: faqsEn,
 };
 
 const de: typeof en = {
+	meta: {
+		title: 'GoToDACH: qualifizierte Termine mit Entscheidern in Deutschland, Österreich und der Schweiz',
+		text: 'Sie wählen 60 Firmen. Lassolo findet für jede einen Anlass, Temo bearbeitet jede Antwort. 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
+	},
 	nav: { problem: 'Das Problem', how: 'So läuft es', offer: 'Angebot', faq: 'FAQ', cta: 'Gespräch buchen' },
 	hero: {
 		title: ['Ihr Team ist bereit, in DACH zu verkaufen.', 'Ihre Pipeline noch nicht.'],
@@ -163,10 +171,11 @@ const de: typeof en = {
 		title: 'Eine Firma, von kalt bis Kalender',
 		note: 'Veranschaulichung mit erfundenen Firmen.',
 		tabs: 'Beispielfirmen',
+		inWords: '',
 		reason: 'Der Anlass',
 		reply: 'Die Antwort',
 		result: 'Der Termin',
-		live: 'Im Gespräch lasse ich drei Ihrer Zielfirmen live durch Lassolo laufen. Die drei Anlässe behalten Sie, ob Sie buchen oder nicht.',
+		live: 'Im Gespräch lasse ich drei Ihrer Zielfirmen live durch Lassolo laufen. Die drei Anlässe behalten Sie, auch wenn Sie mich nicht beauftragen.',
 	},
 	faqTitle: 'Fragen',
 	demo: {
@@ -177,12 +186,107 @@ const de: typeof en = {
 		rolesHint: 'z. B. IT-Leiter im deutschen Mittelstand', targets: 'Bis zu drei Zielfirmen (optional)',
 		send: 'Gespräch anfragen', use: 'Nur zur Vorbereitung des Gesprächs.', privacy: 'Datenschutzerklärung', trap: 'Bitte nicht ausfüllen',
 	},
-	foot: { legal: 'Impressum', privacy: 'Datenschutz' },
-	links: { legal: '/de/impressum', privacy: '/de/datenschutz', thanks: '/de/danke' },
+	links: { about: '/de/ueber-temo', privacy: '/de/datenschutz', thanks: '/de/danke' },
 	form: 'demo-de',
-	vienna: 'Wien',
+	cities: ['Leipzig', 'Stuttgart', 'Wien'],
 	examples: examplesDe as unknown as typeof examplesEn,
 	faqs: faqsDe,
 };
 
-export const home = { en, de };
+const ru: typeof en = {
+	meta: {
+		title: 'GoToDACH: встречи с теми, кто принимает решения в Германии, Австрии и Швейцарии',
+		text: 'Вы выбираете 60 компаний. Lassolo находит повод написать каждой, Темо работает с каждым ответом. 3 квалифицированные встречи за 4 недели или ещё 4 недели бесплатно.',
+	},
+	nav: { problem: 'Проблема', how: 'Как это работает', offer: 'Предложение', faq: 'Вопросы', cta: 'Созвониться' },
+	hero: {
+		title: ['Ваша команда готова продавать в DACH.', 'А воронка пока нет.'],
+		text: 'Lassolo, мой инструмент для исследований, находит повод написать каждой компании и готовит первое сообщение. Отправляет его ваша команда или я, и тогда я работаю с каждым ответом, пока вы не поговорите с человеком, который принимает решения в Германии, Австрии или Швейцарии.',
+		cta: 'Записаться на 20 минут',
+		hook: 'На звонке я прямо при вас проверю в Lassolo три ваши целевые компании. Три повода для письма останутся у вас, даже если вы меня не наймёте.',
+		promise: 'Если я ваш сеттер: 3 квалифицированные встречи за 4 недели или ещё 4 недели бесплатно.',
+		means: 'Квалифицированная встреча: состоявшийся разговор с тем, кто принимает решение о покупке или прямо на него влияет.',
+		who: 'ваш сеттер, если он вам нужен',
+		cv: 'Более 15 лет в B2B-продажах, в том числе в IBM и Salesforce. Живу во Франкфурте.',
+	},
+	problem: {
+		title: 'Где ваша воронка в DACH теряет клиентов',
+		text: 'Большинство обращений в Германию проваливается не на сделке, а задолго до первого звонка.',
+		note: 'Типичная воронка без сеттера. Иллюстрация, не реальные цифры.',
+		funnel: [
+			['Написали', 'Много сообщений'],
+			['Ответили', 'В основном тишина'],
+			['Интерес', '«Пришлите информацию»'],
+			['Подходят', 'Часто не тот человек'],
+			['Встреча', 'Ваш календарь, пока пустой'],
+		],
+		list: [
+			['Лучшие продавцы ищут адреса', 'Каждый час со списками и холодными письмами отнят у сделок.'],
+			['Немецкий сеттер: это месяцы', 'Найти, обучить, разогнать. А вы ещё не знаете, работает ли DACH вообще.'],
+			['Агентства дают встречи, а не покупателей', 'Календарь полон людей, которые не могут подписать договор.'],
+			['Письмо на английском, покупатель немец', 'Здесь охотнее покупают на своём языке.'],
+			['Нет причины отвечать сейчас', '«Короткий вопрос» на той же неделе приходит ещё двадцать раз.'],
+			['Руководство ждёт воронку в DACH', 'С каждым пустым месяцем следующее совещание тяжелее.'],
+		],
+		cost: 'Дороже всего другое: вы не знаете, плохой ли рынок DACH или с ним просто ещё никто толком не работал.',
+	},
+	how: {
+		title: 'Четыре недели, вид сверху',
+		steps: [
+			{ who: 'Вы', title: 'Выбираете 60 компаний.', text: 'Каждый огонёк: компания, которую вы хотите видеть клиентом. Все 60 выбираете вы.' },
+			{ who: 'Lassolo', title: 'У каждой находится повод.', text: 'Lassolo находит, что там только что произошло, со ссылкой на источник, и пишет первое сообщение на немецком.' },
+			{ who: 'Ваша команда или Темо', title: 'Сообщения уходят по одному.', text: 'Потом напоминания. Если ваш сеттер я, на каждый ответ реагирую в течение одного рабочего дня.' },
+			{ who: 'Ваш календарь', title: 'Если я ваш сеттер, загорятся минимум три.', text: 'Встречи с теми, кто принимает решение о покупке или прямо на него влияет. Если их меньше трёх, работаю ещё четыре недели бесплатно.' },
+		],
+		note: 'Иллюстрация. На карте города, а не реальные клиенты.',
+		meeting: 'Встреча',
+	},
+	offer: {
+		title: 'Lassolo готовит почву. Разговор ведёт ваша команда или я.',
+		diy: {
+			name: 'Lassolo и ваша команда',
+			title: 'Автоматические исследования и первые сообщения',
+			list: ['Находит, что только что произошло в каждой компании, с источником', 'Пишет первое сообщение на немецком или английском', 'Ваша команда отправляет, напоминает и назначает встречи'],
+			price: 'от 9 €',
+			priceNote: 'разовый платёж, первые 3 кредита бесплатно',
+			cta: 'Попробовать Lassolo бесплатно',
+			extra: 'Ответы приходят, а времени на них нет?',
+			takeover: 'Я возьму ваш список.',
+		},
+		setter: {
+			name: 'Темо как ваш сеттер',
+			title: '60 компаний, 4 недели, минимум 3 квалифицированные встречи',
+			list: ['Всё, что делает Lassolo, проверено мной', 'Отправляю, напоминаю, отвечаю и отбираю', 'Встречи в вашем календаре или ещё 4 недели бесплатно', 'Исследования, сообщения и ответы остаются у вас, плюс 200 кредитов Lassolo'],
+			price: '2 690 €',
+			priceNote: 'пилотная цена 1 440 € для первых 3 клиентов',
+			cta: 'Записаться на 20 минут',
+			extra: 'Квалифицированная встреча: состоявшийся разговор с тем, кто принимает решение о покупке или прямо на него влияет.',
+		},
+	},
+	sample: {
+		title: 'Одна компания: от холодного контакта до календаря',
+		note: 'Иллюстрация, компании вымышленные.',
+		tabs: 'Примеры компаний',
+		inWords: 'По-русски',
+		reason: 'Повод',
+		reply: 'Ответ',
+		result: 'Встреча',
+		live: 'На звонке я прямо при вас проверю в Lassolo три ваши целевые компании. Три повода останутся у вас, даже если вы меня не наймёте.',
+	},
+	faqTitle: 'Вопросы',
+	demo: {
+		title: '20 минут на звонок.',
+		text: 'Назовите до трёх компаний, до которых хотите достучаться. На звонке проверю их в Lassolo прямо при вас.',
+		mail: 'Или напишите на',
+		name: 'Ваше имя', email: 'Рабочая почта', site: 'Сайт компании', roles: 'С кем вы хотите говорить в DACH?',
+		rolesHint: 'например, ИТ-директора немецких компаний', targets: 'До трёх целевых компаний (необязательно)',
+		send: 'Запросить звонок', use: 'Нужно только для подготовки к звонку.', privacy: 'Политика конфиденциальности', trap: 'Не заполнять',
+	},
+	links: { about: '/ru/about', privacy: '/ru/privacy', thanks: '/ru/thanks' },
+	form: 'demo-ru',
+	cities: ['Лейпциг', 'Штутгарт', 'Вена'],
+	examples: examplesRu,
+	faqs: faqsRu,
+};
+
+export const home = { en, de, ru };

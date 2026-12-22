@@ -1,12 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import NightHome from '../components/NightHome.astro';
+import { home } from '../data/home';
+
+const t = home.en;
+const faq = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
-<Layout
-	title="GoToDACH · Qualified meetings with German decision makers"
-	description="Lassolo finds the reason and drafts the opener. Temo sends, follows up and works every reply until a qualified meeting with a German decision maker is in your calendar."
-	bare
->
+<Layout front title={t.meta.title} description={t.meta.text} extraLd={faq}>
 	<NightHome lang="en" />
 </Layout>

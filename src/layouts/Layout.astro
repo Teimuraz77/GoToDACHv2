@@ -1,11 +1,9 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import SiteBar from '../components/SiteBar.astro';
 import Footer from '../components/Footer.astro';
 import { alternatePath, getLangFromUrl, stripLang, useTranslations } from '../i18n/utils';
 import { defaultLang, languages, ogLocales, type Lang } from '../i18n/ui';
-import { getImage } from 'astro:assets';
-import temo from '../assets/temo.jpg';
 
 interface Props {
   title: string;
@@ -13,24 +11,26 @@ interface Props {
   noindex?: boolean;
   // Nur diese Sprachen als hreflang-Alternativen nennen (für Seiten, die noch nicht übersetzt sind)
   alternateLangs?: Lang[];
-  // Ohne die alte Kopf- und Fußzeile (neue Startseite bringt eigene mit)
-  bare?: boolean;
+  // Startseite: Menü springt zu den Abschnitten
+  front?: boolean;
+  // Weitere strukturierte Daten, z. B. die FAQ
+  extraLd?: object;
 }
 
-const { title, description, noindex = false, alternateLangs, bare = false } = Astro.props;
+const { title, description, noindex = false, alternateLangs, front = false, extraLd } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const barePath = stripLang(Astro.url.pathname);
 const langCodes = alternateLangs ?? (Object.keys(languages) as Lang[]);
-const ogImage = await getImage({ src: temo, width: 1200, format: 'jpg' });
-const ogImageUrl = new URL(ogImage.src, Astro.site);
+const ogImageUrl = new URL(`/og-${lang}.jpg`, Astro.site);
 
 // Strukturierte Daten für Suchmaschinen: nur belegte Fakten aus Impressum und Über-Temo-Seite.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'GoToDACH',
-  url: 'https://gotodach.com',
+  url: 'https://www.gotodach.com/',
+  image: ogImageUrl.href,
   email: 'temo@gotodach.com',
   telephone: '+49 1577 5377785',
   address: {
@@ -58,7 +58,7 @@ const jsonLd = {
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/png" href="/favicon.png" />
-		<meta name="theme-color" content="#0e1a2e" />
+		<meta name="theme-color" content="#05070d" />
 		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonical} />
 		<meta property="og:type" content="website" />
@@ -67,22 +67,25 @@ const jsonLd = {
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:locale" content={ogLocales[lang]} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		{extraLd && <script type="application/ld+json" set:html={JSON.stringify(extraLd)} />}
 		{langCodes.map((code) => (
 			<link rel="alternate" hreflang={code} href={new URL(alternatePath(barePath, code), Astro.site)} />
 		))}
 		<link rel="alternate" hreflang="x-default" href={new URL(alternatePath(barePath, defaultLang), Astro.site)} />
 		<title>{title}</title>
 	</head>
-	<body>
+	<body class={front ? undefined : 'sub'}>
 		<a class="skip" href="#inhalt">{useTranslations(lang)('nav.skip')}</a>
-		{!bare && <Header />}
+		<SiteBar lang={lang} front={front} />
 		<main id="inhalt">
 			<slot />
 		</main>
-		{!bare && <Footer />}
+		<Footer lang={lang} />
 	</body>
 </html>
 
@@ -90,9 +93,10 @@ const jsonLd = {
 	.skip {
 		position: absolute;
 		left: 1rem;
-		top: -3rem;
+		top: -6rem;
 		background: var(--color-paper);
 		color: var(--color-base);
+		border-radius: 8px;
 		padding: 0.5rem 0.75rem;
 		z-index: 10;
 	}

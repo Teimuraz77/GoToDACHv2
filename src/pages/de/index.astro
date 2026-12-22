@@ -1,12 +1,16 @@
 ---
-// Deutsche Startseite im Nachtkarten-Stil (Spiegel von src/pages/index.astro).
 import Layout from '../../layouts/Layout.astro';
 import NightHome from '../../components/NightHome.astro';
-import { useTranslations } from '../../i18n/utils';
+import { home } from '../../data/home';
 
-const t = useTranslations('de');
+const t = home.de;
+const faq = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
-<Layout bare title={t('meta.home.title')} description={t('meta.home.description')}>
+<Layout front title={t.meta.title} description={t.meta.text} extraLd={faq}>
 	<NightHome lang="de" />
 </Layout>
