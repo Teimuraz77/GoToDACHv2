@@ -83,7 +83,7 @@ const t = home[lang];
 					<ul>{o.list.map((x) => <li>{x}</li>)}</ul>
 					<p class="price"><strong>{o.price}</strong> {o.priceNote}</p>
 					<a class="btn" href={i ? 'https://lassolo.com' : '#demo'}>{o.cta}</a>
-					<p class="extra">{o.extra}</p>
+					<p class="extra">{o.extra}{i ? <> <a href="#setter">{t.offer.diy.takeover}</a></> : null}</p>
 				</article>
 			))}
 		</div>
