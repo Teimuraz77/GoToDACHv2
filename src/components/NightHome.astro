@@ -32,11 +32,15 @@ const t = home[lang];
 			<div class="hero-row">
 				<div>
 					<p class="lead">{t.hero.text}</p>
-					<div class="act"><a class="btn" href="#demo">{t.hero.cta}</a><p>{t.hero.promise}</p></div>
+					<div class="act"><a class="btn" href="#demo">{t.hero.cta}</a><p>{t.hero.hook}</p></div>
 				</div>
-				<div class="me">
+				<div class="side">
+					<p class="promise">{t.hero.promise}</p>
+					<p class="note">{t.hero.means}</p>
+					<div class="me">
 					<Image src={portrait} alt="Temo Gogodze" width={128} height={128} />
 					<p><strong>Temo Gogodze</strong>, {t.hero.who}<br /><span>{t.hero.cv}</span></p>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -56,9 +60,9 @@ const t = home[lang];
 	</section>
 
 	<section class="story" id="how">
+		<h2>{t.how.title}</h2>
 		<div class="stage"><canvas aria-hidden="true"></canvas><p class="note">{t.how.note}</p></div>
 		<div class="steps">
-			<h2>{t.how.title}</h2>
 			{t.how.steps.map((s) => (
 				<div class="step"><div>
 					<p class="who">{s.who === 'Lassolo' ? <a href="https://lassolo.com">Lassolo</a> : s.who}</p>
@@ -168,14 +172,18 @@ const t = home[lang];
 
 	.nh .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
 	.nh .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-	.nh .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 62%, var(--night)), linear-gradient(100deg, rgb(5 7 13 / 0.8) 28%, transparent 62%); pointer-events: none; }
+	.nh .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgb(5 7 13 / 0.86) 68%, var(--night)), linear-gradient(100deg, rgb(5 7 13 / 0.8) 28%, transparent 62%); pointer-events: none; }
 	.nh .hero-in { position: relative; z-index: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 120px clamp(20px, 3.4vw, 56px) 48px; pointer-events: none; }
 	.nh .hero-in a { pointer-events: auto; }
 	.nh .hero h1 { max-width: 10.6em; }
 	.nh .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px 64px; margin-top: clamp(24px, 3vw, 44px); }
-	.nh .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
-	.nh .act p { color: var(--gold); font-weight: 500; font-size: 17px; }
-	.nh .me { display: flex; gap: 16px; align-items: center; flex: 0 1 370px; font-size: 15px; line-height: 1.4; }
+	.nh .act { display: flex; align-items: center; gap: 14px 24px; margin-top: 26px; }
+	.nh .act .btn { flex: none; }
+	.nh .act p { font-size: 15px; line-height: 1.4; max-width: 25em; color: #d5d8e0; }
+	.nh .side { flex: 0 1 390px; }
+	.nh .promise { color: var(--gold); font-weight: 500; font-size: 21px; line-height: 1.25; }
+	.nh .side .note { margin: 8px 0 24px; }
+	.nh .me { display: flex; gap: 16px; align-items: center; font-size: 15px; line-height: 1.4; }
 	.nh .me img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 	.nh .me span { color: var(--mist); }
 
@@ -194,16 +202,16 @@ const t = home[lang];
 	.nh .pains p { margin-top: 10px; color: var(--mist); }
 	.nh .cost { margin-top: clamp(80px, 11vw, 170px); font-size: clamp(30px, 4.4vw, 68px); font-weight: 500; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
 
-	.nh .story { position: relative; margin-top: clamp(88px, 12vw, 180px); }
-	.nh .stage { position: sticky; top: 0; height: 100vh; }
+	.nh .story { display: grid; margin-top: clamp(88px, 12vw, 180px); }
+	.nh .story > * { grid-area: 1 / 1; }
+	.nh .story > h2 { position: relative; z-index: 1; align-self: start; justify-self: center; width: 100%; max-width: 1440px; padding: 110px 54% 0 clamp(20px, 3.4vw, 56px); }
+	.nh .stage { align-self: start; position: sticky; top: 0; height: 100vh; }
 	.nh .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-	.nh .stage .note { position: absolute; right: clamp(20px, 3.4vw, 56px); bottom: 24px; }
-	.nh .steps { position: relative; max-width: 1440px; margin: -100vh auto 0; padding: 0 clamp(20px, 3.4vw, 56px); pointer-events: none; }
+	.nh .stage .note { position: absolute; right: clamp(20px, 3.4vw, 56px); bottom: 20px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; background: rgb(5 7 13 / 0.8); }
+	.nh .steps { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 200px clamp(20px, 3.4vw, 56px) 8vh; pointer-events: none; }
 	.nh .steps a { pointer-events: auto; }
-	.nh .steps h2 { padding-top: 110px; max-width: 8em; }
-	.nh .step { min-height: 100vh; display: flex; align-items: center; }
-	.nh .step > div { max-width: 460px; }
-	.nh .step:nth-of-type(1) { min-height: 74vh; }
+	.nh .step { min-height: 74vh; display: flex; align-items: center; }
+	.nh .step > div { max-width: 430px; }
 	.nh .step .who { color: var(--gold); font-weight: 500; }
 	.nh .step h3 { font-size: clamp(34px, 3.8vw, 58px); line-height: 1.02; letter-spacing: -0.03em; margin: 12px 0 18px; }
 	.nh .step h3 + p { color: #d5d8e0; font-size: 19px; }
@@ -271,21 +279,30 @@ const t = home[lang];
 		.nh .bar { gap: 14px; padding-left: 18px; }
 		.nh .bar nav { display: none; }
 		.nh .bar .langs { margin-left: auto; }
-		.nh .hero::after { background: linear-gradient(transparent 22%, rgb(5 7 13 / 0.82) 48%, var(--night)); }
-		.nh .hero-in { padding: 33svh 20px 32px; }
+		.nh .hero::after { background: linear-gradient(transparent 24%, rgb(5 7 13 / 0.94) 37%, var(--night) 44%); }
+		.nh .hero-in { padding: max(33svh, 230px) 20px 32px; }
 		.nh h1 { font-size: clamp(36px, 10.4vw, 72px); }
 		.nh .hero .lead { font-size: 17px; }
 		.nh .hero .btn { padding-inline: 22px; font-size: 16px; }
 		.nh .hero-row { flex-direction: column; align-items: flex-start; }
-		.nh .me { flex: none; }
+		/* One column on phones: text, button, guarantee, then the live-research offer and Temo. */
+		.nh .hero-row { gap: 0; }
+		.nh .hero-row > div, .nh .hero .act { display: contents; }
+		.nh .hero .btn { order: 1; margin: 20px 0 18px; }
+		.nh .promise { order: 2; font-size: 18px; }
+		.nh .side .note { order: 3; margin: 6px 0 18px; }
+		.nh .act p { order: 4; max-width: none; }
+		.nh .me { order: 5; margin-top: 24px; }
 		.nh .pains { grid-template-columns: 1fr; gap: 34px; }
-		.nh .stage { height: 100svh; }
-		.nh .stage::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(5 7 13 / 0.88) 28%); }
-		.nh .stage canvas { height: 62%; bottom: auto; top: 6%; }
-		.nh .stage .note { z-index: 1; bottom: 12px; left: 20px; right: auto; }
-		.nh .steps { margin-top: -100svh; }
-		.nh .steps h2 { padding-top: 90px; }
-		.nh .step, .nh .step:nth-of-type(1) { min-height: 100svh; align-items: flex-end; padding-bottom: 56px; }
+		/* The map is an opaque panel on top; the steps scroll underneath it and never cross the lights. */
+		.nh .story { display: block; }
+		.nh .story > h2 { padding: 0 20px 14px; }
+		.nh .stage { z-index: 2; height: 56svh; background: var(--night); }
+		.nh .stage::after { content: ''; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(var(--night), transparent); }
+		.nh .stage canvas { top: 68px; height: calc(100% - 92px); }
+		.nh .stage .note { bottom: 0; left: 20px; right: 20px; font-size: 13px; }
+		.nh .steps { padding: 0 20px; }
+		.nh .step { min-height: 52svh; align-items: flex-start; padding-top: 30px; }
 		.nh .step h3 + p { font-size: 17px; }
 		.nh .offers, .nh .ex, .nh .faq, .nh .demo .wrap { grid-template-columns: 1fr; }
 	}

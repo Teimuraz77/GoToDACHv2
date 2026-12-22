@@ -168,7 +168,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const VIEWS = [
 	{ yaw: 0.0, pitch: 1.16, dist: 2.35 },
 	{ yaw: -0.28, pitch: 0.92, dist: 1.95 },
-	{ yaw: 0.22, pitch: 0.72, dist: 2.0 },
+	{ yaw: 0.22, pitch: 0.72, dist: 2.2 },
 	{ yaw: 0.06, pitch: 0.6, dist: 2.6 },
 ];
 
@@ -192,7 +192,7 @@ export function startMaps(root: HTMLElement) {
 
 	// How far the reader is through the steps: 0 at the first, 3 at the last.
 	const progress = () => {
-		const mid = innerHeight * (innerWidth < 860 ? 0.72 : 0.5);
+		const mid = innerHeight * (innerWidth < 860 ? 0.8 : 0.5);
 		const c = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
 		if (mid <= c[0]) return 0;
 		for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
@@ -206,7 +206,7 @@ export function startMaps(root: HTMLElement) {
 			const s = scrollY / innerHeight;
 			hero({
 				stage: 0.55, time: t, pointer,
-				view: { yaw: -0.34 + Math.sin(t * 0.09) * 0.07, pitch: 0.86 - (still ? 0 : s * 0.3), dist: small ? 2.5 : 1.82, tx: 0, tz: 0, cx: small ? 0.5 : 0.69, cy: small ? 0.25 : 0.47 },
+				view: { yaw: -0.34 + Math.sin(t * 0.09) * 0.07, pitch: 0.86 - (still ? 0 : s * 0.3), dist: small ? 3.1 : 1.82, tx: 0, tz: 0, cx: small ? 0.5 : 0.69, cy: small ? 0.215 : 0.44 },
 			});
 		}
 		const r = story.getBoundingClientRect();
@@ -217,7 +217,7 @@ export function startMaps(root: HTMLElement) {
 			const a = VIEWS[i], b = VIEWS[i + 1];
 			tale({
 				stage: shown, time: t,
-				view: { yaw: lerp(a.yaw, b.yaw, k), pitch: lerp(a.pitch, b.pitch, k), dist: lerp(a.dist, b.dist, k) * (small ? 1.12 : 1), tx: 0, tz: 0, cx: small ? 0.5 : lerp(0.68, 0.65, clamp(shown - 1)), cy: lerp(0.5, 0.58, clamp(shown - 2)) },
+				view: { yaw: lerp(a.yaw, b.yaw, k), pitch: lerp(a.pitch, b.pitch, k), dist: lerp(a.dist, b.dist, k) * (small ? 1.12 : 1), tx: 0, tz: 0, cx: small ? 0.5 : 0.69 - 0.04 * clamp(shown - 2), cy: lerp(0.5, 0.58, clamp(shown - 2)) },
 			});
 		}
 		requestAnimationFrame(tick);
