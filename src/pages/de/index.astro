@@ -1,12 +1,12 @@
 ---
-// Deutsche Startseite im neuen Warp-Stil (Spiegel von src/pages/index.astro).
+// Deutsche Startseite im Nachtkarten-Stil (Spiegel von src/pages/index.astro).
 import Layout from '../../layouts/Layout.astro';
-import RelaunchHomeDe from '../../components/RelaunchHomeDe.astro';
+import NightHome from '../../components/NightHome.astro';
 import { useTranslations } from '../../i18n/utils';
 
 const t = useTranslations('de');
 ---
 
 <Layout bare title={t('meta.home.title')} description={t('meta.home.description')}>
-	<RelaunchHomeDe />
+	<NightHome lang="de" />
 </Layout>
