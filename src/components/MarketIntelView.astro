@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import temo from '../assets/temo.jpg';
+import { home } from '../data/home';
 import { localePath, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -12,6 +13,8 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const thanks = localePath(lang, 'danke');
 const privacy = localePath(lang, 'datenschutz');
+// Outreach kommt von der Startseite, damit Preis und Bedingungen nur an einer Stelle stehen.
+const { setter } = home[lang].offer;
 
 const proof = [t('mi.proof.1'), t('mi.proof.2'), t('mi.proof.3'), t('mi.proof.4')];
 
@@ -24,7 +27,7 @@ const problems = [
 const steps = [
   { title: t('mi.steps.1.title'), text: t('mi.steps.1.text'), pkg: t('mi.pkg.1.title') },
   { title: t('mi.steps.2.title'), text: t('mi.steps.2.text'), pkg: t('mi.pkg.2.title') },
-  { title: t('mi.steps.3.title'), text: t('mi.steps.3.text'), pkg: t('mi.pkg.3.title') },
+  { title: t('mi.steps.3.title'), text: t('mi.steps.3.text'), pkg: setter.name },
 ];
 
 const packages = [
@@ -34,7 +37,6 @@ const packages = [
     price: t('mi.pkg.1.price'),
     meta: t('mi.pkg.1.meta'),
     items: [t('mi.pkg.1.item.1'), t('mi.pkg.1.item.2'), t('mi.pkg.1.item.3'), t('mi.pkg.1.item.4'), t('mi.pkg.1.item.5')],
-    credit: true,
     featured: false,
   },
   {
@@ -43,31 +45,27 @@ const packages = [
     price: t('mi.pkg.2.price'),
     meta: t('mi.pkg.2.meta'),
     items: [t('mi.pkg.2.item.1'), t('mi.pkg.2.item.2'), t('mi.pkg.2.item.3'), t('mi.pkg.2.item.4'), t('mi.pkg.2.item.5')],
-    credit: true,
     featured: true,
   },
   {
     id: 'outreach',
-    title: t('mi.pkg.3.title'),
-    price: t('mi.pkg.3.price'),
-    meta: t('mi.pkg.3.meta'),
-    listTitle: t('mi.pkg.3.listTitle'),
-    items: [
-      t('mi.pkg.3.item.1'),
-      t('mi.pkg.3.item.2'),
-      t('mi.pkg.3.item.3'),
-      t('mi.pkg.3.item.4'),
-      t('mi.pkg.3.item.5'),
-      t('mi.pkg.3.item.6'),
-    ],
+    title: setter.name,
+    price: setter.price,
+    meta: setter.priceNote,
+    items: [setter.title, ...setter.list, t('mi.pkg.3.scope')],
+    href: `${localePath(lang)}#offer`,
+    cta: t('mi.pkg.3.cta'),
     featured: false,
   },
 ];
 
-const faq = [1, 2, 3, 4, 5].map((n) => ({
-  q: t(`mi.faq.${n}.q` as Parameters<typeof t>[0]),
-  a: t(`mi.faq.${n}.a` as Parameters<typeof t>[0]),
-}));
+const faq = [
+  { q: t('mi.faq.1.q'), a: t('mi.faq.1.a') },
+  { q: t('mi.faq.2.q'), a: t('mi.faq.2.a') },
+  { q: t('mi.faq.3.q'), a: setter.extra },
+  { q: t('mi.faq.4.q'), a: t('mi.faq.4.a') },
+  { q: t('mi.faq.5.q'), a: t('mi.faq.5.a') },
+];
 
 // Werte bleiben in allen Sprachen gleich, damit Netlify alle Einsendungen in einem Formular sammelt.
 const markets = [
@@ -79,7 +77,7 @@ const markets = [
 const needs = [
   { value: 'snapshot', label: t('mi.form.need.snapshot') },
   { value: 'accounts', label: t('mi.form.need.accounts') },
-  { value: 'outreach', label: t('mi.form.need.outreach') },
+  { value: 'outreach', label: setter.name },
   { value: 'unsure', label: t('mi.form.need.unsure') },
 ];
 ---
@@ -152,15 +150,13 @@ const needs = [
 						<h3 id={`pkg-${pkg.id}`}>{pkg.title}</h3>
 						<p class="price">{pkg.price}</p>
 						<p class="meta">{pkg.meta}</p>
-						{pkg.credit && <p class="credit">{t('mi.pkg.credit')}</p>}
-						{pkg.listTitle && <h4 class="list-title">{pkg.listTitle}</h4>}
 						<ul>
 							{pkg.items.map((item) => (
 								<li>{item}</li>
 							))}
 						</ul>
-						<a class:list={['btn', pkg.featured ? 'primary' : 'secondary']} href="#contact">
-							{t('mi.cta.call')}
+						<a class:list={['btn', pkg.featured ? 'primary' : 'secondary']} href={pkg.href ?? '#contact'}>
+							{pkg.cta ?? t('mi.cta.call')}
 						</a>
 					</section>
 				))
@@ -495,25 +491,6 @@ const needs = [
 	.package .meta {
 		color: var(--color-muted);
 		font-size: 0.95rem;
-	}
-
-	.credit {
-		color: var(--color-gold);
-		font-size: 0.9rem;
-	}
-
-	.list-title {
-		margin: 0.4rem 0 0;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--color-line);
-		font-size: 0.95rem;
-		font-weight: 500;
-	}
-
-	.list-title + ul {
-		border-top: 0;
-		margin-top: 0;
-		padding-top: 0;
 	}
 
 	.package ul {

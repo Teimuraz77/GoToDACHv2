@@ -113,7 +113,7 @@ img { max-width: 100%; }
 .sub .page .btn.secondary:hover { background: #303c56; }
 .sub .page .package { border: 0; border-radius: 28px; padding: 30px; background: var(--slate); }
 .sub .page .package.featured { background: var(--copper); color: #150b05; }
-.sub .page .package.featured :is(.meta, .badge, .credit) { color: #150b05; }
+.sub .page .package.featured :is(.meta, .badge) { color: #150b05; }
 .sub .page .package.featured ul { border-color: rgb(21 11 5 / 0.3); }
 .sub .page .package.featured li::before { background: #150b05; }
 .sub .page .package.featured .btn { background: #150b05; color: var(--ivory); }
