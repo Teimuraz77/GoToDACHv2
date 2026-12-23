@@ -7,7 +7,7 @@ const t = home.de;
 const faq = {
 	'@context': 'https://schema.org',
 	'@type': 'FAQPage',
-	mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+	mainEntity: [t.who, ...t.faqs].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
 

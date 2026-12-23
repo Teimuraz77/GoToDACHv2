@@ -1,6 +1,4 @@
 @import "@fontsource-variable/schibsted-grotesk";
-/* Kyrillisch (RU): wird dank unicode-range nur geladen, wenn solche Zeichen vorkommen. */
-@import "@fontsource-variable/onest";
 
 :root {
   --night: #05070d;
@@ -36,7 +34,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font: 400 18px/1.5 "Schibsted Grotesk Variable", "Onest Variable", system-ui, sans-serif;
+  font: 400 18px/1.5 "Schibsted Grotesk Variable", system-ui, sans-serif;
 }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
@@ -105,22 +103,7 @@ img { max-width: 100%; }
 .sub :is(.hint, .privacy, .fallback) { font-size: 15px; color: var(--mist); }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* Marktanalyse: dieselben Bausteine, mit Paketen und FAQ */
-.sub .page .hero h1 { max-width: none; }
-.sub .page .hero .label { display: none; }
-.sub .page .btn { min-height: 52px; padding: 12px 26px; border: 0; border-radius: 99px; font-weight: 600; font-size: 17px; }
-.sub .page .btn.secondary { background: #232d42; color: var(--ivory); }
-.sub .page .btn.secondary:hover { background: #303c56; }
 .sub .page .package { border: 0; border-radius: 28px; padding: 30px; background: var(--slate); }
-.sub .page .package.featured { background: var(--copper); color: #150b05; }
-.sub .page .package.featured :is(.meta, .badge) { color: #150b05; }
-.sub .page .package.featured ul { border-color: rgb(21 11 5 / 0.3); }
-.sub .page .package.featured li::before { background: #150b05; }
-.sub .page .package.featured .btn { background: #150b05; color: var(--ivory); }
-.sub .page .price { font-size: 38px; letter-spacing: -0.03em; }
-.sub .page .wont { border: 0; border-radius: 28px; padding: 28px 30px; }
-.sub .page .steps li::before { border-color: var(--line); color: var(--gold); }
-.sub .page .steps li:not(:last-child)::after { border-color: var(--line); }
 
 @media (min-width: 640px) {
   .sub .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }

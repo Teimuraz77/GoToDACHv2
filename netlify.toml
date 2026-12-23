@@ -20,6 +20,73 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Market Intelligence ist seit Dez. 2026 entfernt: auf das Angebot der Startseite umleiten.
+[[redirects]]
+  from = "/market-intelligence"
+  to = "/#offer"
+  status = 301
+
+[[redirects]]
+  from = "/de/market-intelligence"
+  to = "/de/#offer"
+  status = 301
+
+[[redirects]]
+  from = "/ru/market-intelligence"
+  to = "/#offer"
+  status = 301
+
+# Russisch ist seit Dez. 2026 entfernt: jede Seite auf ihre englische Fassung umleiten.
+[[redirects]]
+  from = "/ru/about"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/contact"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/go-to-market"
+  to = "/go-to-market/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/legal-notice"
+  to = "/legal-notice/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/privacy"
+  to = "/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/renewable-energy"
+  to = "/renewable-energy/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/talent"
+  to = "/talent/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/thanks"
+  to = "/thanks/"
+  status = 301
+
+[[redirects]]
+  from = "/ru"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ru/*"
+  to = "/"
+  status = 301
+
 # Spanisch, Französisch und Georgisch sind seit Okt. 2026 entfernt: auf die englische Seite umleiten.
 # Die Slugs dieser Sprachen waren die englischen, daher passt :splat.
 # Die nackten Pfade (/es, /fr, /ka) stehen extra, damit sie sicher auf die Startseite führen.
@@ -57,12 +124,12 @@
 # Alte URLs dauerhaft umleiten.
 [[redirects]]
   from = "/en/kontakt"
-  to = "/contact"
+  to = "/contact/"
   status = 301
 
 [[redirects]]
   from = "/en/ueber-temo"
-  to = "/about"
+  to = "/about/"
   status = 301
 
 [[redirects]]
@@ -72,25 +139,25 @@
 
 [[redirects]]
   from = "/kontakt"
-  to = "/de/kontakt"
+  to = "/de/kontakt/"
   status = 301
 
 [[redirects]]
   from = "/ueber-temo"
-  to = "/de/ueber-temo"
+  to = "/de/ueber-temo/"
   status = 301
 
 [[redirects]]
   from = "/impressum"
-  to = "/de/impressum"
+  to = "/de/impressum/"
   status = 301
 
 [[redirects]]
   from = "/datenschutz"
-  to = "/de/datenschutz"
+  to = "/de/datenschutz/"
   status = 301
 
 [[redirects]]
   from = "/danke"
-  to = "/de/danke"
+  to = "/de/danke/"
   status = 301

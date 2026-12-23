@@ -8,10 +8,10 @@ import mark from '../assets/mark.png';
 const { lang, front = false } = Astro.props as { lang: Lang; front?: boolean };
 const t = useTranslations(lang);
 const n = home[lang].nav;
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const here = Astro.url.pathname;
 const links = front
 	? [['#problem', n.problem], ['#offer', n.offer], ['#faq', n.faq]]
-	: ([['go-to-market', 'nav.goToMarket'], ['talent', 'nav.talent'], ['renewable-energy', 'nav.renewable'], ['about', 'nav.about'], ['contact', 'nav.contact']] as const).map(([p, k]) => [localePath(lang, p), t(k)]);
+	: ([['go-to-market', 'nav.goToMarket'], ['about', 'nav.about'], ['contact', 'nav.contact']] as const).map(([p, k]) => [localePath(lang, p), t(k)]);
 const codes = Object.keys(languages) as Lang[];
 const bare = stripLang(Astro.url.pathname);
 ---

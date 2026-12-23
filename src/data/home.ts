@@ -1,13 +1,13 @@
-// All copy for the homepage: English, German, Russian. Rule: about 70% problem, 20% solution, 10% price.
+// All copy for the homepage: English, German. Rule: about 70% problem, 20% solution, 10% price.
 const en = {
 	meta: {
-		title: 'GoToDACH: qualified meetings with decision makers in Germany, Austria and Switzerland',
+		title: 'B2B appointment setting in Germany & DACH | GoToDACH',
 		text: 'You pick 60 companies. Lassolo finds a reason to write to each one, and Temo works every reply. 3 qualified meetings in 4 weeks, or 4 more weeks free.',
 	},
 	nav: { problem: 'The problem', offer: 'Offer', faq: 'FAQ', cta: 'Book a call' },
 	hero: {
 		title: ['Your team is ready to sell in DACH.', 'Your pipeline isn’t.'],
-		text: 'Most outreach into Germany doesn’t fail at the close. It fails long before anyone gets on a call.',
+		text: 'Most outbound into Germany doesn’t fail at the close. It fails long before anyone gets on a call.',
 		cta: 'Book a 20-minute call',
 		hook: 'Free on the call: I research three of your targets live.',
 		promise: 'With me as your setter: 3 qualified meetings in 4 weeks, or 4 more weeks free.',
@@ -17,7 +17,7 @@ const en = {
 		cost: 'You can’t tell if DACH is a bad market or a market nobody has worked properly yet.',
 		list: [
 			['A German setter takes months', 'To hire, to train, to ramp. All that before you know whether DACH works for you at all.'],
-			['Agencies book meetings, not buyers', 'A monthly bill for a full calendar of people who can’t sign.'],
+			['Lead generation agencies book meetings, not buyers', 'A monthly bill for a full calendar of people who can’t sign.'],
 			['The board wants DACH pipeline', 'Every empty month makes the next meeting harder.'],
 		],
 		title: 'Where your DACH pipeline leaks',
@@ -33,7 +33,7 @@ const en = {
 	},
 	offer: {
 		setter: {
-			name: 'Temo as your setter',
+			name: 'B2B appointment setting: Temo as your setter',
 			title: '60 companies, 4 weeks, at least 3 qualified meetings',
 			list: ['I check every message, send it and work every reply', 'You keep it all, plus 200 Lassolo credits'],
 			price: '2,690 €',
@@ -57,6 +57,11 @@ const en = {
 		de: 'Guten Tag Frau Berger,\nherzlichen Glückwunsch zum neuen Lager bei Leipzig. Mehr Fläche heißt meist auch mehr Touren, die geplant werden wollen. Wir helfen Logistikern, diese Planung in Tagen statt Wochen aufzusetzen. Hätten Sie nächste Woche 15 Minuten?',
 		own: 'In English: Hello Ms Berger, congratulations on the new warehouse near Leipzig. More space usually means more routes to plan. We help logistics companies set up that planning in days instead of weeks. Would you have 15 minutes next week?',
 	},
+	who: {
+		q: 'Who is this for?',
+		a: 'B2B and SaaS companies that want meetings in Germany, Austria or Switzerland and have no sales team there yet. If you need the whole market entry, start with the go-to-market packages.',
+		link: 'See the go-to-market packages',
+	},
 	faqs: [
 		{ q: 'Is cold outreach in Germany legal?', a: 'Messages go out one by one, always with a clear way to opt out. Before we start, you get a one-page note on the legal basis and the channels.' },
 		{ q: 'Who sends the messages, and do I approve them?', a: 'You approve them in batches of 15. If I hear nothing for three working days, the batch counts as approved and goes out. I write either openly as GoToDACH, from my own domain, or from a mailbox you set up for me, ideally on a separate subdomain. LinkedIn messages always come from my own profile.' },
@@ -69,20 +74,20 @@ const en = {
 		name: 'Your name', email: 'Work email', targets: 'Up to three target companies (optional)',
 		send: 'Request the call', use: 'Used only to prepare the call.', privacy: 'Privacy policy', trap: 'Do not fill',
 	},
-	links: { about: '/about', privacy: '/privacy', thanks: '/thanks' },
+	links: { about: '/about/', privacy: '/privacy/', thanks: '/thanks/', gtm: '/go-to-market/' },
 	form: 'demo',
 	cities: ['Leipzig', 'Stuttgart', 'Vienna'],
 };
 
 const de: typeof en = {
 	meta: {
-		title: 'GoToDACH: qualifizierte Termine mit Entscheidern in Deutschland, Österreich und der Schweiz',
+		title: 'B2B-Terminvereinbarung im DACH-Raum | GoToDACH',
 		text: 'Sie wählen 60 Firmen. Lassolo findet für jede einen Anlass, Temo bearbeitet jede Antwort. 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
 	},
 	nav: { problem: 'Das Problem', offer: 'Angebot', faq: 'FAQ', cta: 'Gespräch buchen' },
 	hero: {
 		title: ['Ihr Team ist bereit, in DACH zu verkaufen.', 'Ihre Pipeline noch nicht.'],
-		text: 'Die meiste Akquise in Deutschland scheitert nicht am Abschluss. Sie scheitert, lange bevor jemand telefoniert.',
+		text: 'Die meiste Kaltakquise in Deutschland scheitert nicht am Abschluss. Sie scheitert, lange bevor jemand telefoniert.',
 		cta: '20-Minuten-Gespräch buchen',
 		hook: 'Gratis im Gespräch: Ich recherchiere live drei Ihrer Zielfirmen.',
 		promise: 'Mit mir als Setter: 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
@@ -92,7 +97,7 @@ const de: typeof en = {
 		cost: 'Sie wissen nicht, ob DACH ein schlechter Markt ist oder ob ihn nur noch niemand richtig bearbeitet hat.',
 		list: [
 			['Ein deutscher Setter braucht Monate', 'Suchen, einarbeiten, hochfahren. Und das alles, bevor Sie wissen, ob DACH für Sie überhaupt funktioniert.'],
-			['Agenturen buchen Termine, keine Käufer', 'Jeden Monat eine Rechnung für einen vollen Kalender mit Leuten, die nicht unterschreiben können.'],
+			['Agenturen für Leadgenerierung buchen Termine, keine Käufer', 'Jeden Monat eine Rechnung für einen vollen Kalender mit Leuten, die nicht unterschreiben können.'],
 			['Die Geschäftsführung will DACH-Pipeline', 'Jeder leere Monat macht das nächste Meeting unangenehmer.'],
 		],
 		title: 'Wo Ihre DACH-Pipeline Kunden verliert',
@@ -108,7 +113,7 @@ const de: typeof en = {
 	},
 	offer: {
 		setter: {
-			name: 'Temo als Ihr Setter',
+			name: 'B2B-Terminvereinbarung: Temo als Ihr Setter',
 			title: '60 Firmen, 4 Wochen, mindestens 3 qualifizierte Termine',
 			list: ['Ich prüfe jede Nachricht, versende sie und bearbeite jede Antwort', 'Sie behalten alles, dazu 200 Lassolo-Credits'],
 			price: '2.690 €',
@@ -132,6 +137,11 @@ const de: typeof en = {
 		de: 'Guten Tag Frau Berger,\nherzlichen Glückwunsch zum neuen Lager bei Leipzig. Mehr Fläche heißt meist auch mehr Touren, die geplant werden wollen. Wir helfen Logistikern, diese Planung in Tagen statt Wochen aufzusetzen. Hätten Sie nächste Woche 15 Minuten?',
 		own: '',
 	},
+	who: {
+		q: 'Für wen ist das?',
+		a: 'Für B2B- und SaaS-Firmen, die Termine in Deutschland, Österreich oder der Schweiz wollen und dort noch kein Vertriebsteam haben. Wenn es um den ganzen Markteintritt geht, passen die Go-to-Market-Pakete besser.',
+		link: 'Zu den Go-to-Market-Paketen',
+	},
 	faqs: [
 		{ q: 'Ist Kaltakquise in Deutschland legal?', a: 'Nachrichten gehen einzeln raus, immer mit einem klaren Weg zur Abmeldung. Vor dem Start bekommen Sie eine einseitige Notiz zur Rechtsgrundlage und zu den Kanälen.' },
 		{ q: 'Wer versendet die Nachrichten, und gebe ich sie frei?', a: 'Sie geben sie in Paketen zu je 15 frei. Höre ich drei Werktage lang nichts, gilt das Paket als freigegeben und geht raus. Ich schreibe entweder offen als GoToDACH, von meiner eigenen Domain, oder aus einem Postfach, das Sie mir einrichten, am besten auf einer eigenen Subdomain. LinkedIn-Nachrichten kommen immer von meinem eigenen Profil.' },
@@ -144,84 +154,9 @@ const de: typeof en = {
 		name: 'Ihr Name', email: 'Geschäftliche E-Mail', targets: 'Bis zu drei Zielfirmen (optional)',
 		send: 'Gespräch anfragen', use: 'Nur zur Vorbereitung des Gesprächs.', privacy: 'Datenschutzerklärung', trap: 'Bitte nicht ausfüllen',
 	},
-	links: { about: '/de/ueber-temo', privacy: '/de/datenschutz', thanks: '/de/danke' },
+	links: { about: '/de/ueber-temo/', privacy: '/de/datenschutz/', thanks: '/de/danke/', gtm: '/de/go-to-market/' },
 	form: 'demo-de',
 	cities: ['Leipzig', 'Stuttgart', 'Wien'],
 };
 
-const ru: typeof en = {
-	meta: {
-		title: 'GoToDACH: встречи с теми, кто принимает решения в Германии, Австрии и Швейцарии',
-		text: 'Вы выбираете 60 компаний. Lassolo находит повод написать каждой, Темо работает с каждым ответом. 3 квалифицированные встречи за 4 недели или ещё 4 недели бесплатно.',
-	},
-	nav: { problem: 'Проблема', offer: 'Предложение', faq: 'Вопросы', cta: 'Созвониться' },
-	hero: {
-		title: ['Ваша команда готова продавать в DACH.', 'А воронка пока нет.'],
-		text: 'Большинство обращений в Германию проваливается не на сделке, а задолго до первого звонка.',
-		cta: 'Записаться на 20 минут',
-		hook: 'Бесплатно на звонке: прямо при вас изучу три ваши целевые компании.',
-		promise: 'Если я ваш сеттер: 3 квалифицированные встречи за 4 недели или ещё 4 недели бесплатно.',
-		cv: 'Более 15 лет в B2B-продажах, в том числе в IBM и Salesforce.',
-	},
-	problem: {
-		cost: 'Вы не знаете, плохой ли рынок DACH или с ним просто ещё никто толком не работал.',
-		list: [
-			['Немецкий сеттер: это месяцы', 'Найти, обучить, разогнать. И всё это до того, как вы узнаете, работает ли DACH для вас вообще.'],
-			['Агентства дают встречи, а не покупателей', 'Каждый месяц счёт за календарь, полный людей, которые не могут подписать договор.'],
-			['Руководство ждёт воронку в DACH', 'С каждым пустым месяцем следующее совещание тяжелее.'],
-		],
-		title: 'Где ваша воронка в DACH теряет клиентов',
-		steps: [
-			['Вы выбираете 60 компаний.', 'Список собирают ваши лучшие продавцы. Каждый час, потраченный на него, отнят у сделок.'],
-			['Вы пишете всем.', 'На английском, людям, которые охотнее покупают на немецком. И без причины отвечать сейчас: ваш «короткий вопрос» выглядит как все остальные на этой неделе.'],
-			['Почти все остаются тёмными.', 'Кто-то отвечает: «Пришлите информацию». Или это не тот человек. Календарь пуст, и вы не знаете почему.'],
-			['Если я ваш сеттер, загорятся минимум три.', ''],
-		],
-		replies: ['«Пришлите информацию»', '«Это не ко мне»', '«Не сейчас»'],
-		meeting: 'Встреча',
-		note: 'Иллюстрация. На карте города, а не реальные клиенты.',
-	},
-	offer: {
-		setter: {
-			name: 'Темо как ваш сеттер',
-			title: '60 компаний, 4 недели, минимум 3 квалифицированные встречи',
-			list: ['Проверяю и отправляю каждое сообщение, работаю с каждым ответом', 'Всё остаётся у вас, плюс 200 кредитов Lassolo'],
-			price: '2 690 €',
-			priceNote: 'пилотная цена 1 440 € для первых 3 клиентов',
-			cta: 'Записаться на 20 минут',
-			extra: 'Квалифицированная встреча: состоявшийся разговор с тем, кто принимает решение о покупке или прямо на него влияет. Если их меньше 3, вы получаете ещё 4 недели бесплатно.',
-		},
-		diy: {
-			name: 'Lassolo и ваша команда',
-			title: 'Мой инструмент находит повод и готовит сообщение на немецком. Отправляет его ваша команда.',
-			price: 'от 9 €',
-			priceNote: 'разовый платёж, первые 3 кредита бесплатно',
-			cta: 'Попробовать Lassolo бесплатно',
-		},
-	},
-	faqTitle: 'Вопросы',
-	example: {
-		q: 'Как выглядит такое сообщение?',
-		note: 'Иллюстрация, компания вымышленная.',
-		reason: 'Повод: в прошлом месяце компания открыла второй склад под Лейпцигом и набирает туда 40 человек.',
-		de: 'Guten Tag Frau Berger,\nherzlichen Glückwunsch zum neuen Lager bei Leipzig. Mehr Fläche heißt meist auch mehr Touren, die geplant werden wollen. Wir helfen Logistikern, diese Planung in Tagen statt Wochen aufzusetzen. Hätten Sie nächste Woche 15 Minuten?',
-		own: 'По-русски: Здравствуйте, госпожа Бергер! Поздравляю с новым складом под Лейпцигом. Больше площадей обычно значит и больше маршрутов, которые нужно планировать. Мы помогаем логистическим компаниям наладить это планирование за дни, а не за недели. Найдётся 15 минут на следующей неделе?',
-	},
-	faqs: [
-		{ q: 'Законны ли холодные обращения в Германии?', a: 'Сообщения уходят по одному, и в каждом есть понятный способ отказаться. До старта вы получаете страницу с пояснением: правовое основание и каналы.' },
-		{ q: 'Кто отправляет сообщения и согласую ли я их?', a: 'Вы согласуете их партиями по 15. Если за три рабочих дня от вас нет ответа, партия считается согласованной и уходит. Я пишу либо открыто от имени GoToDACH, со своего домена, либо с почтового ящика, который вы для меня заведёте, лучше на отдельном поддомене. Сообщения в LinkedIn всегда идут с моего личного профиля.' },
-		{ q: 'Что будет после четырёх недель?', a: 'У вас остаются все исследования, сообщения и ответы, а также 200 кредитов Lassolo, чтобы продолжать самостоятельно. Второй раунд возможен, но никогда не начинается автоматически.' },
-	],
-	demo: {
-		title: '20 минут на звонок.',
-		text: 'Назовите до трёх компаний, до которых хотите достучаться. Я изучу их прямо на звонке. Результаты остаются у вас, даже если вы меня не наймёте.',
-		mail: 'Или напишите на',
-		name: 'Ваше имя', email: 'Рабочая почта', targets: 'До трёх целевых компаний (необязательно)',
-		send: 'Запросить звонок', use: 'Нужно только для подготовки к звонку.', privacy: 'Политика конфиденциальности', trap: 'Не заполнять',
-	},
-	links: { about: '/ru/about', privacy: '/ru/privacy', thanks: '/ru/thanks' },
-	form: 'demo-ru',
-	cities: ['Лейпциг', 'Штутгарт', 'Вена'],
-};
-
-export const home = { en, de, ru };
+export const home = { en, de };

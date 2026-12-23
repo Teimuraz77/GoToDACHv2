@@ -1,5 +1,5 @@
 ---
-// Homepage "night map", used by /, /de/ and /ru/. Copy lives in src/data/home.ts.
+// Homepage "night map", used by / and /de/. Copy lives in src/data/home.ts.
 import { Image } from 'astro:assets';
 import portrait from '../assets/temo-portrait.jpg';
 import { home } from '../data/home';
@@ -74,6 +74,10 @@ const t = home[lang];
 	<section class="wrap faq" id="faq">
 		<h2>{t.faqTitle}</h2>
 		<div>
+			<details>
+				<summary>{t.who.q}</summary>
+				<p>{t.who.a} <a href={t.links.gtm}>{t.who.link}</a></p>
+			</details>
 			<details>
 				<summary>{t.example.q}</summary>
 				<p>{t.example.reason}</p>

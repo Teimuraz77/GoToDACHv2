@@ -57,6 +57,14 @@ const humanityUpdate = 'Humanity Update';
 		<p>{c.way}</p>
 	</section>
 
+	<section class="block">
+		<h2>{t('about.more.title')}</h2>
+		<ul>
+			<li><a href={localePath(lang, 'renewable-energy')}>{t('nav.renewable')}</a></li>
+			<li><a href={localePath(lang, 'talent')}>GoToDACH Talent</a></li>
+		</ul>
+	</section>
+
 	<section class="block photo">
 		<figure class="portrait">
 			<Image src={temo} alt={photoAlt} widths={[640, 960, 1280]} sizes="(min-width: 48rem) 40rem, 100vw" quality={90} />
