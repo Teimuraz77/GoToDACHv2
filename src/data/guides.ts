@@ -81,7 +81,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						'I write openly as GoToDACH or from a mailbox you set up for me.',
 						'Before we start, you get a one-page note on the legal basis and the channels.',
 						'You keep all research, messages and replies.',
-						`Price: ${en.price}, ${en.priceNote}.`,
+						`Price: ${en.price}, ${en.priceNote}`,
 					],
 				},
 				{
@@ -134,7 +134,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						'Ich schreibe offen als GoToDACH oder aus einem Postfach, das Sie mir einrichten.',
 						'Vor dem Start bekommen Sie eine einseitige Notiz zur Rechtsgrundlage und zu den Kanälen.',
 						'Alle Recherchen, Nachrichten und Antworten gehören Ihnen.',
-						`Preis: ${de.price}, ${de.priceNote}.`,
+						`Preis: ${de.price}, ${de.priceNote}`,
 					],
 				},
 				{
@@ -192,7 +192,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 					title: 'SDR now, or test first?',
 					text: [
 						'Hire when you know German companies buy from you and you need meetings every week. Before that, you pay a salary to find out whether the market works.',
-						`My offer covers the step before: ${en.title}. It costs ${en.price} (${en.priceNote}). It doesn’t replace a full-time SDR.`,
+						`My offer covers the step before: ${en.title}. Price: ${en.price}, ${en.priceNote} It doesn’t replace a full-time SDR.`,
 					],
 				},
 			],
@@ -252,7 +252,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 					title: 'Gleich einstellen oder erst testen?',
 					text: [
 						'Stellen Sie ein, wenn Sie wissen, dass deutsche Firmen bei Ihnen kaufen, und Sie jede Woche Termine brauchen. Vorher zahlen Sie ein Gehalt, um herauszufinden, ob der Markt funktioniert.',
-						`Mein Angebot deckt den Schritt davor ab: ${de.title}. Es kostet ${de.price} (${de.priceNote}). Einen SDR in Vollzeit ersetzt es nicht.`,
+						`Mein Angebot deckt den Schritt davor ab: ${de.title}. Preis: ${de.price}, ${de.priceNote} Einen SDR in Vollzeit ersetzt es nicht.`,
 					],
 				},
 			],
