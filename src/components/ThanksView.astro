@@ -15,7 +15,13 @@ const text = kind === 'thanks' ? t('thanks.text') : t('notfound.text');
 
 <article class="page short">
 	<h1>{h1}</h1>
-	<p>{text}</p>
-	<p class="action"><a href={localePath(lang)}>{t('thanks.back')}</a></p>
+	{kind === 'thanks' ? (<>
+		<p>{text} {t('thanks.book.text')}</p>
+		<p class="action"><a href="https://meetings-eu1.hubspot.com/teimuraz-gogodze">{t('thanks.book.cta')}</a></p>
+		<p><a href={localePath(lang)}>{t('thanks.back')}</a></p>
+	</>) : (<>
+		<p>{text}</p>
+		<p class="action"><a href={localePath(lang)}>{t('thanks.back')}</a></p>
+	</>)}
 </article>
 
