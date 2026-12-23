@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { home } from '../data/home';
-import { updated, type Guide } from '../data/guides';
+import { guides, updated, type Guide } from '../data/guides';
 import { localePath, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -12,6 +12,7 @@ interface Props {
 
 const { lang, guide } = Astro.props;
 const t = useTranslations(lang);
+const others = Object.values(guides).map((g) => g[lang]).filter((g) => g !== guide);
 const article = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
@@ -56,6 +57,11 @@ const article = {
 				<p>{home[lang].demo.text}</p>
 				<p class="action"><a href={`${localePath(lang)}#demo`}>{home[lang].hero.cta}</a></p>
 			</div>
+		</section>
+
+		<section class="block">
+			<h2>{t('guide.more')}</h2>
+			<ul>{others.map((g) => <li><a href={localePath(lang, g.slug)}>{g.h1}</a></li>)}</ul>
 		</section>
 
 		<section class="block">

@@ -46,7 +46,7 @@ export const ui = {
     'gtm.meta.title': 'Go-to-Market: Markteintritt und Vertriebsaufbau im DACH-Raum',
     'gtm.meta.description':
       'Markteintritt und Vertriebsaufbau im DACH-Raum für B2B- und SaaS-Firmen: Märkte prüfen, Vertrieb aufbauen, die richtigen Leute finden.',
-    'ren.meta.title': 'Renewable Energy: deutsche Unternehmen nach Zentralasien',
+    'ren.meta.title': 'Erneuerbare Energien: deutsche Firmen in Zentralasien | GoToDACH',
     'ren.meta.description':
       'Erneuerbare Energie aus Deutschland für Zentralasien: GoToDACH hilft Mittelstand und Konzernen beim Markteintritt, mit Universitäten und Konferenzen vor Ort.',
     'service.cta.heading': 'Erstgespräch',
@@ -117,7 +117,9 @@ export const ui = {
     'gtm.more.link': 'Zum Vier-Wochen-Angebot',
     'about.more.title': 'Woran ich noch arbeite',
     'about.renewable': 'Renewable Energy',
+    'guide.more': 'Weiterlesen',
     'guide.sources': 'Quellen',
+    'footer.contact': 'Kontakt',
   },
   en: {
     'meta.home.title': 'GoToDACH: Market entry and sales in the DACH region',
@@ -219,6 +221,8 @@ export const ui = {
     'gtm.more.link': 'See the four-week offer',
     'about.more.title': 'What else I work on',
     'about.renewable': 'Renewable energy',
+    'guide.more': 'Read next',
     'guide.sources': 'Sources',
+    'footer.contact': 'Contact',
   },
 } as const;
