@@ -3,7 +3,7 @@
 // fällt HubSpot aus, geht also keine Anfrage verloren.
 
 const PORTAL_ID = '149836390';
-const FORM_ID = 'HUBSPOT_FORM_ID'; // öffentlich, kein Geheimnis
+const FORM_ID = '0cfb6088-1d10-4ece-a733-3d809eb52208'; // öffentlich, kein Geheimnis
 const HUBSPOT = `https://api-eu1.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`;
 
 // Eigene HubSpot-Felder haben nur Name, E-Mail und Firma. Alles andere steht lesbar in der Nachricht.
