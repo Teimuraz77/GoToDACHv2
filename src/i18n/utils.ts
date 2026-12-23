@@ -11,13 +11,14 @@ export function useTranslations(lang: Lang) {
 }
 
 // Slugs je Sprache. Englisch (Standard) liegt unter "/", jede weitere Sprache unter "/<code>/".
-// Fehlt eine Sprache, gilt der englische Slug (z. B. /es/about, /ru/contact).
+// Fehlt eine Sprache, gilt der englische Slug (z. B. /fr/about).
 export const routes: Record<string, { en: string } & Partial<Record<Lang, string>>> = {
   home: { en: '', de: '' },
   gtm: { en: 'go-to-market', de: 'go-to-market' },
   talent: { en: 'talent', de: 'talent' },
   renewable: { en: 'renewable-energy', de: 'renewable-energy' },
-  mi: { en: 'market-intelligence', de: 'market-intelligence' },
+  setterGuide: { en: 'choose-appointment-setter-germany', de: 'terminvereinbarung-auslagern' },
+  sdrGuide: { en: 'sdr-cost-germany', de: 'sdr-kosten' },
   about: { en: 'about', de: 'ueber-temo' },
   contact: { en: 'contact', de: 'kontakt' },
   imprint: { en: 'legal-notice', de: 'impressum' },
@@ -25,24 +26,18 @@ export const routes: Record<string, { en: string } & Partial<Record<Lang, string
   thanks: { en: 'thanks', de: 'danke' },
 };
 
-// Sprachen, in die "Market Intelligence & Pipeline" schon übersetzt ist. Alle anderen Fassungen
-// zeigen den englischen Text, stehen auf noindex und fehlen in Sitemap und hreflang.
-// Kommt eine neue Sprache dazu, bevor die mi.*-Texte übersetzt sind: hier weglassen und
-// /<code>/market-intelligence im Sitemap-Filter in astro.config.mjs ausschließen.
-export const miTranslated: Lang[] = ['en', 'de', 'ru'];
-
 // Findet die Seite zu einem Slug aus irgendeiner Sprache und gibt den Slug in der Zielsprache zurück.
 function translateSlug(slug: string, toLang: Lang) {
   const entry = Object.values(routes).find((r) => (Object.values(r) as string[]).includes(slug));
   return entry ? (entry[toLang] ?? entry.en) : slug;
 }
 
-// Pfad zu einer Seite in einer Sprache. Akzeptiert Slugs aus jeder Sprache, z. B. 'kontakt' oder 'contact'.
+// Pfad zu einer Seite in einer Sprache, immer mit Schrägstrich am Ende (wie die Canonicals). Akzeptiert Slugs aus jeder Sprache, z. B. 'kontakt' oder 'contact'.
 export function localePath(lang: Lang, path = '/') {
   const clean = path.replace(/^\/|\/$/g, '');
   const slug = translateSlug(clean, lang);
-  if (lang === defaultLang) return `/${slug}`;
-  return slug ? `/${lang}/${slug}` : `/${lang}/`;
+  const prefix = lang === defaultLang ? '/' : `/${lang}/`;
+  return slug ? `${prefix}${slug}/` : prefix;
 }
 
 // Pfad ohne Sprachpräfix, z. B. "/de/kontakt" -> "/kontakt".

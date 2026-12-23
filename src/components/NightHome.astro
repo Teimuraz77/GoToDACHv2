@@ -1,5 +1,5 @@
 ---
-// Homepage "night map", used by /, /de/ and /ru/. Copy lives in src/data/home.ts.
+// Homepage "night map", used by / and /de/. Copy lives in src/data/home.ts.
 import { Image } from 'astro:assets';
 import portrait from '../assets/temo-portrait.jpg';
 import { home } from '../data/home';
@@ -75,6 +75,10 @@ const t = home[lang];
 		<h2>{t.faqTitle}</h2>
 		<div>
 			<details>
+				<summary>{t.who.q}</summary>
+				<p>{t.who.a} <a href={t.links.gtm}>{t.who.link}</a></p>
+			</details>
+			<details>
 				<summary>{t.example.q}</summary>
 				<p>{t.example.reason}</p>
 				<blockquote lang="de">{t.example.de}</blockquote>
@@ -140,15 +144,16 @@ const t = home[lang];
 	.nh .pains p { margin-top: 10px; color: var(--mist); }
 
 	.nh .story { display: grid; margin-top: clamp(88px, 12vw, 180px); }
-	.nh .story > * { grid-area: 1 / 1; }
-	.nh .story > h2 { position: relative; z-index: 1; align-self: start; justify-self: center; width: 100%; max-width: 1440px; padding: 110px 54% 0 clamp(20px, 3.4vw, 56px); }
-	.nh .stage { align-self: start; position: sticky; top: 0; height: 100vh; }
+	.nh .story > * { grid-column: 1; }
+	.nh .story > h2 { grid-row: 1; position: relative; z-index: 1; align-self: start; justify-self: center; width: 100%; max-width: 1440px; padding: 110px 54% 0 clamp(20px, 3.4vw, 56px); }
+	/* The map runs behind both rows: the heading, then the steps. They can't overlap at any width. */
+	.nh .stage { grid-row: 1 / 3; align-self: start; position: sticky; top: 0; height: 100vh; }
 	.nh .stage canvas, .nh .tags { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.nh .stage .note { position: absolute; right: clamp(20px, 3.4vw, 56px); bottom: 20px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; background: rgb(5 7 13 / 0.8); }
 	.nh .tag { position: absolute; left: 0; top: 0; padding-bottom: 8px; opacity: 0; font-size: 14px; line-height: 1.3; text-align: center; color: var(--gold); white-space: nowrap; }
 	.nh .tag.reply { color: #c3cbdc; }
 	.nh .tag strong { display: block; font-size: 15px; font-weight: 600; color: var(--ivory); }
-	.nh .steps { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 200px clamp(20px, 3.4vw, 56px) 8vh; pointer-events: none; }
+	.nh .steps { grid-row: 2; position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 3.4vw, 56px) 8vh; pointer-events: none; }
 	.nh .step { min-height: 74vh; display: flex; align-items: center; }
 	.nh .step > div { max-width: 430px; }
 	.nh .step h3 { font-size: clamp(34px, 3.8vw, 58px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 18px; }

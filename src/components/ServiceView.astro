@@ -1,5 +1,5 @@
 ---
-import { localePath, miTranslated, useTranslations } from '../i18n/utils';
+import { localePath, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import type { ServicePage } from '../i18n/copy';
 
@@ -39,11 +39,11 @@ const t = useTranslations(lang);
 	}
 
 	{
-		page.topic === 'gtm' && miTranslated.includes(lang) && (
+		page.topic === 'gtm' && (
 			<section class="block related">
-				<h2>{t('gtm.mi.text')}</h2>
+				<h2>{t('gtm.more.text')}</h2>
 				<p>
-					<a href={localePath(lang, 'market-intelligence')}>{t('gtm.mi.link')}</a>
+					<a href={`${localePath(lang)}#offer`}>{t('gtm.more.link')}</a>
 				</p>
 			</section>
 		)

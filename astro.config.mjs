@@ -7,10 +7,11 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.gotodach.com',
+  trailingSlash: 'always',
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'de', 'ru'],
+    locales: ['en', 'de'],
     routing: {
       prefixDefaultLocale: false
     }

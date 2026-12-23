@@ -1,30 +1,29 @@
 ---
-// Menüleiste für alle Seiten. Auf der Startseite springt sie zu den Abschnitten, sonst zu den Unterseiten.
+// Menüleiste für alle Seiten: springt immer zu den Abschnitten der Startseite.
 import { alternatePath, localePath, stripLang, useTranslations } from '../i18n/utils';
 import { languages, type Lang } from '../i18n/ui';
 import { home } from '../data/home';
+import { Image } from 'astro:assets';
 import mark from '../assets/mark.png';
 
 const { lang, front = false } = Astro.props as { lang: Lang; front?: boolean };
 const t = useTranslations(lang);
 const n = home[lang].nav;
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
-const links = front
-	? [['#problem', n.problem], ['#offer', n.offer], ['#faq', n.faq]]
-	: ([['go-to-market', 'nav.goToMarket'], ['talent', 'nav.talent'], ['renewable-energy', 'nav.renewable'], ['about', 'nav.about'], ['contact', 'nav.contact']] as const).map(([p, k]) => [localePath(lang, p), t(k)]);
+const base = front ? '' : localePath(lang);
+const links = [[`${base}#problem`, n.problem], [`${base}#offer`, n.offer], [`${base}#faq`, n.faq]];
 const codes = Object.keys(languages) as Lang[];
 const bare = stripLang(Astro.url.pathname);
 ---
 
 <header class="bar">
-	<a class="mark" href={front ? '#top' : localePath(lang)}><img src={mark.src} width={mark.width} height={mark.height} alt="" />GoToDACH</a>
+	<a class="mark" href={front ? '#top' : localePath(lang)}><Image src={mark} width={96} alt="" loading="eager" />GoToDACH</a>
 	<nav aria-label={t('nav.main')}>
-		{links.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+		{links.map(([href, label]) => <a href={href}>{label}</a>)}
 	</nav>
 	<div class="langs">
 		{codes.map((c) => <a href={alternatePath(bare, c)} hreflang={c} lang={c} title={languages[c]} aria-current={c === lang ? 'true' : undefined}>{c.toUpperCase()}</a>)}
 	</div>
-	<a class="btn" href={front ? '#demo' : `${localePath(lang)}#demo`}>{n.cta}</a>
+	<a class="btn" href={`${base}#demo`}>{n.cta}</a>
 	<details>
 		<summary aria-label={t('nav.main')}><span></span></summary>
 		<div>

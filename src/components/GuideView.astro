@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { home } from '../data/home';
+import { guides, updated, type Guide } from '../data/guides';
+import { localePath, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	guide: Guide;
+}
+
+const { lang, guide } = Astro.props;
+const t = useTranslations(lang);
+const others = Object.values(guides).map((g) => g[lang]).filter((g) => g !== guide);
+const article = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: guide.h1,
+	description: guide.meta.text,
+	inLanguage: lang,
+	dateModified: updated,
+	author: { '@type': 'Person', name: 'Teimuraz Gogodze', url: new URL(localePath(lang, 'about'), Astro.site).href },
+};
+---
+
+<Layout title={guide.meta.title} description={guide.meta.text} extraLd={article}>
+	<article class="page">
+		<header class="intro">
+			<h1>{guide.h1}</h1>
+			<p class="lede">{guide.lede}</p>
+		</header>
+
+		{guide.sections.map((s) => (
+			<section class="block">
+				<h2>{s.title}</h2>
+				<div class="body">
+					{s.text?.map((p) => <p>{p}</p>)}
+					{s.list && <ul class="dots">{s.list.map((x) => <li>{x}</li>)}</ul>}
+					{s.table && (
+						<table>
+							<thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+							<tbody>
+								{s.table.rows.map((r) => (
+									<tr>{r.map((c, i) => i ? <td data-label={s.table!.head[i]}>{c}</td> : <th scope="row">{c}</th>)}</tr>
+								))}
+							</tbody>
+						</table>
+					)}
+				</div>
+			</section>
+		))}
+
+		<section class="block">
+			<h2>{home[lang].demo.title}</h2>
+			<div class="body">
+				<p>{home[lang].demo.text}</p>
+				<p class="action"><a href={`${localePath(lang)}#demo`}>{home[lang].hero.cta}</a></p>
+			</div>
+		</section>
+
+		<section class="block">
+			<h2>{t('guide.more')}</h2>
+			<ul>{others.map((g) => <li><a href={localePath(lang, g.slug)}>{g.h1}</a></li>)}</ul>
+		</section>
+
+		<section class="block">
+			<h2>{t('guide.sources')}</h2>
+			<ul>{guide.sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+		</section>
+	</article>
+</Layout>
+
+<style>
+	.dots li { position: relative; padding-left: 22px; max-width: 40em; }
+	.dots li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--copper); }
+	table { width: 100%; border-collapse: collapse; text-align: left; }
+	th, td { padding: 14px 20px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+	thead th { font-size: 15px; font-weight: 400; color: var(--mist); }
+	tbody th { font-weight: 600; }
+	@media (max-width: 639px) {
+		thead { display: none; }
+		tr { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); }
+		tbody th, td { display: block; padding: 4px 0; border: 0; }
+		td::before { content: attr(data-label); display: block; font-size: 14px; color: var(--mist); }
+	}
+</style>

@@ -1,6 +1,7 @@
 ---
 import { localePath, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { guides } from '../data/guides';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
@@ -10,7 +11,10 @@ const t = useTranslations(lang);
 	<p class="mark">GoToDACH</p>
 	<p><a href="tel:+4915775377785">+49 1577 5377785</a>, <a href="mailto:temo@gotodach.com">temo@gotodach.com</a></p>
 	<p class="links">
+		<a href={localePath(lang, 'go-to-market')}>{t('nav.goToMarket')}</a>
+		{Object.values(guides).map((g) => <a href={localePath(lang, g[lang].slug)}>{g[lang].short}</a>)}
 		<a href={localePath(lang, 'about')}>{t('nav.about')}</a>
+		<a href={localePath(lang, 'contact')}>{t('footer.contact')}</a>
 		<a href="https://www.linkedin.com/in/teimuraz/">LinkedIn</a>
 		<a href={localePath(lang, 'impressum')}>{t('footer.legal')}</a>
 		<a href={localePath(lang, 'datenschutz')}>{t('footer.privacy')}</a>
@@ -20,5 +24,5 @@ const t = useTranslations(lang);
 <style>
 	footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; padding-block: 56px 80px; font-size: 15px; color: var(--mist); }
 	.mark { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--ivory); }
-	.links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+	.links { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 </style>
