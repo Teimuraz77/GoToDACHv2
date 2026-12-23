@@ -25,10 +25,7 @@ export const ui = {
     'meta.home.description':
       'GoToDACH hilft Unternehmen, im DACH-Raum zu verkaufen: Markteintritt, Vertriebsaufbau und die passenden Vertriebsleute.',
     'nav.goToMarket': 'Go-to-Market',
-    'nav.renewable': 'Renewable Energy',
-    'nav.talent': 'Talent',
     'nav.about': 'Über Temo',
-    'nav.contact': 'Kontakt',
     'nav.skip': 'Zum Inhalt springen',
     'nav.main': 'Hauptnavigation',
     'home.services': 'Leistungen',
@@ -230,10 +227,7 @@ export const ui = {
     'meta.home.description':
       'GoToDACH helps companies sell in the DACH region: market entry, building sales teams, and finding the right salespeople.',
     'nav.goToMarket': 'Go-to-market',
-    'nav.renewable': 'Renewable energy',
-    'nav.talent': 'Talent',
     'nav.about': 'About Temo',
-    'nav.contact': 'Contact',
     'nav.skip': 'Skip to content',
     'nav.main': 'Main navigation',
     'home.services': 'Services',

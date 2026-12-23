@@ -6,10 +6,7 @@ export const uiRu: Record<string, string> = {
   'meta.home.description':
     'GoToDACH помогает компаниям продавать в регионе DACH: выход на рынок, построение отдела продаж и подходящие продавцы.',
   'nav.goToMarket': 'Go-to-market',
-  'nav.renewable': 'Возобновляемая энергетика',
-  'nav.talent': 'Talent',
   'nav.about': 'О Темо',
-  'nav.contact': 'Контакты',
   'nav.skip': 'Перейти к содержанию',
   'nav.main': 'Главное меню',
   'lang.switch': 'Сменить язык',

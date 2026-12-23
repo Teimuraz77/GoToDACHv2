@@ -22,7 +22,7 @@ const en = {
 		],
 		title: 'Where your DACH pipeline leaks',
 		steps: [
-			['You pick 60 companies.', 'Your best closers build the list. Every hour they spend on it is an hour they aren’t closing.'],
+			['Today, you pick 60 companies.', 'Your best closers build the list. Every hour they spend on it is an hour they aren’t closing.'],
 			['You write to all of them.', 'In English, to people who would rather buy in German. And with no reason to answer now: your “quick question” looks like every other one that week.'],
 			['Almost all stay dark.', 'A few write back: “Send me some information.” Or you reached the wrong person. Your calendar stays empty, and you don’t know why.'],
 			['With me as your setter, at least three light up.', ''],
@@ -35,11 +35,11 @@ const en = {
 		setter: {
 			name: 'Temo as your setter',
 			title: '60 companies, 4 weeks, at least 3 qualified meetings',
-			list: ['I check every message, send it and work every reply', 'You keep it all, plus 200 Lassolo credits'],
-			price: '2,690 €',
-			priceNote: 'pilot price 1,440 € for the first 3 clients',
+			list: ['I check every message, send it and work every reply', 'We talk once a week: who replied and what we change', 'You keep it all, plus 200 Lassolo credits'],
+			price: '1,440 €',
+			priceNote: 'pilot price for the first 3 clients, then 2,690 €. Plus VAT for clients in Germany.',
 			cta: 'Book a 20-minute call',
-			extra: 'Qualified means a held call with someone who decides on the purchase or directly influences it. Fewer than 3, and you get 4 more weeks free.',
+			extra: 'Qualified means a held call with someone who decides on the purchase or directly influences it. Fewer than 3, and you get 4 more weeks free, once.',
 		},
 		diy: {
 			name: 'Lassolo, with your own team',
@@ -97,7 +97,7 @@ const de: typeof en = {
 		],
 		title: 'Wo Ihre DACH-Pipeline Kunden verliert',
 		steps: [
-			['Sie wählen 60 Firmen.', 'Ihre besten Verkäufer bauen die Liste. Jede Stunde, die sie damit verbringen, fehlt beim Abschluss.'],
+			['Heute wählen Sie 60 Firmen.', 'Ihre besten Verkäufer bauen die Liste. Jede Stunde, die sie damit verbringen, fehlt beim Abschluss.'],
 			['Sie schreiben alle an.', 'Auf Englisch, an Leute, die lieber auf Deutsch kaufen. Und ohne Grund, jetzt zu antworten: Ihre „kurze Frage“ sieht aus wie jede andere in dieser Woche.'],
 			['Fast alle bleiben dunkel.', 'Ein paar schreiben zurück: „Schicken Sie mir Infos.“ Oder es war die falsche Person. Ihr Kalender bleibt leer, und Sie wissen nicht, warum.'],
 			['Mit mir als Setter leuchten mindestens drei auf.', ''],
@@ -110,11 +110,11 @@ const de: typeof en = {
 		setter: {
 			name: 'Temo als Ihr Setter',
 			title: '60 Firmen, 4 Wochen, mindestens 3 qualifizierte Termine',
-			list: ['Ich prüfe jede Nachricht, versende sie und bearbeite jede Antwort', 'Sie behalten alles, dazu 200 Lassolo-Credits'],
-			price: '2.690 €',
-			priceNote: 'Pilotpreis 1.440 € für die ersten 3 Kunden',
+			list: ['Ich prüfe jede Nachricht, versende sie und bearbeite jede Antwort', 'Wir sprechen einmal pro Woche: wer geantwortet hat und was wir ändern', 'Sie behalten alles, dazu 200 Lassolo-Credits'],
+			price: '1.440 €',
+			priceNote: 'Pilotpreis für die ersten 3 Kunden, danach 2.690 €. Für Kunden in Deutschland zzgl. USt.',
 			cta: '20-Minuten-Gespräch buchen',
-			extra: 'Qualifiziert heißt: ein geführtes Gespräch mit jemandem, der über den Kauf entscheidet oder ihn direkt beeinflusst. Bei weniger als 3 bekommen Sie 4 weitere Wochen gratis.',
+			extra: 'Qualifiziert heißt: ein geführtes Gespräch mit jemandem, der über den Kauf entscheidet oder ihn direkt beeinflusst. Bei weniger als 3 bekommen Sie einmalig 4 weitere Wochen gratis.',
 		},
 		diy: {
 			name: 'Lassolo, mit Ihrem eigenen Team',
@@ -172,7 +172,7 @@ const ru: typeof en = {
 		],
 		title: 'Где ваша воронка в DACH теряет клиентов',
 		steps: [
-			['Вы выбираете 60 компаний.', 'Список собирают ваши лучшие продавцы. Каждый час, потраченный на него, отнят у сделок.'],
+			['Сегодня вы выбираете 60 компаний.', 'Список собирают ваши лучшие продавцы. Каждый час, потраченный на него, отнят у сделок.'],
 			['Вы пишете всем.', 'На английском, людям, которые охотнее покупают на немецком. И без причины отвечать сейчас: ваш «короткий вопрос» выглядит как все остальные на этой неделе.'],
 			['Почти все остаются тёмными.', 'Кто-то отвечает: «Пришлите информацию». Или это не тот человек. Календарь пуст, и вы не знаете почему.'],
 			['Если я ваш сеттер, загорятся минимум три.', ''],
@@ -185,11 +185,11 @@ const ru: typeof en = {
 		setter: {
 			name: 'Темо как ваш сеттер',
 			title: '60 компаний, 4 недели, минимум 3 квалифицированные встречи',
-			list: ['Проверяю и отправляю каждое сообщение, работаю с каждым ответом', 'Всё остаётся у вас, плюс 200 кредитов Lassolo'],
-			price: '2 690 €',
-			priceNote: 'пилотная цена 1 440 € для первых 3 клиентов',
+			list: ['Проверяю и отправляю каждое сообщение, работаю с каждым ответом', 'Раз в неделю созваниваемся: кто ответил и что меняем', 'Всё остаётся у вас, плюс 200 кредитов Lassolo'],
+			price: '1 440 €',
+			priceNote: 'пилотная цена для первых 3 клиентов, затем 2 690 €. Для клиентов в Германии плюс НДС.',
 			cta: 'Записаться на 20 минут',
-			extra: 'Квалифицированная встреча: состоявшийся разговор с тем, кто принимает решение о покупке или прямо на него влияет. Если их меньше 3, вы получаете ещё 4 недели бесплатно.',
+			extra: 'Квалифицированная встреча: состоявшийся разговор с тем, кто принимает решение о покупке или прямо на него влияет. Если их меньше 3, вы один раз получаете ещё 4 недели бесплатно.',
 		},
 		diy: {
 			name: 'Lassolo и ваша команда',
