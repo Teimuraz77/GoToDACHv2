@@ -2,7 +2,6 @@
 // Alle anderen offenen Punkte stehen als HTML-Kommentar in den jeweiligen Komponenten.
 // EN-Texte sind Übersetzungen der deutschen Fassung und warten auf Prüfung durch Temo.
 import type { Lang } from './ui';
-import { copyRu } from './locales/ru';
 
 export interface Package {
   title: string;
@@ -474,5 +473,4 @@ export const copy: Record<Lang, Copy> = {
     legalNotice: 'This is a translation for your convenience. In case of doubt, the German version is legally binding.',
     legalNoticeLink: 'German version',
   },
-  ru: copyRu,
 };

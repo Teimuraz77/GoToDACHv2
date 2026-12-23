@@ -11,7 +11,7 @@ export function useTranslations(lang: Lang) {
 }
 
 // Slugs je Sprache. Englisch (Standard) liegt unter "/", jede weitere Sprache unter "/<code>/".
-// Fehlt eine Sprache, gilt der englische Slug (z. B. /es/about, /ru/contact).
+// Fehlt eine Sprache, gilt der englische Slug (z. B. /es/about).
 export const routes: Record<string, { en: string } & Partial<Record<Lang, string>>> = {
   home: { en: '', de: '' },
   gtm: { en: 'go-to-market', de: 'go-to-market' },
@@ -29,7 +29,7 @@ export const routes: Record<string, { en: string } & Partial<Record<Lang, string
 // zeigen den englischen Text, stehen auf noindex und fehlen in Sitemap und hreflang.
 // Kommt eine neue Sprache dazu, bevor die mi.*-Texte übersetzt sind: hier weglassen und
 // /<code>/market-intelligence im Sitemap-Filter in astro.config.mjs ausschließen.
-export const miTranslated: Lang[] = ['en', 'de', 'ru'];
+export const miTranslated: Lang[] = ['en', 'de'];
 
 // Findet die Seite zu einem Slug aus irgendeiner Sprache und gibt den Slug in der Zielsprache zurück.
 function translateSlug(slug: string, toLang: Lang) {

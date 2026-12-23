@@ -1,18 +1,15 @@
 // Reihenfolge = Reihenfolge im Sprachmenü. Neue Sprache: hier eintragen, Flagge in Flag.astro,
 // Texte in ui.ts und copy.ts, Slugs in utils.ts (routes), Seiten unter src/pages/<code>/.
-import { uiRu } from './locales/ru';
 
 export const languages = {
   en: 'English',
   de: 'Deutsch',
-  ru: 'Русский',
 } as const;
 
 // Für Open Graph (Vorschau beim Teilen)
 export const ogLocales: Record<keyof typeof languages, string> = {
   en: 'en_GB',
   de: 'de_DE',
-  ru: 'ru_RU',
 };
 
 export const defaultLang = 'en';
@@ -422,5 +419,4 @@ export const ui = {
     'mi.form.submit': 'Request my scoping call',
     'mi.contact.fallback': 'Prefer email? Write to',
   },
-  ru: uiRu,
 } as const;
