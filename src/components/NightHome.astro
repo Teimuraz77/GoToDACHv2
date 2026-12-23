@@ -48,7 +48,7 @@ const t = home[lang];
 			<p class="note">{t.problem.note}</p>
 		</div>
 		<div class="steps">
-			{t.problem.steps.map(([a, b]) => <div class="step"><div><h3>{a}</h3><p>{b}</p></div></div>)}
+			{t.problem.steps.map(([a, b]) => <div class="step"><div><h3>{a}</h3>{b && <p>{b}</p>}</div></div>)}
 		</div>
 	</section>
 
