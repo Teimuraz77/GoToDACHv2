@@ -14,6 +14,7 @@ const t = useTranslations(lang);
 		<a href={localePath(lang, 'go-to-market')}>{t('nav.goToMarket')}</a>
 		{Object.values(guides).map((g) => <a href={localePath(lang, g[lang].slug)}>{g[lang].short}</a>)}
 		<a href={localePath(lang, 'about')}>{t('nav.about')}</a>
+		<a href={localePath(lang, 'contact')}>{t('footer.contact')}</a>
 		<a href="https://www.linkedin.com/in/teimuraz/">LinkedIn</a>
 		<a href={localePath(lang, 'impressum')}>{t('footer.legal')}</a>
 		<a href={localePath(lang, 'datenschutz')}>{t('footer.privacy')}</a>

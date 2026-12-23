@@ -242,31 +242,32 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 			short: 'What a German SDR costs',
 			meta: {
 				title: 'What does an SDR in Germany cost? | GoToDACH',
-				text: 'About 4,500 to 6,100 € a month on target, before recruiting, tools and ramp-up. The calculation with sources, so you can use your own numbers.',
+				text: 'About 4,500 to 7,500 € a month on target, before recruiting, tools and ramp-up. The calculation with sources, so you can use your own numbers.',
 			},
 			h1: 'What does an SDR in Germany cost?',
-			lede: 'About 4,500 to 6,100 € a month if they hit target, before recruiting, tools and ramp-up. Here is the calculation, so you can put in your own numbers.',
+			lede: 'About 4,500 to 7,500 € a month if they hit target, before recruiting, tools and ramp-up. Here is the calculation, so you can put in your own numbers.',
 			sections: [
 				{
 					title: 'The salary',
 					text: ['Salary sites disagree, because they count different jobs and companies. Treat the numbers as a range.'],
 					list: [
-						'RepVue: median 44,467 € base and 64,544 € on target (December 2025).',
-						'Skipcall: 45,000 to 75,000 € on target (2026).',
-						'Payscale: median 37,000 € base (2026).',
+						'RepVue: 39,536 to 49,760 € base, 57,271 to 74,710 € in total (December 2025).',
+						'Skipcall: 45,000 € on target for a junior, up to 75,000 € for a senior, median about 53,000 € (2026).',
+						'Payscale: 36,631 € base on average (2026).',
 					],
 				},
 				{
 					title: 'What you pay on top',
 					text: [
-						'The employer’s share of social insurance is about 21.15% of gross pay in 2026: pension 9.3%, unemployment 1.3%, health 8.75% (with the average add-on) and long-term care 1.8%. The published rates for the first half of 2027 are the same.',
-						'Accident insurance and smaller levies come on top.',
+						'The employer’s share of social insurance is about 21.15% of gross pay in 2026: pension 9.3%, unemployment 1.3%, health 8.75% (with the average add-on) and long-term care 1.8%. Health and care stop at 69,750 € of pay a year, so the share falls above that.',
+						'For the first half of 2027 the published rates are the same, but the ceilings rise. Accident insurance and smaller levies come on top.',
 					],
 					table: {
 						head: ['Pay on target', 'Employer share', 'Per year', 'Per month'],
 						rows: [
-							['45,000 €', '9,518 €', '54,518 €', '4,543 €'],
-							['60,000 €', '12,690 €', '72,690 €', '6,058 €'],
+							['45,000 € (junior)', '9,518 €', '54,518 €', '4,543 €'],
+							['53,000 € (median)', '11,210 €', '64,210 €', '5,351 €'],
+							['75,000 € (senior)', '15,309 €', '90,309 €', '7,526 €'],
 						],
 					},
 				},
@@ -302,31 +303,32 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 			short: 'Was ein SDR kostet',
 			meta: {
 				title: 'Was kostet ein SDR in Deutschland? | GoToDACH',
-				text: 'Rund 4.500 bis 6.100 € im Monat bei voller Zielerreichung, ohne Suche, Tools und Einarbeitung. Die Rechnung mit Quellen zum Nachrechnen.',
+				text: 'Rund 4.500 bis 7.500 € im Monat bei voller Zielerreichung, ohne Suche, Tools und Einarbeitung. Die Rechnung mit Quellen zum Nachrechnen.',
 			},
 			h1: 'Was kostet ein SDR in Deutschland?',
-			lede: 'Rund 4.500 bis 6.100 € im Monat bei voller Zielerreichung, ohne Suche, Tools und Einarbeitung. Hier ist die Rechnung, damit Sie Ihre eigenen Zahlen einsetzen können.',
+			lede: 'Rund 4.500 bis 7.500 € im Monat bei voller Zielerreichung, ohne Suche, Tools und Einarbeitung. Hier ist die Rechnung, damit Sie Ihre eigenen Zahlen einsetzen können.',
 			sections: [
 				{
 					title: 'Das Gehalt',
 					text: ['Die Gehaltsportale sind sich nicht einig, weil sie verschiedene Stellen und Firmen zählen. Nehmen Sie die Zahlen als Spanne.'],
 					list: [
-						'RepVue: im Median 44.467 € fix und 64.544 € Zielgehalt (Dezember 2025).',
-						'Skipcall: 45.000 bis 75.000 € Zielgehalt (2026).',
-						'Payscale: im Median 37.000 € fix (2026).',
+						'RepVue: 39.536 bis 49.760 € fix, 57.271 bis 74.710 € insgesamt (Dezember 2025).',
+						'Skipcall: 45.000 € Zielgehalt für Junioren, bis 75.000 € für Senioren, im Median rund 53.000 € (2026).',
+						'Payscale: im Schnitt 36.631 € fix (2026).',
 					],
 				},
 				{
 					title: 'Was Sie zusätzlich zahlen',
 					text: [
-						'Der Arbeitgeberanteil zur Sozialversicherung liegt 2026 bei rund 21,15 % vom Brutto: Rente 9,3 %, Arbeitslosigkeit 1,3 %, Krankenversicherung 8,75 % (mit durchschnittlichem Zusatzbeitrag) und Pflege 1,8 %. Für das erste Halbjahr 2027 sind dieselben Sätze veröffentlicht.',
-						'Unfallversicherung und kleinere Umlagen kommen dazu.',
+						'Der Arbeitgeberanteil zur Sozialversicherung liegt 2026 bei rund 21,15 % vom Brutto: Rente 9,3 %, Arbeitslosigkeit 1,3 %, Krankenversicherung 8,75 % (mit durchschnittlichem Zusatzbeitrag) und Pflege 1,8 %. Kranken- und Pflegeversicherung fallen nur bis 69.750 € Jahresgehalt an, darüber sinkt der Anteil.',
+						'Für das erste Halbjahr 2027 sind dieselben Sätze veröffentlicht, die Grenzen steigen aber. Unfallversicherung und kleinere Umlagen kommen dazu.',
 					],
 					table: {
 						head: ['Zielgehalt', 'Arbeitgeberanteil', 'Pro Jahr', 'Pro Monat'],
 						rows: [
-							['45.000 €', '9.518 €', '54.518 €', '4.543 €'],
-							['60.000 €', '12.690 €', '72.690 €', '6.058 €'],
+							['45.000 € (Junior)', '9.518 €', '54.518 €', '4.543 €'],
+							['53.000 € (Median)', '11.210 €', '64.210 €', '5.351 €'],
+							['75.000 € (Senior)', '15.309 €', '90.309 €', '7.526 €'],
 						],
 					},
 				},

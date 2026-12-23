@@ -3,6 +3,7 @@
 import { alternatePath, localePath, stripLang, useTranslations } from '../i18n/utils';
 import { languages, type Lang } from '../i18n/ui';
 import { home } from '../data/home';
+import { Image } from 'astro:assets';
 import mark from '../assets/mark.png';
 
 const { lang, front = false } = Astro.props as { lang: Lang; front?: boolean };
@@ -15,7 +16,7 @@ const bare = stripLang(Astro.url.pathname);
 ---
 
 <header class="bar">
-	<a class="mark" href={front ? '#top' : localePath(lang)}><img src={mark.src} width={mark.width} height={mark.height} alt="" />GoToDACH</a>
+	<a class="mark" href={front ? '#top' : localePath(lang)}><Image src={mark} width={96} alt="" loading="eager" />GoToDACH</a>
 	<nav aria-label={t('nav.main')}>
 		{links.map(([href, label]) => <a href={href}>{label}</a>)}
 	</nav>

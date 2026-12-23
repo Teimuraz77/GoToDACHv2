@@ -2,7 +2,7 @@
 const en = {
 	meta: {
 		title: 'B2B appointment setting in Germany & DACH | GoToDACH',
-		text: 'You pick 60 companies. Lassolo finds a reason to write to each one, and Temo works every reply. 3 qualified meetings in 4 weeks, or 4 more weeks free.',
+		text: 'B2B appointment setting in Germany, Austria and Switzerland: 60 companies, 4 weeks, at least 3 qualified meetings, or you get 4 more weeks free.',
 	},
 	nav: { problem: 'The problem', offer: 'Offer', faq: 'FAQ', cta: 'Book a call' },
 	hero: {
@@ -82,7 +82,7 @@ const en = {
 const de: typeof en = {
 	meta: {
 		title: 'B2B-Terminvereinbarung im DACH-Raum | GoToDACH',
-		text: 'Sie wählen 60 Firmen. Lassolo findet für jede einen Anlass, Temo bearbeitet jede Antwort. 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
+		text: 'B2B-Terminvereinbarung in Deutschland, Österreich und der Schweiz: 60 Firmen, 4 Wochen, mindestens 3 qualifizierte Termine, sonst 4 weitere Wochen gratis.',
 	},
 	nav: { problem: 'Das Problem', offer: 'Angebot', faq: 'FAQ', cta: 'Gespräch buchen' },
 	hero: {
