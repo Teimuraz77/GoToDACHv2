@@ -21,10 +21,9 @@ const t = home[lang];
 				</div>
 				<div class="side">
 					<p class="promise">{t.hero.promise}</p>
-					<p class="note">{t.hero.means}</p>
 					<div class="me">
-					<Image src={portrait} alt="Temo Gogodze" width={128} height={128} />
-					<p><a href={t.links.about}>Temo Gogodze</a>, {t.hero.who}<br /><span>{t.hero.cv}</span></p>
+						<Image src={portrait} alt="" width={128} height={128} />
+						<p><a href={t.links.about}>Temo Gogodze</a><br /><span>{t.hero.cv}</span></p>
 					</div>
 				</div>
 			</div>
@@ -32,68 +31,58 @@ const t = home[lang];
 	</section>
 
 	<section class="wrap problem" id="problem">
-		<h2>{t.problem.title}</h2>
-		<p class="lead">{t.problem.text}</p>
-		<ol class="funnel" aria-label={t.problem.note}>
-			{t.problem.funnel.map(([a, b]) => <li><span>{a}</span><em>{b}</em></li>)}
-		</ol>
-		<p class="note">{t.problem.note}</p>
+		<h2>{t.problem.cost}</h2>
 		<ul class="pains">
 			{t.problem.list.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}
 		</ul>
-		<p class="cost">{t.problem.cost}</p>
 	</section>
 
-	<section class="story" id="how">
-		<h2>{t.how.title}</h2>
-		<div class="stage" data-step="0"><canvas aria-hidden="true"></canvas><div class="tags" aria-hidden="true">{t.cities.map((c) => <p class="tag"><strong>{c}</strong>{t.how.meeting}</p>)}</div><p class="note">{t.how.note}</p></div>
+	<section class="story">
+		<h2>{t.problem.title}</h2>
+		<div class="stage" data-step="0">
+			<canvas aria-hidden="true"></canvas>
+			<div class="tags" aria-hidden="true">
+				{t.cities.map((c) => <p class="tag"><strong>{c}</strong>{t.problem.meeting}</p>)}
+				{t.problem.replies.map((x) => <p class="tag reply">{x}</p>)}
+			</div>
+			<p class="note">{t.problem.note}</p>
+		</div>
 		<div class="steps">
-			{t.how.steps.map((s) => (
-				<div class="step"><div>
-					<p class="who">{s.who === 'Lassolo' ? <a href="https://lassolo.com">Lassolo</a> : s.who}</p>
-					<h3>{s.title}</h3>
-					<p>{s.text}</p>
-				</div></div>
-			))}
+			{t.problem.steps.map(([a, b]) => <div class="step"><div><h3>{a}</h3><p>{b}</p></div></div>)}
 		</div>
 	</section>
 
 	<section class="wrap" id="offer">
-		<h2>{t.offer.title}</h2>
 		<div class="offers">
-			{[t.offer.setter, t.offer.diy].map((o, i) => (
-				<article class={i ? 'diy' : 'setter'} id={i ? 'diy' : 'setter'}>
-					<p class="name">{o.name}</p>
-					<h3>{o.title}</h3>
-					<ul>{o.list.map((x) => <li>{x}</li>)}</ul>
-					<p class="price"><strong>{o.price}</strong> {o.priceNote}</p>
-					<a class="btn" href={i ? 'https://lassolo.com' : '#demo'}>{o.cta}</a>
-					<p class="extra">{o.extra}{i ? <> <a href="#setter">{t.offer.diy.takeover}</a></> : null}</p>
-				</article>
-			))}
+			<article class="setter" id="setter">
+				<p class="name">{t.offer.setter.name}</p>
+				<h2>{t.offer.setter.title}</h2>
+				<ul>{t.offer.setter.list.map((x) => <li>{x}</li>)}</ul>
+				<p class="price"><strong>{t.offer.setter.price}</strong> {t.offer.setter.priceNote}</p>
+				<a class="btn" href="#demo">{t.offer.setter.cta}</a>
+				<p class="extra">{t.offer.setter.extra}</p>
+			</article>
+			<article class="diy" id="diy">
+				<h2 class="name">{t.offer.diy.name}</h2>
+				<p class="what">{t.offer.diy.title}</p>
+				<p class="price"><strong>{t.offer.diy.price}</strong> {t.offer.diy.priceNote}</p>
+				<a class="btn" href="https://lassolo.com">{t.offer.diy.cta}</a>
+			</article>
 		</div>
-	</section>
-
-	<section class="wrap sample">
-		<div class="sample-top">
-			<div><h2>{t.sample.title}</h2><p class="note">{t.sample.note}</p></div>
-			<div class="tabs" role="tablist" aria-label={t.sample.tabs}>
-				{t.examples.map((ex, i) => <button type="button" role="tab" id={`tab-${i}`} aria-controls={`ex-${i}`} aria-selected={i === 0 ? 'true' : 'false'}>{ex.label}</button>)}
-			</div>
-		</div>
-		{t.examples.map((ex, i) => (
-			<div class="ex" role="tabpanel" id={`ex-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
-				<div><h3>{t.sample.reason}</h3><p>{ex.reason}</p><p class="note">{ex.source}</p></div>
-				<div class="letter"><blockquote lang="de">{ex.de}</blockquote>{t.sample.inWords && 'en' in ex && <p><span>{t.sample.inWords}:</span> {ex.en as string}</p>}</div>
-				<div><h3>{t.sample.reply}</h3><p lang="de">„{ex.reply}“</p>{t.sample.inWords && 'replyEn' in ex && <p class="note">{ex.replyEn as string}</p>}<h3>{t.sample.result}</h3><p class="won">{ex.meeting}</p></div>
-			</div>
-		))}
-		<p class="lead">{t.sample.live}</p>
 	</section>
 
 	<section class="wrap faq" id="faq">
 		<h2>{t.faqTitle}</h2>
-		<div>{t.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+		<div>
+			<details>
+				<summary>{t.example.q}</summary>
+				<p>{t.example.reason}</p>
+				<blockquote lang="de">{t.example.de}</blockquote>
+				{t.example.own && <p>{t.example.own}</p>}
+				<p class="note">{t.example.note}</p>
+			</details>
+			{t.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+		</div>
 	</section>
 
 	<section class="demo" id="demo">
@@ -108,8 +97,6 @@ const t = home[lang];
 				<p hidden><label>{t.demo.trap} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 				<label>{t.demo.name}<input name="name" autocomplete="name" required /></label>
 				<label>{t.demo.email}<input name="email" type="email" autocomplete="email" required /></label>
-				<label class="full">{t.demo.site}<input name="website" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="acme.com" /></label>
-				<label class="full">{t.demo.roles}<input name="target_roles" placeholder={t.demo.rolesHint} /></label>
 				<label class="full">{t.demo.targets}<textarea name="target_companies" rows="3"></textarea></label>
 				<button class="btn" type="submit">{t.demo.send}</button>
 				<p class="full">{t.demo.use} <a href={t.links.privacy}>{t.demo.privacy}</a></p>
@@ -142,26 +129,15 @@ const t = home[lang];
 	.nh .act p { font-size: 15px; line-height: 1.4; max-width: 25em; color: #d5d8e0; }
 	.nh .side { flex: 0 1 390px; }
 	.nh .promise { color: var(--gold); font-weight: 500; font-size: 21px; line-height: 1.25; }
-	.nh .side .note { margin: 8px 0 24px; }
+	.nh .promise { margin-bottom: 22px; }
 	.nh .me { display: flex; gap: 16px; align-items: center; font-size: 15px; line-height: 1.4; }
 	.nh .me img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 	.nh .me a { font-weight: 700; }
 	.nh .me span { color: var(--mist); }
 
-	.nh .problem > .lead { margin-top: 24px; }
-	.nh .funnel { margin: clamp(56px, 7vw, 110px) 0 16px; }
-	.nh .funnel li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid var(--line); padding: 0.1em 0 0.16em; font-weight: 500; letter-spacing: -0.045em; line-height: 1.04; }
-	.nh .funnel em { font-style: normal; font-weight: 400; font-size: clamp(15px, 1.5vw, 21px); letter-spacing: 0; line-height: 1.3; color: var(--mist); text-align: right; }
-	.nh .funnel li:nth-child(1) { font-size: clamp(50px, 12.5vw, 190px); }
-	.nh .funnel li:nth-child(2) { font-size: clamp(40px, 9vw, 136px); color: #c3c7d1; }
-	.nh .funnel li:nth-child(3) { font-size: clamp(32px, 6.2vw, 94px); color: #969eaf; }
-	.nh .funnel li:nth-child(4) { font-size: clamp(26px, 4.2vw, 62px); color: #7c869b; }
-	.nh .funnel li:nth-child(5) { font-size: clamp(21px, 2.6vw, 38px); color: var(--gold); letter-spacing: -0.02em; }
-	.nh .funnel li:nth-child(5) em { color: var(--gold); }
-	.nh .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px clamp(28px, 4vw, 72px); margin-top: clamp(72px, 9vw, 140px); }
+	.nh .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px clamp(28px, 4vw, 72px); margin-top: clamp(48px, 6vw, 92px); }
 	.nh .pains h3 { font-size: clamp(23px, 2vw, 30px); text-wrap: balance; }
 	.nh .pains p { margin-top: 10px; color: var(--mist); }
-	.nh .cost { margin-top: clamp(80px, 11vw, 170px); font-size: clamp(30px, 4.4vw, 68px); font-weight: 500; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
 
 	.nh .story { display: grid; margin-top: clamp(88px, 12vw, 180px); }
 	.nh .story > * { grid-area: 1 / 1; }
@@ -170,49 +146,30 @@ const t = home[lang];
 	.nh .stage canvas, .nh .tags { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.nh .stage .note { position: absolute; right: clamp(20px, 3.4vw, 56px); bottom: 20px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; background: rgb(5 7 13 / 0.8); }
 	.nh .tag { position: absolute; left: 0; top: 0; padding-bottom: 8px; opacity: 0; font-size: 14px; line-height: 1.3; text-align: center; color: var(--gold); white-space: nowrap; }
+	.nh .tag.reply { color: #c3cbdc; }
 	.nh .tag strong { display: block; font-size: 15px; font-weight: 600; color: var(--ivory); }
 	.nh .steps { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 200px clamp(20px, 3.4vw, 56px) 8vh; pointer-events: none; }
-	.nh .steps a { pointer-events: auto; }
 	.nh .step { min-height: 74vh; display: flex; align-items: center; }
 	.nh .step > div { max-width: 430px; }
-	.nh .step .who { color: var(--gold); font-weight: 500; }
-	.nh .step h3 { font-size: clamp(34px, 3.8vw, 58px); line-height: 1.02; letter-spacing: -0.03em; margin: 12px 0 18px; }
+	.nh .step h3 { font-size: clamp(34px, 3.8vw, 58px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 18px; }
 	.nh .step h3 + p { color: #d5d8e0; font-size: 19px; }
 
-	.nh .offers { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: clamp(40px, 5vw, 76px); }
+	.nh .offers { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
 	.nh .offers article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3vw, 48px); border-radius: 32px; background: var(--slate); }
 	.nh .offers .setter { background: var(--copper); color: #150b05; }
 	.nh .offers .name { font-weight: 600; }
-	.nh .offers h3 { font-size: clamp(27px, 2.5vw, 38px); margin: 14px 0 30px; text-wrap: balance; }
-	.nh .offers .setter h3 { font-size: clamp(32px, 4vw, 62px); line-height: 1; letter-spacing: -0.035em; }
+	.nh .setter h2 { font-size: clamp(32px, 4vw, 62px); margin: 14px 0 30px; }
+	.nh .diy .name { font-size: inherit; letter-spacing: 0; line-height: inherit; }
+	.nh .diy .what { margin-top: 14px; font-size: clamp(21px, 1.75vw, 26px); line-height: 1.3; letter-spacing: -0.01em; }
 	.nh .offers li { padding: 7px 0; }
 	.nh .offers .price { margin: auto 0 22px; padding-top: 36px; }
 	.nh .offers .price strong { display: block; font-size: clamp(36px, 3.6vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
 	.nh .offers .extra { margin-top: 20px; font-size: 15px; max-width: 34em; }
-	.nh .offers .diy .extra { color: var(--mist); }
 	.nh .setter .btn { background: #150b05; color: var(--ivory); }
 	.nh .setter .btn:hover { background: #3a2010; }
 	.nh .setter :focus-visible { outline-color: #150b05; }
 	.nh .diy .btn { background: var(--ivory); }
 	.nh .diy .btn:hover { background: var(--gold); }
-
-	.nh .sample h2 { font-size: clamp(32px, 3.8vw, 58px); }
-	.nh .sample h2 + .note { margin-top: 14px; }
-	.nh .sample-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
-	.nh .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-	.nh .tabs button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--slate); color: var(--mist); font: inherit; font-size: 15px; cursor: pointer; }
-	.nh .tabs button:hover { color: var(--ivory); }
-	.nh .tabs [aria-selected='true'] { background: var(--ivory); color: #10131b; }
-	.nh .ex { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: clamp(28px, 4vw, 64px); margin: 48px 0 40px; }
-	.nh .ex[hidden] { display: none; }
-	.nh .ex h3 { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--mist); margin-bottom: 10px; }
-	.nh .ex p + h3 { margin-top: 30px; }
-	.nh .ex div > p:not(.note) { font-size: 20px; line-height: 1.4; }
-	.nh .ex .note { margin-top: 10px; }
-	.nh .ex .won { color: var(--gold); font-weight: 500; }
-	.nh .letter > p { margin: 18px clamp(4px, 2vw, 40px) 0; font-size: 16px !important; color: #c6cbd6; }
-	.nh .letter span { color: var(--mist); }
-	.nh .ex blockquote { background: var(--ivory); color: #171a22; border-radius: 24px; padding: clamp(24px, 2.6vw, 40px); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; white-space: pre-line; }
 
 	.nh .faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px; }
 	.nh .faq details { border-top: 1px solid var(--line); }
@@ -222,6 +179,7 @@ const t = home[lang];
 	.nh .faq summary::after { content: '+'; color: var(--copper); font-weight: 400; font-size: 28px; line-height: 1; transition: rotate 0.2s; }
 	.nh .faq [open] summary::after { rotate: 45deg; }
 	.nh .faq details p { padding: 0 48px 26px 0; color: #c6cbd6; max-width: 42em; }
+	.nh .faq blockquote { max-width: 38em; margin-bottom: 26px; padding: 24px 28px; border-radius: 24px; background: var(--ivory); color: #171a22; white-space: pre-line; }
 
 	.nh .demo { margin-top: clamp(88px, 12vw, 180px); background: var(--ivory); color: #10131b; }
 	.nh .demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 6vw, 110px); padding-block: clamp(72px, 9vw, 140px); }
@@ -260,11 +218,8 @@ const t = home[lang];
 		.nh .hero-row > div, .nh .hero .act { display: contents; }
 		.nh .hero .btn { order: 1; margin: 20px 0 18px; }
 		.nh .promise { order: 2; font-size: 18px; }
-		.nh .side .note { order: 3; margin: 6px 0 18px; }
 		.nh .act p { order: 4; max-width: none; }
 		.nh .me { order: 5; margin-top: 24px; }
-		.nh .funnel li { flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; }
-		.nh .funnel li:nth-child(1) { font-size: min(50px, 13.4vw); }
 		.nh .pains { grid-template-columns: 1fr; gap: 34px; }
 		/* The map is an opaque panel on top; the steps scroll underneath it and never cross the lights. */
 		.nh .story { display: block; }
@@ -276,7 +231,7 @@ const t = home[lang];
 		.nh .steps { padding: 0 20px; }
 		.nh .step { min-height: 52svh; align-items: flex-start; padding-top: 30px; }
 		.nh .step h3 + p { font-size: 17px; }
-		.nh .offers, .nh .ex, .nh .faq, .nh .demo .wrap { grid-template-columns: 1fr; }
+		.nh .offers, .nh .faq, .nh .demo .wrap { grid-template-columns: 1fr; }
 	}
 	@media (max-width: 480px) {
 		.nh form { grid-template-columns: 1fr; }
@@ -291,22 +246,4 @@ const t = home[lang];
 	import { startMaps } from '../scripts/night-map';
 	const root = document.querySelector<HTMLElement>('.nh')!;
 	startMaps(root);
-
-	const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-	const pick = (n: number) => tabs.forEach((tab, i) => {
-		tab.setAttribute('aria-selected', String(i === n));
-		tab.tabIndex = i === n ? 0 : -1;
-		document.getElementById(`ex-${i}`)!.hidden = i !== n;
-	});
-	pick(0);
-	tabs.forEach((tab, i) => {
-		tab.addEventListener('click', () => pick(i));
-		tab.addEventListener('keydown', (e) => {
-			const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-			if (!d) return;
-			const n = (i + d + tabs.length) % tabs.length;
-			pick(n);
-			tabs[n].focus();
-		});
-	});
 </script>

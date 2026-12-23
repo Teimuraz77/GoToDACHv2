@@ -228,7 +228,7 @@ export const copy: Record<Lang, Copy> = {
           title: '4. Kontaktformular, E-Mail und Telefon',
           paragraphs: [
             'Wenn Sie das Kontaktformular nutzen, verarbeiten wir Ihre Angaben (Name, E-Mail-Adresse, optional Firma, Anliegen und Nachricht), um Ihre Anfrage zu beantworten. Das Formular wird über den Formulardienst unseres Hosters Netlify verarbeitet: Netlify speichert die Einsendung und leitet sie per E-Mail an uns weiter. Es gilt der unter Ziffer 2 genannte Auftragsverarbeitungsvertrag.',
-            'Über das Formular auf der Startseite verarbeiten wir: Name, geschäftliche E-Mail-Adresse und, wenn Sie sie angeben, Firmen-Website, gewünschte Ansprechpartner und bis zu drei Zielfirmen. Wir nutzen diese Angaben, um das Gespräch mit Ihnen zu vereinbaren und vorzubereiten.',
+            'Über das Formular auf der Startseite verarbeiten wir: Name, geschäftliche E-Mail-Adresse und, wenn Sie sie angeben, bis zu drei Zielfirmen. Wir nutzen diese Angaben, um das Gespräch mit Ihnen zu vereinbaren und vorzubereiten.',
             'Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben ebenfalls nur zur Bearbeitung der Anfrage.',
             'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag zielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten werden gelöscht, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen. Einsendungen im Formulardienst löschen wir, sobald die Anfrage erledigt ist.',
           ],
@@ -436,7 +436,7 @@ export const copy: Record<Lang, Copy> = {
           title: '4. Contact form, email and phone',
           paragraphs: [
             'If you use the contact form, we process your details (name, email address, optionally company, topic and message) in order to answer your request. The form is processed by the form service of our host Netlify: Netlify stores the submission and forwards it to us by email. The data processing agreement mentioned in section 2 applies.',
-            'Through the form on the home page we process: name, work email address and, if you provide them, company website, the people you want to reach and up to three target companies. We use these details to arrange and prepare the call with you.',
+            'Through the form on the home page we process: name, work email address and, if you provide them, up to three target companies. We use these details to arrange and prepare the call with you.',
             'If you contact us by email or phone, we likewise process your details only to handle your request.',
             'The legal basis is Art. 6 (1) (b) GDPR where your request is aimed at a contract, otherwise Art. 6 (1) (f) GDPR (legitimate interest in answering requests). The data is deleted as soon as it is no longer required and no statutory retention obligations apply. We delete submissions in the form service once the request has been dealt with.',
           ],

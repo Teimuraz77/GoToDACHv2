@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 const n = home[lang].nav;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = front
-	? [['#problem', n.problem], ['#how', n.how], ['#offer', n.offer], ['#faq', n.faq]]
+	? [['#problem', n.problem], ['#offer', n.offer], ['#faq', n.faq]]
 	: ([['go-to-market', 'nav.goToMarket'], ['talent', 'nav.talent'], ['renewable-energy', 'nav.renewable'], ['about', 'nav.about'], ['contact', 'nav.contact']] as const).map(([p, k]) => [localePath(lang, p), t(k)]);
 const codes = Object.keys(languages) as Lang[];
 const bare = stripLang(Astro.url.pathname);

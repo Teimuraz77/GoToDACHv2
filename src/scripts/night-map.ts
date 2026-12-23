@@ -1,15 +1,17 @@
 // DACH at night, drawn with WebGL2: real borders (Natural Earth), real relief (heights from NOAA ETOPO,
-// raised about 25 times; shading from Natural Earth, public domain) and 60 real cities. `stage` runs from 0 to 3, the four steps of the sprint.
+// raised about 25 times; shading from Natural Earth, public domain) and 60 real cities. `stage` runs from 0 to 3:
+// companies picked, messages out, almost all dark, three meetings. `warm` tints the lights without sending anything.
 import map from '../data/dach-map.json';
 import shading from '../assets/relief.webp';
 
 type View = { yaw: number; pitch: number; dist: number; tz: number; cx: number; cy: number };
-type Frame = { stage: number; view: View; time: number; wake: number; pointer?: { x: number; y: number } };
+type Frame = { stage: number; warm?: number; view: View; time: number; wake: number; pointer?: { x: number; y: number } };
 
 const cities = map.cities as [string, number, number][];
 const { relief, borders } = map;
 const HOME = 0; // Frankfurt
 const WON = [1, 2, 3]; // Leipzig, Stuttgart, Vienna: the places in the written examples
+const REPLIED = ['Hamburg', 'Köln', 'Linz'].map((n) => cities.findIndex((c) => c[0] === n)); // a few polite answers
 const RISE = 0.05; // height of 1000 m on the map
 const BEAM = 0.5;
 const force = 'forceMap' in window; // for taking the still pictures on a machine without a graphics chip
@@ -248,7 +250,7 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 	new ResizeObserver(resize).observe(canvas);
 	resize();
 
-	return ({ stage, view, time, wake, pointer }: Frame) => {
+	return ({ stage, warm: tinted, view, time, wake, pointer }: Frame) => {
 		if (!W || !H) return;
 		const focal = Math.min(W, H * 1.15) * 0.95;
 		const sy = Math.sin(view.yaw), cy = Math.cos(view.yaw), sp = Math.sin(view.pitch), cp = Math.cos(view.pitch);
@@ -256,7 +258,7 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 			const b = z - view.tz, rx = x * cy - b * sy, rz = x * sy + b * cy, w = view.dist - rz * cp - y * sp;
 			return [W * view.cx + (rx * focal) / w, H * view.cy + ((rz * sp - y * cp) * focal) / w];
 		};
-		const reason = clamp(stage), send = clamp(stage - 1), won = ease(clamp(stage - 2));
+		const send = clamp(stage), reason = tinted ?? send, lost = ease(clamp(stage - 1)), won = ease(clamp(stage - 2));
 		const use = ({ p, u }: ReturnType<typeof program>) => {
 			gl.useProgram(p);
 			gl.uniform2f(u.size, W, H);
@@ -272,7 +274,7 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 		gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 		gl.enable(gl.DEPTH_TEST);
 
-		const u = use(land), dim = (1 - won * 0.82) * clamp(wake * 1.2 - 0.2);
+		const u = use(land), dim = (1 - lost * 0.9) * clamp(wake * 1.2 - 0.2);
 		const warm = ease(clamp(reason * 1.3 - 0.15));
 		gl.uniform4f(u.box, x0, z0, x1, z1);
 		gl.uniform1i(u.shade, 1);
@@ -289,12 +291,12 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 		}
 		gl.disable(gl.DEPTH_TEST);
 
-		if (send > 0 && won < 1) {
+		if (send > 0 && lost < 1) {
 			const [, hx, hz] = cities[HOME];
 			const far = 1.1;
 			cities.slice(1).forEach(([, x, z], i) => {
 				const p = ease(clamp(send * 1.7 - (Math.hypot(x - hx, z - hz) / far) * 0.7));
-				goes.set([p, p < 1 ? p : ((time * 0.16 + i * 0.37) % 1.25), 1 - won, heights[HOME]], i * 4);
+				goes.set([p, p < 1 ? p : ((time * 0.16 + i * 0.37) % 1.25), 1 - lost, heights[HOME]], i * 4);
 			});
 			use(arc);
 			gl.bindVertexArray(arcVao);
@@ -309,8 +311,8 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 			const on = ease(clamp(reason * 1.8 - ((i * 7) % cities.length) / cities.length * 0.8));
 			const awake = ease(clamp(wake * 2 - Math.hypot(x - cities[HOME][1], z - cities[HOME][2]) * 0.9));
 			const gold = Math.max(near, isWon ? won : 0);
-			const c = [0, 1, 2].map((n) => lerp(lerp(WHITE[n], COPPER[n], on), GOLD[n], gold));
-			const a = awake * (0.92 + 0.08 * Math.sin(time * 1.3 + i * 2.1)) * (isWon ? 1 : 1 - won * 0.8);
+			const c = [0, 1, 2].map((n) => lerp(lerp(WHITE[n], COPPER[n], on * (1 - lost)), GOLD[n], gold));
+			const a = awake * (0.92 + 0.08 * Math.sin(time * 1.3 + i * 2.1)) * (isWon ? Math.max(1 - lost * 0.86, won) : REPLIED.includes(i) ? 1 - lost * 0.25 - won * 0.6 : 1 - lost * 0.86);
 			dots.set([x, heights[i], z, c[0], c[1], c[2], a, 0.1 + near * 0.05 + (isWon ? won * 0.08 : 0)], i * 8);
 		});
 		use(glow);
@@ -328,9 +330,10 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 			gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 3);
 		}
 		tags.forEach((tag, n) => {
-			const up = won > 0 ? beams[n * 4 + 3] : 0, c = WON[n];
-			const [x, y] = spot(cities[c][1], heights[c] + BEAM * up, cities[c][2]);
-			tag.style.opacity = String(clamp(up * 3 - 2));
+			// The first three name the meetings, the rest are the polite answers
+			const beam = n < 3, up = beam ? (won > 0 ? beams[n * 4 + 3] : 0) : 0, c = beam ? WON[n] : REPLIED[n - 3];
+			const [x, y] = spot(cities[c][1], heights[c] + (beam ? BEAM * up : 0.03), cities[c][2]);
+			tag.style.opacity = String(beam ? clamp(up * 3 - 2) : clamp(lost * 2 - 1) * clamp(1 - won * 3));
 			tag.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
 		});
 		gl.depthMask(true);
@@ -341,8 +344,8 @@ export function createMap(canvas: HTMLCanvasElement, tags: HTMLElement[]) {
 // ---------- the two scenes on the homepage ----------
 const VIEWS = [
 	{ yaw: 0, pitch: 1.12, dist: 2.3 },
-	{ yaw: -0.3, pitch: 0.8, dist: 1.95 },
-	{ yaw: 0.26, pitch: 0.62, dist: 2.15 },
+	{ yaw: 0.26, pitch: 0.62, dist: 2.2 },
+	{ yaw: -0.24, pitch: 0.8, dist: 2.1 },
 	{ yaw: 0.06, pitch: 0.5, dist: 2.5 },
 ];
 
@@ -411,7 +414,7 @@ export function startMaps(root: HTMLElement) {
 			const s = still ? 0 : scrollY / innerHeight;
 			lamp = pointer && (lamp && !still ? { x: lerp(lamp.x, pointer.x, 0.16), y: lerp(lamp.y, pointer.y, 0.16) } : pointer);
 			hero!({
-				stage: 0.55, time: t, pointer: lamp, wake: still ? 1 : clamp((ms - first - 150) / 2200),
+				stage: 0, warm: 0.55, time: t, pointer: lamp, wake: still ? 1 : clamp((ms - first - 150) / 2200),
 				view: { yaw: -0.34 + Math.sin(t * 0.09) * 0.07, pitch: 0.8 - s * 0.3, dist: phone ? 3.1 : 1.86, tz: 0, cx: phone ? 0.5 : 0.69, cy: phone ? 0.215 : 0.44 },
 			});
 		}
