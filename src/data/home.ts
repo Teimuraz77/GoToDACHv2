@@ -63,7 +63,7 @@ const en = {
 		link: 'See the go-to-market packages',
 	},
 	faqs: [
-		{ q: 'Is cold outreach in Germany legal?', a: 'Messages go out one by one, always with a clear way to opt out. Before we start, you get a one-page note on the legal basis and the channels.' },
+		{ q: 'Is cold outreach in Germany legal?', a: 'It depends on the channel. Cold email needs consent, even between businesses. Before we start, you get a one-page note on which channels we use and on what legal basis.' },
 		{ q: 'Who sends the messages, and do I approve them?', a: 'You approve them in batches of 15. If I hear nothing for three working days, the batch counts as approved and goes out. I write either openly as GoToDACH, from my own domain, or from a mailbox you set up for me, ideally on a separate subdomain. LinkedIn messages always come from my own profile.' },
 		{ q: 'What happens after the four weeks?', a: 'You keep all research, messages and replies, plus 200 Lassolo credits, so you can carry on yourself. A second round is possible, but never automatic.' },
 	],
@@ -143,7 +143,7 @@ const de: typeof en = {
 		link: 'Zu den Go-to-Market-Paketen',
 	},
 	faqs: [
-		{ q: 'Ist Kaltakquise in Deutschland legal?', a: 'Nachrichten gehen einzeln raus, immer mit einem klaren Weg zur Abmeldung. Vor dem Start bekommen Sie eine einseitige Notiz zur Rechtsgrundlage und zu den Kanälen.' },
+		{ q: 'Ist Kaltakquise in Deutschland legal?', a: 'Das hängt vom Kanal ab. Kalte E-Mails brauchen eine Einwilligung, auch zwischen Firmen. Vor dem Start bekommen Sie eine einseitige Notiz, welche Kanäle wir nutzen und auf welcher Rechtsgrundlage.' },
 		{ q: 'Wer versendet die Nachrichten, und gebe ich sie frei?', a: 'Sie geben sie in Paketen zu je 15 frei. Höre ich drei Werktage lang nichts, gilt das Paket als freigegeben und geht raus. Ich schreibe entweder offen als GoToDACH, von meiner eigenen Domain, oder aus einem Postfach, das Sie mir einrichten, am besten auf einer eigenen Subdomain. LinkedIn-Nachrichten kommen immer von meinem eigenen Profil.' },
 		{ q: 'Was passiert nach den vier Wochen?', a: 'Sie behalten alle Recherchen, Nachrichten und Antworten, dazu 200 Lassolo-Credits, damit Sie selbst weitermachen können. Eine zweite Runde ist möglich, aber nie automatisch.' },
 	],
