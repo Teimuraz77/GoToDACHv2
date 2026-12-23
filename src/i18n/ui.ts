@@ -116,6 +116,7 @@ export const ui = {
     'gtm.more.text': 'Sie brauchen erst einmal nur Termine?',
     'gtm.more.link': 'Zum Vier-Wochen-Angebot',
     'about.more.title': 'Woran ich noch arbeite',
+    'about.renewable': 'Renewable Energy',
     'guide.sources': 'Quellen',
   },
   en: {
@@ -217,6 +218,7 @@ export const ui = {
     'gtm.more.text': 'Only need the first meetings?',
     'gtm.more.link': 'See the four-week offer',
     'about.more.title': 'What else I work on',
+    'about.renewable': 'Renewable energy',
     'guide.sources': 'Sources',
   },
 } as const;
