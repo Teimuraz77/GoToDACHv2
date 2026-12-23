@@ -34,7 +34,7 @@ export function toHubSpot(payload) {
 
 export default async (req) => {
 	const { payload } = await req.json();
-	// Bewerbungen gehören nicht ins Vertriebs-CRM (Datenschutzerklärung, Ziffer 6)
+	// Bewerbungen gehören nicht ins Vertriebs-CRM (Datenschutzerklärung, Ziffer 5)
 	if (payload.data?.anliegen === 'talent-job') return new Response(null, { status: 204 });
 	const res = await fetch(HUBSPOT, {
 		method: 'POST',

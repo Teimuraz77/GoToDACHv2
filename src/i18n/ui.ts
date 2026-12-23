@@ -21,10 +21,7 @@ export const ui = {
     'meta.home.description':
       'GoToDACH hilft Unternehmen, im DACH-Raum zu verkaufen: Markteintritt, Vertriebsaufbau und die passenden Vertriebsleute.',
     'nav.goToMarket': 'Go-to-Market',
-    'nav.renewable': 'Renewable Energy',
-    'nav.talent': 'Talent',
     'nav.about': 'Über Temo',
-    'nav.contact': 'Kontakt',
     'nav.skip': 'Zum Inhalt springen',
     'nav.main': 'Hauptnavigation',
     'home.services': 'Leistungen',
@@ -119,6 +116,7 @@ export const ui = {
     'gtm.more.text': 'Sie brauchen erst einmal nur Termine?',
     'gtm.more.link': 'Zum Vier-Wochen-Angebot',
     'about.more.title': 'Woran ich noch arbeite',
+    'about.renewable': 'Renewable Energy',
     'guide.sources': 'Quellen',
   },
   en: {
@@ -126,10 +124,7 @@ export const ui = {
     'meta.home.description':
       'GoToDACH helps companies sell in the DACH region: market entry, building sales teams, and finding the right salespeople.',
     'nav.goToMarket': 'Go-to-market',
-    'nav.renewable': 'Renewable energy',
-    'nav.talent': 'Talent',
     'nav.about': 'About Temo',
-    'nav.contact': 'Contact',
     'nav.skip': 'Skip to content',
     'nav.main': 'Main navigation',
     'home.services': 'Services',
@@ -223,6 +218,7 @@ export const ui = {
     'gtm.more.text': 'Only need the first meetings?',
     'gtm.more.link': 'See the four-week offer',
     'about.more.title': 'What else I work on',
+    'about.renewable': 'Renewable energy',
     'guide.sources': 'Sources',
   },
 } as const;
