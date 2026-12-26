@@ -1,4 +1,5 @@
 // All copy for the homepage: English, German. Rule: about 70% problem, 20% solution, 10% price.
+// Story order (STORIFY, Chris Hewitt): someone and tension (hero), obstacle and risk (problem), intervention and future you (last step, offer).
 const en = {
 	meta: {
 		title: 'B2B appointment setting in Germany & DACH | GoToDACH',
@@ -7,7 +8,7 @@ const en = {
 	nav: { problem: 'The problem', offer: 'Offer', faq: 'FAQ', cta: 'Book a call' },
 	hero: {
 		title: ['Your team is ready to sell in DACH.', 'Your pipeline isn’t.'],
-		text: 'Most outbound into Germany doesn’t fail at the close. It fails long before anyone gets on a call.',
+		text: 'Your product sells at home. Then someone asks how Germany is going, and you change the subject.',
 		cta: 'Book a 20-minute call',
 		hook: 'Free on the call: I research three of your targets live.',
 		promise: 'With me as your setter: 3 qualified meetings in 4 weeks, or 4 more weeks free.',
@@ -18,14 +19,14 @@ const en = {
 		list: [
 			['A German setter takes months', 'To hire, to train, to ramp. All that before you know whether DACH works for you at all.'],
 			['Lead generation agencies book meetings, not buyers', 'A monthly bill for a full calendar of people who can’t sign.'],
-			['The board wants DACH pipeline', 'Every empty month makes the next meeting harder.'],
+			['The board wants DACH pipeline', 'One more empty quarter and DACH goes down as a test that failed, although nobody ever tested it properly.'],
 		],
 		title: 'Where your DACH pipeline leaks',
 		steps: [
 			['Today, you pick 60 companies.', 'Your best closers build the list. Every hour they spend on it is an hour they aren’t closing.'],
 			['You write to all of them.', 'In English, to people who would rather buy in German. And with no reason to answer now: your “quick question” looks like every other one that week.'],
 			['Almost all stay dark.', 'A few write back: “Send me some information.” Or you reached the wrong person. Your calendar stays empty, and you don’t know why.'],
-			['With me as your setter, at least three light up.', ''],
+			['With me as your setter, at least three light up.', 'Now your closers are talking to people who can say yes. The next time someone asks about Germany, you tell them what buyers there said.'],
 		],
 		replies: ['“Send me some information”', '“Not my area”', '“Not now”'],
 		meeting: 'Meeting',
@@ -87,7 +88,7 @@ const de: typeof en = {
 	nav: { problem: 'Das Problem', offer: 'Angebot', faq: 'FAQ', cta: 'Gespräch buchen' },
 	hero: {
 		title: ['Ihr Team ist bereit, in DACH zu verkaufen.', 'Ihre Pipeline noch nicht.'],
-		text: 'Die meiste Kaltakquise in Deutschland scheitert nicht am Abschluss. Sie scheitert, lange bevor jemand telefoniert.',
+		text: 'Zu Hause verkauft sich Ihr Produkt. Dann fragt jemand, wie es in Deutschland läuft, und Sie wechseln das Thema.',
 		cta: '20-Minuten-Gespräch buchen',
 		hook: 'Gratis im Gespräch: Ich recherchiere live drei Ihrer Zielfirmen.',
 		promise: 'Mit mir als Setter: 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
@@ -98,14 +99,14 @@ const de: typeof en = {
 		list: [
 			['Ein deutscher Setter braucht Monate', 'Suchen, einarbeiten, hochfahren. Und das alles, bevor Sie wissen, ob DACH für Sie überhaupt funktioniert.'],
 			['Agenturen für Leadgenerierung buchen Termine, keine Käufer', 'Jeden Monat eine Rechnung für einen vollen Kalender mit Leuten, die nicht unterschreiben können.'],
-			['Die Geschäftsführung will DACH-Pipeline', 'Jeder leere Monat macht das nächste Meeting unangenehmer.'],
+			['Die Geschäftsführung will DACH-Pipeline', 'Noch ein leeres Quartal, und DACH gilt als gescheiterter Test, obwohl nie jemand richtig getestet hat.'],
 		],
 		title: 'Wo Ihre DACH-Pipeline Kunden verliert',
 		steps: [
 			['Heute wählen Sie 60 Firmen.', 'Ihre besten Verkäufer bauen die Liste. Jede Stunde, die sie damit verbringen, fehlt beim Abschluss.'],
 			['Sie schreiben alle an.', 'Auf Englisch, an Leute, die lieber auf Deutsch kaufen. Und ohne Grund, jetzt zu antworten: Ihre „kurze Frage“ sieht aus wie jede andere in dieser Woche.'],
 			['Fast alle bleiben dunkel.', 'Ein paar schreiben zurück: „Schicken Sie mir Infos.“ Oder es war die falsche Person. Ihr Kalender bleibt leer, und Sie wissen nicht, warum.'],
-			['Mit mir als Setter leuchten mindestens drei auf.', ''],
+			['Mit mir als Setter leuchten mindestens drei auf.', 'Jetzt sprechen Ihre Verkäufer mit Leuten, die Ja sagen können. Fragt wieder jemand nach Deutschland, erzählen Sie, was die Käufer dort gesagt haben.'],
 		],
 		replies: ['„Schicken Sie mir Infos“', '„Nicht zuständig“', '„Nicht jetzt“'],
 		meeting: 'Termin',
