@@ -236,21 +236,33 @@ export const copy: Record<Lang, Copy> = {
           ],
         },
         {
-          title: '5. Bewerberdaten (GoToDACH Talent)',
+          title: '5. Wenn wir Sie zuerst anschreiben',
+          paragraphs: [
+            // ENTWURF zur rechtlichen Prüfung (Dez. 2026): Information nach Art. 14 DSGVO für Erstkontakte.
+            'Wir schreiben Ansprechpartner in Unternehmen an, zu denen unser Angebot passen könnte. Dafür verarbeiten wir geschäftliche Daten: Name, Position, Firma, geschäftliche Kontaktdaten, Link zum LinkedIn-Profil, den Anlass unserer Nachricht und unseren Schriftwechsel.',
+            'Name, Position und geschäftliche E-Mail-Adresse erhalten wir vom Datenanbieter BetterContact (1 Rue Favart, 75002 Paris, Frankreich), der dafür mehrere Anbieter von Geschäftsdaten abfragt. Weitere Angaben stammen aus öffentlichen Quellen, zum Beispiel von der Website Ihres Unternehmens, aus Pressemeldungen oder von LinkedIn.',
+            'Für die Auswahl, die Recherche und Textentwürfe nutzen wir Google Gemini und unser eigenes Werkzeug Lassolo (https://lassolo.com/datenschutz/). Unsere Kontakte speichern wir bei HubSpot (siehe Ziffer 4), unsere E-Mails verschicken wir über Gmail von Google. Soweit Google oder HubSpot Daten in den USA verarbeiten, gelten das EU-US Data Privacy Framework und die EU-Standardvertragsklauseln.',
+            'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist es, Geschäftskunden zu gewinnen. Die Software macht nur Vorschläge: Jede Nachricht prüft und verschickt ein Mensch. Eine automatisierte Entscheidung nach Art. 22 DSGVO gibt es nicht.',
+            'Entsteht kein Geschäftskontakt, löschen wir Ihre Daten spätestens 6 Monate nach unserer letzten Nachricht.',
+            'Sie können der Nutzung Ihrer Daten für Werbung jederzeit und ohne Begründung widersprechen. Eine kurze Antwort auf unsere Nachricht oder eine E-Mail an temo@gotodach.com genügt. Dann schreiben wir Sie nicht mehr an. Auf einer Sperrliste behalten wir nur Ihren Namen, Ihre Firma und Ihre E-Mail-Adresse, damit es dabei bleibt.',
+          ],
+        },
+        {
+          title: '6. Bewerberdaten (GoToDACH Talent)',
           paragraphs: [
             'Wenn Sie uns Lebenslauf oder Profil schicken, verarbeiten wir diese Daten, um Ihnen passende Unternehmen vorzuschlagen. An Unternehmen geben wir Ihr Profil nur mit Ihrer ausdrücklichen Zustimmung weiter (Art. 6 Abs. 1 lit. a und b DSGVO). Ohne Vermittlung löschen wir Ihre Daten spätestens nach 12 Monaten, sofern Sie nicht länger zustimmen.',
           ],
         },
         {
-          title: '6. Ihre Rechte',
+          title: '7. Ihre Rechte',
           paragraphs: [
             'Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO); Widerruf einer Einwilligung jederzeit mit Wirkung für die Zukunft. Anfrage genügt an temo@gotodach.com.',
           ],
         },
         {
-          title: '7. Beschwerderecht',
+          title: '8. Beschwerderecht',
           paragraphs: [
-            'Sie können sich bei einer Aufsichtsbehörde beschweren, z. B. beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit (HBDI), Wiesbaden.',
+            'Sie können sich bei einer Aufsichtsbehörde beschweren, z. B. beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit (HBDI), Wiesbaden. In Großbritannien ist das Information Commissioner’s Office (ICO) zuständig.',
           ],
         },
       ],
@@ -437,21 +449,33 @@ export const copy: Record<Lang, Copy> = {
           ],
         },
         {
-          title: '5. Applicant data (GoToDACH Talent)',
+          title: '5. If we contact you first',
+          paragraphs: [
+            // ENTWURF zur rechtlichen Prüfung (Dez. 2026): Information nach Art. 14 DSGVO für Erstkontakte.
+            'We write to people at companies that our services might suit. For this we process business data: name, job title, company, business contact details, link to the LinkedIn profile, the reason for our message and our correspondence.',
+            'We receive the name, job title and work email address from the data provider BetterContact (1 Rue Favart, 75002 Paris, France), which queries several business data providers. Other details come from public sources, for example your company website, press releases or LinkedIn.',
+            'We use Google Gemini and our own tool Lassolo (https://lassolo.com/datenschutz/) to choose companies, research them and draft texts. We store our contacts at HubSpot (see section 4) and send our emails through Gmail by Google. Where Google or HubSpot process data in the USA, the EU-U.S. Data Privacy Framework and the EU standard contractual clauses apply.',
+            'The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is to win business customers. The software only makes suggestions: a person checks and sends every message. There is no automated decision-making under Art. 22 GDPR.',
+            'If no business contact develops, we delete your data 6 months after our last message at the latest.',
+            'You can object to the use of your data for marketing at any time and without giving a reason. A short reply to our message or an email to temo@gotodach.com is enough. We then stop writing to you. We keep only your name, company and email address on a block list so that it stays that way.',
+          ],
+        },
+        {
+          title: '6. Applicant data (GoToDACH Talent)',
           paragraphs: [
             'If you send us your CV or profile, we process this data in order to suggest suitable companies to you. We only pass your profile on to companies with your express consent (Art. 6 (1) (a) and (b) GDPR). If no placement takes place, we delete your data after 12 months at the latest, unless you consent to longer storage.',
           ],
         },
         {
-          title: '6. Your rights',
+          title: '7. Your rights',
           paragraphs: [
             'Access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR); you can withdraw consent at any time with effect for the future. A request to temo@gotodach.com is sufficient.',
           ],
         },
         {
-          title: '7. Right to lodge a complaint',
+          title: '8. Right to lodge a complaint',
           paragraphs: [
-            'You can lodge a complaint with a supervisory authority, e.g. the Hessian Commissioner for Data Protection and Freedom of Information (HBDI), Wiesbaden, Germany.',
+            'You can lodge a complaint with a supervisory authority, e.g. the Hessian Commissioner for Data Protection and Freedom of Information (HBDI), Wiesbaden, Germany. In the UK, the authority is the Information Commissioner’s Office (ICO).',
           ],
         },
       ],
