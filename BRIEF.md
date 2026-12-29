@@ -50,4 +50,4 @@ Preis und Bedingungen dieser Angebote stehen in `src/data/home.ts`. Die Ratgeber
 
 ## Offene Punkte (von Temo zu liefern)
 - Buchungslink für die Kontaktseite (`src/components/ContactView.astro`)
-- URLs für LinkedIn und Humanity Update (`src/config/social.ts`)
+- URL für LinkedIn (`src/config/social.ts`). Humanity Update pausiert seit Dez. 2026, diese Links bleiben leer.
