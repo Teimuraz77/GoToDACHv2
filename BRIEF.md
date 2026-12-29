@@ -1,36 +1,41 @@
 # GoToDACH.com – Projekt-Briefing
 
+Stand: 29.12.2026
+
 ## Worum es geht
-GoToDACH hilft Unternehmen, im DACH-Raum (Deutschland, Österreich, Schweiz) zu verkaufen:
-Markteintritt, Vertriebsaufbau und die passenden Vertriebsleute dazu.
+GoToDACH füllt die DACH-Pipeline von B2B- und SaaS-Firmen mit qualifizierten Terminen.
 Inhaber: Teimuraz „Temo“ Gogodze, Frankfurt am Main. Kontakt: temo@gotodach.com.
 
-Roter Faden: **Markteintritt + die Leute, die ihn umsetzen.** Jede Unterseite zahlt darauf ein.
+Zwei Angebote auf der Startseite:
+- **Temo als Setter:** Er prüft und verschickt jede Nachricht selbst. Es gibt kein „GoToDACH-Team“, also auch keins behaupten.
+- **Lassolo:** das Werkzeug für Firmen, deren eigenes Team schreibt.
+
+Preis und Bedingungen dieser Angebote stehen in `src/data/home.ts`. Die Ratgeber übernehmen sie von dort.
 
 ## Seitenstruktur
-| Pfad | Inhalt |
-|---|---|
-| `/` | Startseite: Positionierung in einem Satz, drei Säulen (Go-to-Market, Renewable Energy, Talent), Über-Temo-Teaser, Kontakt-CTA |
-| `/go-to-market` | Markteintritt & Vertriebsaufbau DACH für B2B-/SaaS-Firmen |
-| `/renewable-energy` | Brücke Deutschland → Zentralasien: deutschen Mittelstand und Konzerne beim Markteintritt in der Region unterstützen, mit Universitäten vor Ort und eigenen Konferenzen |
-| `/talent` | Talent-Akquise: Vermittlung von B2B-Tech-Sales-Profis auf Erfolgsbasis (GoToDACH Talent) |
-| `/ueber-temo` | Persönliche Seite, Werdegang, Arbeitsweise |
-| `/insights` | Blog (Astro Content Collections, Markdown in `src/content/insights/`) |
-| `/kontakt` | Kontakt (zunächst mailto + Calendly-Link o. Ä., kein eigenes Formular-Backend) |
-| `/impressum`, `/datenschutz` | Pflichtseiten, Texte liefert Temo |
+| Englisch | Deutsch | Inhalt |
+|---|---|---|
+| `/` | `/de/` | Startseite: Problem, Angebot, FAQ, Gespräch buchen |
+| `/go-to-market/` | `/de/go-to-market/` | Pakete für den ganzen Markteintritt |
+| `/talent/` | `/de/talent/` | Vermittlung von B2B-Tech-Sales-Profis auf Erfolgsbasis |
+| `/renewable-energy/` | `/de/renewable-energy/` | Brücke Deutschland → Zentralasien |
+| `/choose-appointment-setter-germany/` | `/de/terminvereinbarung-auslagern/` | Ratgeber |
+| `/sdr-cost-germany/` | `/de/sdr-kosten/` | Ratgeber |
+| `/about/` | `/de/ueber-temo/` | Über Temo |
+| `/contact/` | `/de/kontakt/` | Kontaktformular (Netlify, Kopie an HubSpot über `netlify/functions/submission-created.mjs`) |
+| `/legal-notice/`, `/privacy/` | `/de/impressum/`, `/de/datenschutz/` | Pflichtseiten |
+| `/thanks/` | `/de/danke/` | Danke-Seite nach dem Formular |
 
 ## Zielgruppen
-- Geschäftsführer/Vertriebsleiter ausländischer B2B-, SaaS- und Renewables-Firmen, die nach DACH wollen
-- Firmen in DACH, die Vertriebsleute suchen
-- Sekundär: Sales-Kandidaten (für Talent)
+- B2B- und SaaS-Firmen, die Termine in DACH wollen und dort noch kein Vertriebsteam haben
+- Sekundär: Firmen in DACH, die Vertriebsleute suchen, und Sales-Kandidaten (für Talent)
 
 ## Sprache & Ton
-- Englisch als Standardsprache unter `/`, Deutsch unter `/de/`; weitere Sprachen folgen (Sprachmenü mit Flaggen, Slugs in `src/i18n/utils.ts`)
-- Rechtstexte nur auf Deutsch (verbindlich), andere Sprachen zeigen den deutschen Text mit Hinweis
+- Nur Englisch und Deutsch. Jede Textänderung in beiden Sprachen machen.
 - Klar, direkt, bodenständig, mit trockenem Humor. Kein Berater-Bullshit-Bingo, keine leeren Superlative.
 
 ## Design
-- Dark Mode: Dunkelblau/Schwarz als Basis, Kupfer und Gold als Akzente
+- Farben, Schrift und Aufbau: siehe `DESIGN.md`
 - Skill `frontend-design` für die Gestaltung nutzen; keine Template-Optik
 - Mobile first; Lighthouse ≥ 90 in allen Kategorien anpeilen
 - Schriften lokal einbinden (keine Google-Fonts-CDN-Aufrufe, DSGVO)
@@ -44,8 +49,5 @@ Roter Faden: **Markteintritt + die Leute, die ihn umsetzen.** Jede Unterseite za
 - Vor dem Abschluss `npm run build` ausführen; muss fehlerfrei durchlaufen.
 
 ## Offene Punkte (von Temo zu liefern)
-- Werdegang/Text für `/ueber-temo`, Foto
-- Konkretes Leistungspaket für Go-to-Market und Renewable Energy
-- Freigabe, ob das Talent-Honorar öffentlich genannt wird
-- Impressum- und Datenschutztexte
-- Logo (falls vorhanden)
+- Buchungslink für die Kontaktseite (`src/components/ContactView.astro`)
+- URLs für LinkedIn und Humanity Update (`src/config/social.ts`)
