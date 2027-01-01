@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { bookingUrl } from '../config/booking';
 import ContactForm from './ContactForm.astro';
 
 interface Props {
@@ -25,7 +26,6 @@ const t = useTranslations(lang);
 	</section>
 
 	<section class="block">
-		{/* TODO: Calendly-Link ergänzen, sobald vorhanden */}
 		<h2>{t('contact.direct.title')}</h2>
 		<div class="stack">
 			<p>{t('contact.direct.text')}</p>
@@ -35,6 +35,7 @@ const t = useTranslations(lang);
 			<p>
 				<a href="tel:+4915775377785">+49 1577 5377785</a>
 			</p>
+			<p class="action"><a href={bookingUrl}>{t('thanks.book.cta')}</a></p>
 		</div>
 	</section>
 </article>
