@@ -1,6 +1,7 @@
 ---
 import { localePath, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import { bookingUrl } from '../config/booking';
 
 interface Props {
   lang: Lang;
@@ -17,7 +18,7 @@ const text = kind === 'thanks' ? t('thanks.text') : t('notfound.text');
 	<h1>{h1}</h1>
 	{kind === 'thanks' ? (<>
 		<p>{text} {t('thanks.book.text')}</p>
-		<p class="action"><a href="https://meetings-eu1.hubspot.com/teimuraz-gogodze">{t('thanks.book.cta')}</a></p>
+		<p class="action"><a href={bookingUrl}>{t('thanks.book.cta')}</a></p>
 		<p><a href={localePath(lang)}>{t('thanks.back')}</a></p>
 	</>) : (<>
 		<p>{text}</p>
