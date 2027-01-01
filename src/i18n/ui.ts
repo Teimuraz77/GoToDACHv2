@@ -119,6 +119,7 @@ export const ui = {
     'about.renewable': 'Renewable Energy',
     'guide.more': 'Weiterlesen',
     'guide.sources': 'Quellen',
+    'guide.ad': '*Werbung. Werden Sie über diesen Link Kunde, bekomme ich eine Provision. Auch für ein ernsthaftes Gespräch mit dem Anbieter kann ich eine bekommen.',
     'footer.contact': 'Kontakt',
   },
   en: {
@@ -223,6 +224,7 @@ export const ui = {
     'about.renewable': 'Renewable energy',
     'guide.more': 'Read next',
     'guide.sources': 'Sources',
+    'guide.ad': '*Advertising. I earn a commission if you become a customer through this link. I can also earn one if you have a serious sales talk with the provider.',
     'footer.contact': 'Contact',
   },
 } as const;

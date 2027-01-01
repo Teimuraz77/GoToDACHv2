@@ -7,6 +7,7 @@ interface Section {
 	text?: string[];
 	list?: string[];
 	table?: { head: string[]; rows: string[][] };
+	link?: { label: string; href: string };
 }
 
 export interface Guide {
@@ -17,6 +18,7 @@ export interface Guide {
 	lede: string;
 	sections: Section[];
 	sources: [string, string][];
+	updated?: string; // only if newer than `updated` below
 }
 
 export const updated = '2026-12-23';
@@ -24,6 +26,18 @@ export const updated = '2026-12-23';
 // Offer terms come from the homepage, so price and conditions live in one place.
 const en = home.en.offer.setter;
 const de = home.de.offer.setter;
+
+// Deel partner link: once Temo is accepted, paste the PartnerStack link here and set partner to true.
+// The "Advertising" note and rel="sponsored" then appear on their own.
+export const deel = { href: 'https://www.deel.com/hiring/employees/germany/', partner: false };
+
+const eorLinks = {
+	maxfeld: 'https://maxfeld.legal/en/insights/employer-of-record-germany-legal-risks/',
+	orrick: 'https://www.orrick.com/en/Insights/2023/11/Employers-of-Record-EORs-in-Germany-What-You-Need-to-Know',
+	own: 'https://www.sandsconsult.com/knowledge/employer-of-record-germany-own-entity/',
+	price: 'https://www.deel.com/pricing/',
+	licence: 'https://deel.com/blog/aug-license-germany-hiring',
+};
 
 const uwg = 'https://www.gesetze-im-internet.de/uwg_2004/__7.html';
 const salaryLinks = {
@@ -266,6 +280,136 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				['Haufe, durchschnittlicher Zusatzbeitrag 2026', salaryLinks.haufe],
 				['Sozialpolitik aktuell, Beitragssätze 1. Halbjahr 2027', salaryLinks.rates2027],
 				['Join, SDR in Deutschland einstellen (Englisch)', salaryLinks.join],
+			],
+		},
+	},
+	hire: {
+		en: {
+			slug: 'hire-in-germany-without-company',
+			short: 'Hire without a German company',
+			updated: '2027-01-01',
+			meta: {
+				title: 'Hire a salesperson in Germany without a company | GoToDACH',
+				text: 'Three ways to employ someone in Germany before you have a company there, what an employer of record costs, and the 18-month limit to plan for.',
+			},
+			h1: 'How do you hire in Germany without a German company?',
+			lede: 'Usually through an employer of record: a provider that employs the person for you. It is quick, but German law limits it to 18 months per person. Plan for that on day one.',
+			sections: [
+				{
+					title: 'The three ways',
+					table: {
+						head: ['Way', 'Fits when', 'The catch'],
+						rows: [
+							['Employer of record (EOR)', 'You want one or two people soon and are still testing the market.', 'A monthly fee per person, and the 18-month limit.'],
+							['Employ them directly from abroad', 'You have one or two people who don’t sell.', 'You need a German employer number, payroll and a representative with a German address.'],
+							['Your own GmbH', 'You know the market buys and you want a team.', 'At least 25,000 € share capital, half of it paid in before registration. One adviser estimates 1 to 11 months.'],
+						],
+					},
+				},
+				{
+					title: 'What it costs',
+					text: [
+						'Deel, one of the large providers, lists its employer of record from $599 per person per month. Salary and the employer’s share of social insurance come on top.',
+						'For a salesperson on 53,000 € that means about 64,210 € a year for salary and employer share, plus about $7,190 in fees. Ask about the deposit before you sign.',
+					],
+				},
+				{
+					title: 'The catch: 18 months',
+					list: [
+						'The same person can work for you through a provider for 18 months at most, unless a collective agreement says otherwise. Changing the provider does not restart the clock.',
+						'After nine months they must get the same pay as comparable staff of yours.',
+						'The provider needs a German licence for supplying workers. Without one, the person can legally become your employee.',
+						'Someone who signs contracts for you in Germany can make your company taxable here. Ask a tax adviser before the first contract, not after.',
+					],
+				},
+				{
+					title: 'Before you sign with a provider',
+					list: [
+						'Ask to see the licence. Deel says it has one.',
+						'Ask what happens in month 19, and get the answer in writing.',
+						'Ask for the full monthly invoice for your salary, with every extra fee.',
+					],
+					link: { label: 'See Deel’s page for Germany', href: deel.href },
+				},
+				{
+					title: 'Do you need to hire yet?',
+					text: [
+						'If no German company has bought from you, a salary is an expensive way to find out why.',
+						`I offer the step before: ${en.title}. Price: ${en.price}, ${en.priceNote}`,
+						'This page is general information, not legal or tax advice.',
+					],
+				},
+			],
+			sources: [
+				['Maxfeld, employer of record in Germany: legal risks', eorLinks.maxfeld],
+				['Orrick, employers of record in Germany', eorLinks.orrick],
+				['S&S Consult, direct employment, branch or GmbH', eorLinks.own],
+				['Deel, prices', eorLinks.price],
+				['Deel, licence for Germany', eorLinks.licence],
+			],
+		},
+		de: {
+			slug: 'mitarbeiter-ohne-deutsche-firma',
+			short: 'Einstellen ohne deutsche Firma',
+			updated: '2027-01-01',
+			meta: {
+				title: 'In Deutschland einstellen ohne eigene Firma | GoToDACH',
+				text: 'Drei Wege, jemanden in Deutschland zu beschäftigen, bevor Sie hier eine Firma haben. Mit Kosten und der Grenze von 18 Monaten.',
+			},
+			h1: 'Wie stellen Sie in Deutschland ein, ohne hier eine Firma zu haben?',
+			lede: 'Meist über einen Employer of Record: Ein Anbieter stellt die Person für Sie an. Das geht schnell, ist in Deutschland aber auf 18 Monate pro Person begrenzt. Planen Sie das vom ersten Tag an ein.',
+			sections: [
+				{
+					title: 'Die drei Wege',
+					table: {
+						head: ['Weg', 'Passt, wenn', 'Der Haken'],
+						rows: [
+							['Employer of Record (EOR)', 'Sie bald ein oder zwei Leute brauchen und den Markt noch testen.', 'Monatliche Gebühr pro Person und die Grenze von 18 Monaten.'],
+							['Direkt aus dem Ausland anstellen', 'Sie ein oder zwei Leute haben, die nicht verkaufen.', 'Sie brauchen eine Betriebsnummer, eine deutsche Lohnabrechnung und einen Bevollmächtigten mit deutscher Adresse.'],
+							['Eigene GmbH', 'Sie wissen, dass der Markt kauft, und ein Team aufbauen wollen.', 'Mindestens 25.000 € Stammkapital, die Hälfte davon vor der Eintragung. Eine Beratung rechnet mit 1 bis 11 Monaten.'],
+						],
+					},
+				},
+				{
+					title: 'Was es kostet',
+					text: [
+						'Deel, einer der großen Anbieter, nennt für den Employer of Record ab 599 US-Dollar pro Person und Monat. Gehalt und Arbeitgeberanteil kommen dazu.',
+						'Bei 53.000 € Zielgehalt sind das rund 64.210 € im Jahr für Gehalt und Arbeitgeberanteil, plus rund 7.190 US-Dollar Gebühren. Fragen Sie vor der Unterschrift nach der Kaution.',
+					],
+				},
+				{
+					title: 'Der Haken: 18 Monate',
+					list: [
+						'Dieselbe Person darf höchstens 18 Monate über einen Anbieter für Sie arbeiten, sofern kein Tarifvertrag etwas anderes regelt. Ein neuer Anbieter setzt die Frist nicht zurück.',
+						'Nach neun Monaten steht ihr dasselbe Gehalt zu wie vergleichbaren Leuten bei Ihnen.',
+						'Der Anbieter braucht eine deutsche Erlaubnis zur Arbeitnehmerüberlassung. Fehlt sie, kann die Person rechtlich Ihr Arbeitnehmer werden.',
+						'Wer in Deutschland Verträge für Sie abschließt, kann Ihre Firma hier steuerpflichtig machen. Fragen Sie eine Steuerberatung vor dem ersten Vertrag, nicht danach.',
+					],
+				},
+				{
+					title: 'Bevor Sie bei einem Anbieter unterschreiben',
+					list: [
+						'Lassen Sie sich die Erlaubnis zeigen. Deel hat nach eigenen Angaben eine.',
+						'Fragen Sie, was im 19. Monat passiert, und lassen Sie sich die Antwort schriftlich geben.',
+						'Lassen Sie sich eine vollständige Monatsrechnung für Ihr Gehalt zeigen, mit allen Zusatzgebühren.',
+					],
+					link: { label: 'Zur Deutschland-Seite von Deel', href: deel.href },
+				},
+				{
+					title: 'Müssen Sie schon einstellen?',
+					text: [
+						'Wenn noch keine deutsche Firma bei Ihnen gekauft hat, ist ein Gehalt ein teurer Weg, den Grund herauszufinden.',
+						`Ich biete den Schritt davor an: ${de.title}. Preis: ${de.price}, ${de.priceNote}`,
+						'Diese Seite ist eine allgemeine Information, keine Rechts- oder Steuerberatung.',
+					],
+				},
+			],
+			sources: [
+				['Maxfeld, Employer of Record in Deutschland: Risiken (Englisch)', eorLinks.maxfeld],
+				['Orrick, Employer of Record in Deutschland (Englisch)', eorLinks.orrick],
+				['S&S Consult, Direktanstellung, Niederlassung oder GmbH (Englisch)', eorLinks.own],
+				['Deel, Preise (Englisch)', eorLinks.price],
+				['Deel, Erlaubnis für Deutschland (Englisch)', eorLinks.licence],
 			],
 		},
 	},
