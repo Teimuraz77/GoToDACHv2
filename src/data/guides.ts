@@ -165,7 +165,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						head: ['Channel', 'Rule'],
 						rows: [
 							['Phone', 'You need at least presumed consent: a concrete reason to believe this company wants the call.'],
-							['Email', 'You need express consent before the first message. The law makes no exception for businesses.'],
+							['Email', 'You need express consent before the first message, also between businesses. The only exception is for existing customers, see below.'],
 							['LinkedIn and Xing messages', 'Treat them like email. German lawyers read “electronic mail” that broadly and cite the Higher Regional Court of Hamm (18 U 154/22).'],
 							['Letter', 'Not on the list of channels that need consent. Stop when the recipient objects.'],
 						],
@@ -209,7 +209,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						head: ['Kanal', 'Regel'],
 						rows: [
 							['Telefon', 'Sie brauchen mindestens eine mutmaßliche Einwilligung: einen konkreten Grund zur Annahme, dass die Firma den Anruf will.'],
-							['E-Mail', 'Sie brauchen eine ausdrückliche Einwilligung vor der ersten Nachricht. Eine Ausnahme für Firmen gibt es nicht.'],
+							['E-Mail', 'Sie brauchen eine ausdrückliche Einwilligung vor der ersten Nachricht, auch zwischen Firmen. Die einzige Ausnahme gilt für Bestandskunden, siehe unten.'],
 							['Nachrichten auf LinkedIn und Xing', 'Behandeln Sie sie wie E-Mails. Anwälte legen „elektronische Post“ so weit aus und verweisen auf das OLG Hamm (18 U 154/22).'],
 							['Brief', 'Steht nicht auf der Liste der Kanäle, die eine Einwilligung brauchen. Hören Sie auf, wenn der Empfänger widerspricht.'],
 						],
