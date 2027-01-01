@@ -1,4 +1,5 @@
 // All copy for the homepage: English, German. Rule: about 70% problem, 20% solution, 10% price.
+// Story order (STORIFY, Chris Hewitt): someone and tension (hero), obstacle and risk (problem), intervention and future you (last step, offer).
 const en = {
 	meta: {
 		title: 'B2B appointment setting in Germany & DACH | GoToDACH',
@@ -7,25 +8,25 @@ const en = {
 	nav: { problem: 'The problem', offer: 'Offer', faq: 'FAQ', cta: 'Book a call' },
 	hero: {
 		title: ['Your team is ready to sell in DACH.', 'Your pipeline isn’t.'],
-		text: 'Most outbound into Germany doesn’t fail at the close. It fails long before anyone gets on a call.',
+		text: 'Your product sells at home. Then someone asks how Germany is going, and you change the subject.',
 		cta: 'Book a 20-minute call',
 		hook: 'Free on the call: I research three of your targets live.',
-		promise: 'With me as your setter: 3 qualified meetings in 4 weeks, or 4 more weeks free.',
+		promise: 'At least 3 qualified meetings in 4 weeks. If not, I work 4 more weeks for free, once.',
 		cv: '15+ years in B2B sales, including IBM and Salesforce.',
 	},
 	problem: {
 		cost: 'You can’t tell if DACH is a bad market or a market nobody has worked properly yet.',
 		list: [
-			['A German setter takes months', 'To hire, to train, to ramp. All that before you know whether DACH works for you at all.'],
-			['Lead generation agencies book meetings, not buyers', 'A monthly bill for a full calendar of people who can’t sign.'],
-			['The board wants DACH pipeline', 'Every empty month makes the next meeting harder.'],
+			['A German appointment setter takes months', 'To hire, to train, to ramp. All that before you know whether DACH works for you at all.'],
+			['Lead generation agencies book meetings, not buyers', 'A monthly bill for a full calendar of people who have no say in it.'],
+			['The board wants DACH pipeline', 'One more empty quarter and DACH goes down as a failed test, before anyone really tested it.'],
 		],
 		title: 'Where your DACH pipeline leaks',
 		steps: [
 			['Today, you pick 60 companies.', 'Your best closers build the list. Every hour they spend on it is an hour they aren’t closing.'],
 			['You write to all of them.', 'In English, to people who would rather buy in German. And with no reason to answer now: your “quick question” looks like every other one that week.'],
 			['Almost all stay dark.', 'A few write back: “Send me some information.” Or you reached the wrong person. Your calendar stays empty, and you don’t know why.'],
-			['With me as your setter, at least three light up.', ''],
+			['With me as your setter, at least three light up.', 'Now your closers are talking to people who decide or have a real say. The next time someone asks about Germany, you tell them what buyers there said.'],
 		],
 		replies: ['“Send me some information”', '“Not my area”', '“Not now”'],
 		meeting: 'Meeting',
@@ -63,7 +64,7 @@ const en = {
 		link: 'See the go-to-market packages',
 	},
 	faqs: [
-		{ q: 'Is cold outreach in Germany legal?', a: 'Messages go out one by one, always with a clear way to opt out. Before we start, you get a one-page note on the legal basis and the channels.' },
+		{ q: 'Is cold outreach in Germany legal?', a: 'It depends on the channel. Cold email needs consent, even between businesses. Before we start, you get a one-page note on which channels we use and on what legal basis.' },
 		{ q: 'Who sends the messages, and do I approve them?', a: 'You approve them in batches of 15. If I hear nothing for three working days, the batch counts as approved and goes out. I write either openly as GoToDACH, from my own domain, or from a mailbox you set up for me, ideally on a separate subdomain. LinkedIn messages always come from my own profile.' },
 		{ q: 'What happens after the four weeks?', a: 'You keep all research, messages and replies, plus 200 Lassolo credits, so you can carry on yourself. A second round is possible, but never automatic.' },
 	],
@@ -87,25 +88,25 @@ const de: typeof en = {
 	nav: { problem: 'Das Problem', offer: 'Angebot', faq: 'FAQ', cta: 'Gespräch buchen' },
 	hero: {
 		title: ['Ihr Team ist bereit, in DACH zu verkaufen.', 'Ihre Pipeline noch nicht.'],
-		text: 'Die meiste Kaltakquise in Deutschland scheitert nicht am Abschluss. Sie scheitert, lange bevor jemand telefoniert.',
+		text: 'Zu Hause verkauft sich Ihr Produkt. Dann fragt jemand, wie es in Deutschland läuft, und Sie wechseln das Thema.',
 		cta: '20-Minuten-Gespräch buchen',
 		hook: 'Gratis im Gespräch: Ich recherchiere live drei Ihrer Zielfirmen.',
-		promise: 'Mit mir als Setter: 3 qualifizierte Termine in 4 Wochen, sonst 4 weitere Wochen gratis.',
+		promise: 'Mindestens 3 qualifizierte Termine in 4 Wochen. Sonst arbeite ich einmalig 4 weitere Wochen gratis.',
 		cv: 'Über 15 Jahre B2B-Vertrieb, unter anderem bei IBM und Salesforce.',
 	},
 	problem: {
 		cost: 'Sie wissen nicht, ob DACH ein schlechter Markt ist oder ob ihn nur noch niemand richtig bearbeitet hat.',
 		list: [
-			['Ein deutscher Setter braucht Monate', 'Suchen, einarbeiten, hochfahren. Und das alles, bevor Sie wissen, ob DACH für Sie überhaupt funktioniert.'],
-			['Agenturen für Leadgenerierung buchen Termine, keine Käufer', 'Jeden Monat eine Rechnung für einen vollen Kalender mit Leuten, die nicht unterschreiben können.'],
-			['Die Geschäftsführung will DACH-Pipeline', 'Jeder leere Monat macht das nächste Meeting unangenehmer.'],
+			['Ein eigener Setter für Termine braucht Monate', 'Suchen, einarbeiten, hochfahren. Und das alles, bevor Sie wissen, ob DACH für Sie überhaupt funktioniert.'],
+			['Agenturen für Leadgenerierung buchen Termine, keine Käufer', 'Jeden Monat eine Rechnung für einen vollen Kalender mit Leuten, die nichts mitzuentscheiden haben.'],
+			['Die Geschäftsführung will DACH-Pipeline', 'Noch ein leeres Quartal, und DACH gilt als gescheitert, bevor es jemand richtig getestet hat.'],
 		],
 		title: 'Wo Ihre DACH-Pipeline Kunden verliert',
 		steps: [
 			['Heute wählen Sie 60 Firmen.', 'Ihre besten Verkäufer bauen die Liste. Jede Stunde, die sie damit verbringen, fehlt beim Abschluss.'],
 			['Sie schreiben alle an.', 'Auf Englisch, an Leute, die lieber auf Deutsch kaufen. Und ohne Grund, jetzt zu antworten: Ihre „kurze Frage“ sieht aus wie jede andere in dieser Woche.'],
 			['Fast alle bleiben dunkel.', 'Ein paar schreiben zurück: „Schicken Sie mir Infos.“ Oder es war die falsche Person. Ihr Kalender bleibt leer, und Sie wissen nicht, warum.'],
-			['Mit mir als Setter leuchten mindestens drei auf.', ''],
+			['Mit mir als Setter leuchten mindestens drei auf.', 'Jetzt sprechen Ihre Verkäufer mit Leuten, die entscheiden oder mitentscheiden. Fragt wieder jemand nach Deutschland, erzählen Sie, was die Käufer dort gesagt haben.'],
 		],
 		replies: ['„Schicken Sie mir Infos“', '„Nicht zuständig“', '„Nicht jetzt“'],
 		meeting: 'Termin',
@@ -143,7 +144,7 @@ const de: typeof en = {
 		link: 'Zu den Go-to-Market-Paketen',
 	},
 	faqs: [
-		{ q: 'Ist Kaltakquise in Deutschland legal?', a: 'Nachrichten gehen einzeln raus, immer mit einem klaren Weg zur Abmeldung. Vor dem Start bekommen Sie eine einseitige Notiz zur Rechtsgrundlage und zu den Kanälen.' },
+		{ q: 'Ist Kaltakquise in Deutschland legal?', a: 'Das hängt vom Kanal ab. Kalte E-Mails brauchen eine Einwilligung, auch zwischen Firmen. Vor dem Start bekommen Sie eine einseitige Notiz, welche Kanäle wir nutzen und auf welcher Rechtsgrundlage.' },
 		{ q: 'Wer versendet die Nachrichten, und gebe ich sie frei?', a: 'Sie geben sie in Paketen zu je 15 frei. Höre ich drei Werktage lang nichts, gilt das Paket als freigegeben und geht raus. Ich schreibe entweder offen als GoToDACH, von meiner eigenen Domain, oder aus einem Postfach, das Sie mir einrichten, am besten auf einer eigenen Subdomain. LinkedIn-Nachrichten kommen immer von meinem eigenen Profil.' },
 		{ q: 'Was passiert nach den vier Wochen?', a: 'Sie behalten alle Recherchen, Nachrichten und Antworten, dazu 200 Lassolo-Credits, damit Sie selbst weitermachen können. Eine zweite Runde ist möglich, aber nie automatisch.' },
 	],
