@@ -19,6 +19,7 @@ export const routes: Record<string, { en: string } & Partial<Record<Lang, string
   renewable: { en: 'renewable-energy', de: 'renewable-energy' },
   setterGuide: { en: 'choose-appointment-setter-germany', de: 'terminvereinbarung-auslagern' },
   sdrGuide: { en: 'sdr-cost-germany', de: 'sdr-kosten' },
+  hireGuide: { en: 'hire-in-germany-without-company', de: 'mitarbeiter-ohne-deutsche-firma' },
   about: { en: 'about', de: 'ueber-temo' },
   contact: { en: 'contact', de: 'kontakt' },
   imprint: { en: 'legal-notice', de: 'impressum' },
