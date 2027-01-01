@@ -27,6 +27,7 @@ const de = home.de.offer.setter;
 
 const uwg = 'https://www.gesetze-im-internet.de/uwg_2004/__7.html';
 const social = 'https://www.ra-plutte.de/zulaessigkeit-von-werbenachrichten-via-social-media/';
+const ihk = 'https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/werbung-per-telefon-fax-und-e-mail-5852168';
 const salaryLinks = {
 	repvue: 'https://www.repvue.com/salaries/sales-development-representative/DE',
 	skipcall: 'https://skipcall.io/de/blog/sdr-gehalt-deutschland',
@@ -177,7 +178,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						'You got the address when you sold them something.',
 						'You advertise your own, similar products.',
 						'They haven’t objected.',
-						'You told them they can object, when you collected the address and in every email since.',
+						'You told them clearly that they can object at any time and at no extra cost, when you collected the address and in every email since.',
 					],
 				},
 				{
@@ -186,10 +187,10 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				},
 				{
 					title: 'What this means for my offer',
-					text: ['[TODO Temo: which channels you use, in which order, and how you get consent before the first email or LinkedIn message]'],
+					text: ['These rules apply to the messages I send for you, too. Before we start, you get a one-page note on which channels we use and on what legal basis.'],
 				},
 			],
-			sources: [['Section 7 UWG (German)', uwg], ['Plutte law firm, advertising by social media message (German)', social]],
+			sources: [['Section 7 UWG (German)', uwg], ['Plutte law firm, advertising by social media message (German)', social], ['Düsseldorf Chamber of Commerce, advertising by phone, fax, email and letter (German)', ihk]],
 		},
 		de: {
 			slug: 'kaltakquise-b2b',
@@ -221,7 +222,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						'Sie haben die Adresse bei einem Verkauf bekommen.',
 						'Sie werben für eigene, ähnliche Angebote.',
 						'Der Kunde hat nicht widersprochen.',
-						'Sie haben auf das Widerspruchsrecht hingewiesen, bei der Erhebung und in jeder E-Mail danach.',
+						'Sie haben klar darauf hingewiesen, dass der Kunde jederzeit und ohne Zusatzkosten widersprechen kann, bei der Erhebung und in jeder E-Mail danach.',
 					],
 				},
 				{
@@ -230,10 +231,10 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				},
 				{
 					title: 'Was das für mein Angebot heißt',
-					text: ['[TODO Temo: welche Kanäle du nutzt, in welcher Reihenfolge, und wie du vor der ersten E-Mail oder LinkedIn-Nachricht die Einwilligung holst]'],
+					text: ['Diese Regeln gelten auch für die Nachrichten, die ich für Sie verschicke. Vor dem Start bekommen Sie eine einseitige Notiz, welche Kanäle wir nutzen und auf welcher Rechtsgrundlage.'],
 				},
 			],
-			sources: [['§ 7 UWG', uwg], ['Kanzlei Plutte, Werbenachrichten über Social Media', social]],
+			sources: [['§ 7 UWG', uwg], ['Kanzlei Plutte, Werbenachrichten über Social Media', social], ['IHK Düsseldorf, Werbung per Telefon, Fax, E-Mail und Brief', ihk]],
 		},
 	},
 	sdr: {
