@@ -26,6 +26,8 @@ const en = home.en.offer.setter;
 const de = home.de.offer.setter;
 
 const uwg = 'https://www.gesetze-im-internet.de/uwg_2004/__7.html';
+const social = 'https://www.ra-plutte.de/zulaessigkeit-von-werbenachrichten-via-social-media/';
+const ihk = 'https://www.ihk.de/duesseldorf/recht-und-steuern/recht/merkblaetter-von-a-bis-z/werbung-per-telefon-fax-und-e-mail-5852168';
 const salaryLinks = {
 	repvue: 'https://www.repvue.com/salaries/sales-development-representative/DE',
 	skipcall: 'https://skipcall.io/de/blog/sdr-gehalt-deutschland',
@@ -143,6 +145,96 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				},
 			],
 			sources: [['§ 7 UWG', uwg]],
+		},
+	},
+	outreach: {
+		en: {
+			slug: 'cold-outreach-germany',
+			short: 'Cold outreach rules',
+			meta: {
+				title: 'Is cold outreach legal in Germany? B2B rules | GoToDACH',
+				text: 'Cold calls, emails, LinkedIn messages and letters to German companies: what section 7 UWG allows, what needs consent and what a mistake can cost.',
+			},
+			h1: 'Is cold outreach legal in Germany?',
+			lede: 'By phone and letter, often yes. By email, usually no, even between businesses. I sell for a living and I’m not a lawyer, so have your own case checked.',
+			sections: [
+				{
+					title: 'The rules by channel',
+					text: ['The law is section 7 of the unfair competition act (UWG). This is what it says for contact between businesses:'],
+					table: {
+						head: ['Channel', 'Rule'],
+						rows: [
+							['Phone', 'You need at least presumed consent: a concrete reason to believe this company wants the call.'],
+							['Email', 'You need express consent before the first message, also between businesses. The only exception is for existing customers, see below.'],
+							['LinkedIn and Xing messages', 'Treat them like email. German lawyers read “electronic mail” that broadly and cite the Higher Regional Court of Hamm (18 U 154/22).'],
+							['Letter', 'Not on the list of channels that need consent. Stop when the recipient objects.'],
+						],
+					},
+				},
+				{
+					title: 'The exception for existing customers',
+					text: ['You may email without separate consent if all four are true:'],
+					list: [
+						'You got the address when you sold them something.',
+						'You advertise your own, similar products.',
+						'They haven’t objected.',
+						'You told them clearly that they can object at any time and at no extra cost, when you collected the address and in every email since.',
+					],
+				},
+				{
+					title: 'What a mistake can cost',
+					text: ['The recipient can demand that you stop, even after a single message, and can send a lawyer’s letter that you pay for. Competitors can act too. You have to prove consent; they don’t have to prove it was missing.'],
+				},
+				{
+					title: 'What this means for my offer',
+					text: ['These rules apply to the messages I send for you, too. Before we start, you get a one-page note on which channels we use and on what legal basis.'],
+				},
+			],
+			sources: [['Section 7 UWG (German)', uwg], ['Plutte law firm, advertising by social media message (German)', social], ['Düsseldorf Chamber of Commerce, advertising by phone, fax, email and letter (German)', ihk]],
+		},
+		de: {
+			slug: 'kaltakquise-b2b',
+			short: 'Regeln für Kaltakquise',
+			meta: {
+				title: 'Ist Kaltakquise im B2B erlaubt? Die Regeln | GoToDACH',
+				text: 'Anruf, E-Mail, LinkedIn-Nachricht oder Brief an Firmen in Deutschland: was § 7 UWG erlaubt, wofür Sie eine Einwilligung brauchen und was ein Fehler kostet.',
+			},
+			h1: 'Ist Kaltakquise im B2B erlaubt?',
+			lede: 'Per Telefon und Brief oft ja. Per E-Mail meist nein, auch zwischen Firmen. Ich bin Verkäufer und kein Anwalt, lassen Sie Ihren Fall also prüfen.',
+			sections: [
+				{
+					title: 'Die Regeln je Kanal',
+					text: ['Maßgeblich ist § 7 UWG. Für den Kontakt zwischen Firmen gilt:'],
+					table: {
+						head: ['Kanal', 'Regel'],
+						rows: [
+							['Telefon', 'Sie brauchen mindestens eine mutmaßliche Einwilligung: einen konkreten Grund zur Annahme, dass die Firma den Anruf will.'],
+							['E-Mail', 'Sie brauchen eine ausdrückliche Einwilligung vor der ersten Nachricht, auch zwischen Firmen. Die einzige Ausnahme gilt für Bestandskunden, siehe unten.'],
+							['Nachrichten auf LinkedIn und Xing', 'Behandeln Sie sie wie E-Mails. Anwälte legen „elektronische Post“ so weit aus und verweisen auf das OLG Hamm (18 U 154/22).'],
+							['Brief', 'Steht nicht auf der Liste der Kanäle, die eine Einwilligung brauchen. Hören Sie auf, wenn der Empfänger widerspricht.'],
+						],
+					},
+				},
+				{
+					title: 'Die Ausnahme für Bestandskunden',
+					text: ['Ohne gesonderte Einwilligung dürfen Sie mailen, wenn alle vier Punkte zutreffen:'],
+					list: [
+						'Sie haben die Adresse bei einem Verkauf bekommen.',
+						'Sie werben für eigene, ähnliche Angebote.',
+						'Der Kunde hat nicht widersprochen.',
+						'Sie haben klar darauf hingewiesen, dass der Kunde jederzeit und ohne Zusatzkosten widersprechen kann, bei der Erhebung und in jeder E-Mail danach.',
+					],
+				},
+				{
+					title: 'Was ein Fehler kosten kann',
+					text: ['Der Empfänger kann schon nach einer einzigen Nachricht Unterlassung verlangen und Sie abmahnen lassen. Die Anwaltskosten zahlen dann Sie. Auch Mitbewerber können vorgehen. Die Einwilligung müssen Sie beweisen.'],
+				},
+				{
+					title: 'Was das für mein Angebot heißt',
+					text: ['Diese Regeln gelten auch für die Nachrichten, die ich für Sie verschicke. Vor dem Start bekommen Sie eine einseitige Notiz, welche Kanäle wir nutzen und auf welcher Rechtsgrundlage.'],
+				},
+			],
+			sources: [['§ 7 UWG', uwg], ['Kanzlei Plutte, Werbenachrichten über Social Media', social], ['IHK Düsseldorf, Werbung per Telefon, Fax, E-Mail und Brief', ihk]],
 		},
 	},
 	sdr: {
