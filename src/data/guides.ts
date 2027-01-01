@@ -34,8 +34,11 @@ export const deel = { href: 'https://www.deel.com/hiring/employees/germany/', pa
 const eorLinks = {
 	maxfeld: 'https://maxfeld.legal/en/insights/employer-of-record-germany-legal-risks/',
 	orrick: 'https://www.orrick.com/en/Insights/2023/11/Employers-of-Record-EORs-in-Germany-What-You-Need-to-Know',
+	law: 'https://www.gesetze-im-internet.de/a_g/BJNR113930972.html',
 	own: 'https://www.sandsconsult.com/knowledge/employer-of-record-germany-own-entity/',
 	price: 'https://www.deel.com/pricing/',
+	// Keep the plain page here, never the partner link: sources carry no advertising note.
+	germany: 'https://www.deel.com/hiring/employees/germany/',
 	licence: 'https://deel.com/blog/aug-license-germany-hiring',
 };
 
@@ -293,7 +296,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				text: 'Three ways to employ someone in Germany before you have a company there, what an employer of record costs, and the 18-month limit to plan for.',
 			},
 			h1: 'How do you hire in Germany without a German company?',
-			lede: 'Usually through an employer of record: a provider that employs the person for you. It is quick, but German law limits it to 18 months per person. Plan for that on day one.',
+			lede: 'Usually through an employer of record: a provider that employs the person for you. It is quick, but German law limits it to 18 months in a row per person. Plan for that on day one.',
 			sections: [
 				{
 					title: 'The three ways',
@@ -302,7 +305,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						rows: [
 							['Employer of record (EOR)', 'You want one or two people soon and are still testing the market.', 'A monthly fee per person, and the 18-month limit.'],
 							['Employ them directly from abroad', 'You have one or two people who don’t sell.', 'You need a German employer number, payroll and a representative with a German address.'],
-							['Your own GmbH', 'You know the market buys and you want a team.', 'At least 25,000 € share capital, half of it paid in before registration. One adviser estimates 1 to 11 months.'],
+							['Your own GmbH', 'You know the market buys and you want a team.', 'At least 25,000 € share capital, at least 12,500 € of it paid in before registration. One adviser estimates 1 to 11 months.'],
 						],
 					},
 				},
@@ -310,14 +313,15 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 					title: 'What it costs',
 					text: [
 						'Deel, one of the large providers, lists its employer of record from $599 per person per month. Salary and the employer’s share of social insurance come on top.',
-						'For a salesperson on 53,000 € that means about 64,210 € a year for salary and employer share, plus about $7,190 in fees. Ask about the deposit before you sign.',
+						'For a salesperson on 53,000 € on target that means about 64,210 € a year for salary and employer share, plus at least $7,188 in fees. Ask whether there is a deposit before you sign.',
+						'Deel estimates employer costs higher, at 23.45% of salary, because it also counts accident insurance and smaller levies. It lists a one-off fee of $80 for the contract too.',
 					],
 				},
 				{
 					title: 'The catch: 18 months',
 					list: [
-						'The same person can work for you through a provider for 18 months at most, unless a collective agreement says otherwise. Changing the provider does not restart the clock.',
-						'After nine months they must get the same pay as comparable staff of yours.',
+						'The same person can work for you through a provider for 18 months in a row at most, unless a collective agreement says otherwise. Changing the provider does not restart the clock. Only a break of more than three months does.',
+						'As a rule, after nine months at the latest they must get the same pay as comparable staff of yours.',
 						'The provider needs a German licence for supplying workers. Without one, the person can legally become your employee.',
 						'Someone who signs contracts for you in Germany can make your company taxable here. Ask a tax adviser before the first contract, not after.',
 					],
@@ -343,8 +347,13 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 			sources: [
 				['Maxfeld, employer of record in Germany: legal risks', eorLinks.maxfeld],
 				['Orrick, employers of record in Germany', eorLinks.orrick],
+				['German law on supplying workers, AÜG (German)', eorLinks.law],
 				['S&S Consult, direct employment, branch or GmbH', eorLinks.own],
 				['Deel, prices', eorLinks.price],
+				['Deel, employer costs in Germany', eorLinks.germany],
+				['Skipcall, SDR salary 2026 (German)', salaryLinks.skipcall],
+				['IHK Frankfurt, contribution rates 2026 (German)', salaryLinks.ihk],
+				['Sozialpolitik aktuell, rates for early 2027 (German)', salaryLinks.rates2027],
 				['Deel, licence for Germany', eorLinks.licence],
 			],
 		},
@@ -357,7 +366,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 				text: 'Drei Wege, jemanden in Deutschland zu beschäftigen, bevor Sie hier eine Firma haben. Mit Kosten und der Grenze von 18 Monaten.',
 			},
 			h1: 'Wie stellen Sie in Deutschland ein, ohne hier eine Firma zu haben?',
-			lede: 'Meist über einen Employer of Record: Ein Anbieter stellt die Person für Sie an. Das geht schnell, ist in Deutschland aber auf 18 Monate pro Person begrenzt. Planen Sie das vom ersten Tag an ein.',
+			lede: 'Meist über einen Employer of Record: Ein Anbieter stellt die Person für Sie an. Das geht schnell, ist in Deutschland aber auf 18 Monate am Stück pro Person begrenzt. Planen Sie das vom ersten Tag an ein.',
 			sections: [
 				{
 					title: 'Die drei Wege',
@@ -366,7 +375,7 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 						rows: [
 							['Employer of Record (EOR)', 'Sie bald ein oder zwei Leute brauchen und den Markt noch testen.', 'Monatliche Gebühr pro Person und die Grenze von 18 Monaten.'],
 							['Direkt aus dem Ausland anstellen', 'Sie ein oder zwei Leute haben, die nicht verkaufen.', 'Sie brauchen eine Betriebsnummer, eine deutsche Lohnabrechnung und einen Bevollmächtigten mit deutscher Adresse.'],
-							['Eigene GmbH', 'Sie wissen, dass der Markt kauft, und ein Team aufbauen wollen.', 'Mindestens 25.000 € Stammkapital, die Hälfte davon vor der Eintragung. Eine Beratung rechnet mit 1 bis 11 Monaten.'],
+							['Eigene GmbH', 'Sie wissen, dass der Markt kauft, und ein Team aufbauen wollen.', 'Mindestens 25.000 € Stammkapital, davon mindestens 12.500 € vor der Eintragung eingezahlt. Eine Beratung rechnet mit 1 bis 11 Monaten.'],
 						],
 					},
 				},
@@ -374,14 +383,15 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 					title: 'Was es kostet',
 					text: [
 						'Deel, einer der großen Anbieter, nennt für den Employer of Record ab 599 US-Dollar pro Person und Monat. Gehalt und Arbeitgeberanteil kommen dazu.',
-						'Bei 53.000 € Zielgehalt sind das rund 64.210 € im Jahr für Gehalt und Arbeitgeberanteil, plus rund 7.190 US-Dollar Gebühren. Fragen Sie vor der Unterschrift nach der Kaution.',
+						'Bei 53.000 € Zielgehalt sind das rund 64.210 € im Jahr für Gehalt und Arbeitgeberanteil, plus mindestens 7.188 US-Dollar Gebühren. Fragen Sie vor der Unterschrift, ob eine Kaution anfällt.',
+						'Deel setzt die Arbeitgeberkosten höher an, mit 23,45 % vom Gehalt, weil dort auch Unfallversicherung und kleinere Umlagen mitzählen. Dazu nennt Deel einmalig 80 US-Dollar für den Vertrag.',
 					],
 				},
 				{
 					title: 'Der Haken: 18 Monate',
 					list: [
-						'Dieselbe Person darf höchstens 18 Monate über einen Anbieter für Sie arbeiten, sofern kein Tarifvertrag etwas anderes regelt. Ein neuer Anbieter setzt die Frist nicht zurück.',
-						'Nach neun Monaten steht ihr dasselbe Gehalt zu wie vergleichbaren Leuten bei Ihnen.',
+						'Dieselbe Person darf höchstens 18 Monate am Stück über einen Anbieter für Sie arbeiten, sofern kein Tarifvertrag etwas anderes regelt. Ein neuer Anbieter setzt die Frist nicht zurück. Das tut nur eine Pause von mehr als drei Monaten.',
+						'In der Regel steht ihr spätestens nach neun Monaten dasselbe Gehalt zu wie vergleichbaren Leuten bei Ihnen.',
 						'Der Anbieter braucht eine deutsche Erlaubnis zur Arbeitnehmerüberlassung. Fehlt sie, kann die Person rechtlich Ihr Arbeitnehmer werden.',
 						'Wer in Deutschland Verträge für Sie abschließt, kann Ihre Firma hier steuerpflichtig machen. Fragen Sie eine Steuerberatung vor dem ersten Vertrag, nicht danach.',
 					],
@@ -407,8 +417,13 @@ export const guides: Record<string, Record<Lang, Guide>> = {
 			sources: [
 				['Maxfeld, Employer of Record in Deutschland: Risiken (Englisch)', eorLinks.maxfeld],
 				['Orrick, Employer of Record in Deutschland (Englisch)', eorLinks.orrick],
+				['Arbeitnehmerüberlassungsgesetz (AÜG)', eorLinks.law],
 				['S&S Consult, Direktanstellung, Niederlassung oder GmbH (Englisch)', eorLinks.own],
 				['Deel, Preise (Englisch)', eorLinks.price],
+				['Deel, Arbeitgeberkosten in Deutschland (Englisch)', eorLinks.germany],
+				['Skipcall, SDR-Gehalt 2026', salaryLinks.skipcall],
+				['IHK Frankfurt, Beitragssätze 2026', salaryLinks.ihk],
+				['Sozialpolitik aktuell, Beitragssätze 1. Halbjahr 2027', salaryLinks.rates2027],
 				['Deel, Erlaubnis für Deutschland (Englisch)', eorLinks.licence],
 			],
 		},
